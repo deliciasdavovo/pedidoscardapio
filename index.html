@@ -1341,6 +1341,40 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 @media(min-width:640px){#discovery-overlay .discovery-shell{padding:28px 28px 24px;justify-content:flex-start}#discovery-overlay #discovery-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#discovery-overlay .home-card-image{height:108px}#discovery-overlay .home-featured .home-card-image{height:148px}#discovery-overlay .home-featured .home-card-copy{padding:18px 22px}}
 @media(max-width:350px){#discovery-overlay .discovery-shell{padding-inline:13px}#discovery-overlay .home-card-copy{padding-inline:8px}#discovery-overlay .home-card-image{height:65px}#discovery-overlay .home-featured .home-card-copy{padding:11px}}
 @media(prefers-reduced-motion:reduce){#discovery-overlay,#discovery-overlay button{transition:none!important}}
+</style><style>
+/* Cardápio interno compacto: preserva os títulos e reduz elementos repetidos. */
+#welcome-banner{display:none!important}
+#catalog-content{background:#f8f5ee;min-height:100vh}
+#catalog-content .coffee-menu-banner{display:block;padding:0;border:0;border-radius:0;background:transparent;margin:12px auto 0;max-width:1280px;padding-inline:24px}
+#catalog-content .coffee-menu-banner[hidden]{display:none!important}
+#catalog-content .catalog-coffee-shortcut{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:10px 13px;border:1px solid #ced9cb;border-radius:10px;background:#e9efe5;color:#294632;text-align:left;font-size:14px;font-weight:700}
+#catalog-content .catalog-coffee-shortcut span{flex:1;min-width:0}
+#catalog-content .catalog-coffee-shortcut>i{margin:0;font-size:14px}
+#catalog-content .catalog-coffee-shortcut>i:last-child{font-size:11px}
+#catalog-content #menu-container{padding-top:20px}
+#catalog-content .catalog-product-section{margin:0 0 28px}
+#catalog-content .catalog-category-heading{justify-content:flex-start;text-align:left;margin:0 0 12px;min-height:32px}
+#catalog-content .catalog-category-title{font-family:'Lora',serif;font-size:clamp(20px,5vw,26px);font-weight:600;line-height:1.25;letter-spacing:-.025em;color:#294632;margin:0}
+#catalog-content .coffee-category-entry{min-height:46px;padding:9px 13px;margin:0 0 12px;max-width:none;border-radius:10px;box-shadow:none}
+#catalog-content button:focus-visible{outline:2px solid #a26c32;outline-offset:2px}
+@media(max-width:639px){
+#main-header header>div{padding:4px 12px;min-height:48px}
+#main-header header button{min-width:44px;min-height:44px;justify-content:center}
+#mobile-search-strip{padding:3px 13px}
+#mobile-search-input{min-height:44px}
+#mobile-category-items{padding:5px 11px;gap:6px}
+#mobile-category-items button{min-height:36px;font-size:12px;padding:6px 12px}
+#catalog-content .coffee-menu-banner{margin-top:10px;padding-inline:14px}
+#catalog-content #menu-container{padding:14px 14px calc(90px + env(safe-area-inset-bottom))!important}
+#catalog-content .catalog-product-section{margin-bottom:24px}
+#catalog-content .catalog-category-heading{margin-bottom:9px;min-height:28px}
+#catalog-content .product-list-clean{gap:10px;padding:10px;border:1px solid #e4ddd0;border-radius:14px;box-shadow:none}
+#catalog-content .product-list-clean .product-list-image{width:96px;height:96px;border-radius:10px}
+#catalog-content .product-list-clean h3{font-size:17px;line-height:1.22}
+#catalog-content .product-list-clean .product-summary{color:#62685e!important;line-height:1.35;font-size:13px!important;margin-top:3px}
+#catalog-content .product-list-clean .product-list-price{margin-top:5px;font-size:15px;color:#99501f}
+#catalog-content .product-list-clean .product-list-meta{color:#62685e}
+}
 </style></head>
 <body class="relative min-h-screen">
 
@@ -1502,23 +1536,17 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
     <div id="discovery-sweep"></div>
 
     
-<!-- Faixa de boas-vindas (verde-pinho) -->
-    <div id="welcome-banner" class="bg-[#2C4A34] text-[#F4F1EA] px-6 pt-2 pb-14 sm:pb-20 -mt-px">
-        <div class="max-w-7xl mx-auto text-center">
-            <h2 class="serif-font text-[22px] sm:text-3xl leading-snug">Monte seu pedido do seu jeito</h2>
-            <p class="order-intro-hint">Escolha suas delícias, adicione à cesta e envie seu pedido.</p>
-        </div>
-    </div>
-
-<!-- Conteúdo Principal (folha arredondada encaixando no cabeçalho) -->
-    <div class="relative z-10 -mt-10 sm:-mt-14 bg-[#F4F1EA] rounded-t-[2rem] sm:rounded-t-[2.75rem] shadow-[0_-16px_44px_rgba(20,34,22,0.14)] min-h-screen">
-        <div class="w-11 h-1.5 bg-[#8C8676]/30 rounded-full mx-auto mt-3.5 sm:mt-4"></div>
+<!-- Conteúdo do cardápio: produtos em primeiro lugar -->
+    <div id="welcome-banner" hidden aria-hidden="true"></div>
+    <div id="catalog-content" class="relative z-10 bg-[#F4F1EA] min-h-screen">
         <section id="coffee-menu-banner" class="coffee-menu-banner" aria-label="Montar Coffee Break">
-            <div class="coffee-banner-icon"><i class="fas fa-mug-hot" aria-hidden="true"></i></div>
-            <div class="coffee-banner-copy"><strong>Planejando um Coffee Break?</strong><span>Escolha um modelo, informe os convidados e personalize tudo.</span></div>
-            <button type="button" onclick="openCoffeeWizard()">Montar meu Coffee Break <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            <button type="button" onclick="openCoffeeWizard()" class="catalog-coffee-shortcut">
+                <i class="fas fa-mug-hot" aria-hidden="true"></i>
+                <span>Monte seu Coffee Break</span>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
         </section>
-        <main id="menu-container" class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 space-y-12 sm:space-y-24 pb-32 sm:pb-48">
+        <main id="menu-container" class="max-w-7xl mx-auto px-4 sm:px-6 pb-32 sm:pb-48">
             <!-- Produtos injetados via JS -->
         </main>
     </div>
@@ -4079,7 +4107,7 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             const container = document.getElementById('menu-container');
             container.innerHTML = '';
             const coffeeBanner=document.getElementById('coffee-menu-banner');
-            if(coffeeBanner)coffeeBanner.hidden=Boolean(currentSearch);
+            if(coffeeBanner)coffeeBanner.hidden=Boolean(currentSearch)||(activeGroupCategories && activeGroupCategories.includes('Coffee Breaks'));
 
             // Durante a busca, procura em todo o cardápio (ignora o filtro de departamento)
             const categoriesToRender = (activeGroupCategories && !currentSearch)
@@ -4095,7 +4123,7 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                     const section = document.createElement('section');
                     section.id = sanitizeId(cat);
                     section.dataset.cat = cat;
-                    section.className = 'animate-slide-up mb-10 sm:mb-16';
+                    section.className = 'catalog-product-section';
 
                     let mobileList = `<div class="sm:hidden space-y-2.5">`;
                     items.forEach(item => { mobileList += createProductListItem(item); });
@@ -4106,8 +4134,8 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                     desktopGrid += `</div>`;
 
                     let html = `
-                        <div class="mb-6 sm:mb-10 flex items-center justify-center gap-2.5 text-center">
-                            <h2 class="text-[11px] sm:text-xs tracking-[0.14em] uppercase text-[#8C8676]/80" style="font-family:'DM Sans',sans-serif;">${cat}</h2>
+                        <div class="catalog-category-heading flex items-center gap-2.5">
+                            <h2 class="catalog-category-title">${cat}</h2>
                             <button type="button" onclick="event.stopPropagation(); shareCategoryImage('${String(cat).replace(/'/g, "\\'")}')" class="owner-share-btn w-7 h-7 rounded-full" aria-label="${getOwnerShareActionLabel()} da categoria ${cat}" title="${getOwnerShareActionLabel()}">
                                 ${getOwnerShareIconHtml('text-[9px]')}
                             </button>
@@ -4116,7 +4144,7 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                         ${desktopGrid}
                     `;
 
-                    section.innerHTML = cat==='Coffee Breaks' ? '<button class="coffee-category-entry" type="button" onclick="openCoffeeWizard()"><i class="fas fa-mug-hot" aria-hidden="true"></i><span><strong>Monte seu Coffee Break</strong><small>Escolha por número de pessoas ou monte do zero</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></button>'+html : html;
+                    section.innerHTML = cat==='Coffee Breaks' && activeGroupCategories && !currentSearch ? '<button class="coffee-category-entry" type="button" onclick="openCoffeeWizard()"><i class="fas fa-mug-hot" aria-hidden="true"></i><span><strong>Monte seu Coffee Break</strong></span><i class="fas fa-chevron-right" aria-hidden="true"></i></button>'+html : html;
                     container.appendChild(section);
                 }
             });
@@ -4324,15 +4352,6 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}</option>`)
             if(!el)return;
             const categories=Array.from(document.querySelectorAll('#menu-container section[data-cat]')).map(sec=>sec.dataset.cat);
             el.replaceChildren();
-            if(categories.length && !currentSearch){
-                const coffeeButton=document.createElement('button');
-                coffeeButton.type='button';
-                coffeeButton.className='coffee-mobile-chip';
-                coffeeButton.innerHTML='<i class="fas fa-mug-hot" aria-hidden="true"></i> Montar Coffee';
-                coffeeButton.setAttribute('aria-label','Montar Coffee Break personalizado');
-                coffeeButton.onclick=openCoffeeWizard;
-                el.appendChild(coffeeButton);
-            }
             if(!categories.length){document.getElementById('mobile-category-chips').hidden=true;return;}
             document.getElementById('mobile-category-chips').hidden=false;
             ['Todos',...categories].forEach(cat=>{
