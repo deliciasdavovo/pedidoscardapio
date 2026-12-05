@@ -1258,6 +1258,7 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 /* Cards mobile: título em destaque; descrição e detalhes com peso visual secundário. */
 .product-list-clean .product-summary{color:#898e86!important;font-size:13px!important;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden;white-space:normal;overflow-wrap:break-word;margin-top:4px}
 .product-list-clean .product-summary.expanded{display:block;-webkit-line-clamp:unset!important;overflow:visible}
+.product-list-clean .list-desc-toggle{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#8C8676;background:none;border:0;padding:0;cursor:pointer}
 .product-list-clean h3{color:#292923;font-size:18px;line-height:1.23;font-weight:500;white-space:normal;overflow-wrap:break-word}
 .product-list-clean .product-list-price{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:750;line-height:1.35;letter-spacing:-.015em;color:#BB642A}
 .product-list-clean .product-list-meta{margin-top:4px;font-family:'DM Sans',sans-serif;font-size:11.5px;line-height:1.4;color:#999c96;font-weight:450}
@@ -1584,7 +1585,7 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
         <header><div><p>ENCOMENDAS PARA GRUPOS</p><h2 id="coffee-wizard-title">Monte seu Coffee Break</h2></div><button type="button" onclick="closeCoffeeWizard()" aria-label="Fechar"><i class="fas fa-times"></i></button></header>
         <div class="coffee-wizard-scroll">
           <label for="coffee-people" class="coffee-label">Para quantas pessoas?</label>
-          <div class="coffee-people-control"><button type="button" onclick="changeCoffeePeople(-1)" aria-label="Diminuir convidados">−</button><input id="coffee-people" type="number" inputmode="numeric" min="5" max="10000" step="1" value="20" oninput="updateCoffeeWizardPrices()"><button type="button" onclick="changeCoffeePeople(1)" aria-label="Aumentar convidados">+</button><span>pessoas</span></div>
+          <div class="coffee-people-control"><button type="button" onclick="changeCoffeePeople(-1)" aria-label="Diminuir convidados">−</button><input id="coffee-people" type="number" inputmode="numeric" min="5" max="10000" step="1" value="10" oninput="updateCoffeeWizardPrices()"><button type="button" onclick="changeCoffeePeople(1)" aria-label="Aumentar convidados">+</button><span>pessoas</span></div>
           <p class="coffee-label">Escolha um tipo de Coffee Break</p>
           <div id="coffee-options"></div>
         </div>
@@ -1895,7 +1896,7 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
       price: 209.00,
       description: 'Recomendado para 2 pessoas. Contém 1 pão de bolinha misto, 8 mini empadas, 8 mini esfirras, 2 cupcakes, 1 lanche marroquino, 100g de petit four, 1 água de coco 1L.',
       images: [
-        'COLE_AQUI_O_LINK_DA_IMAGEM_DA_CESTA_AZUL'
+        'img/cesta-de-cafe-da-manha.png'
       ]
     }
 
@@ -2017,7 +2018,7 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
     'Pastelzinho de Queijo',
     'Coxinha',
     'Bolinha de Queijo',
-    'Risólis de Milho',
+    'Risoles de Milho',
     'Kibe Tradicional'
   ],
 
@@ -2055,9 +2056,9 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
       description: 'Bolinha de queijo douradinha.',
       images: ['https://images.unsplash.com/photo-1541544741938-0af808891cc5?auto=format&fit=crop&q=80&w=900']
     },
-    'Risólis de Milho': {
+    'Risoles de Milho': {
       price: 1.30,
-      description: 'Risólis crocante por fora e cremoso por dentro.',
+      description: 'Risoles crocante por fora e cremoso por dentro.',
       images: ['https://images.unsplash.com/photo-1541544741938-0af808891cc5?auto=format&fit=crop&q=80&w=900']
     },
     'Kibe Tradicional': {
@@ -2081,7 +2082,7 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
                { 
                 id: 'paodequeijoespeciais', 
                 name: 'Pão de queijo Especiais', 
-                description: 'Pão de queijos gourmets com a opção de recheados, folhados', 
+                description: 'Pães de queijo gourmets, com opção de recheados e folhados.', 
                 category: 'Mini salgados', 
                 image: 'img/pao-de-queijo-especial.png',
                 price: 2.20, 
@@ -2122,11 +2123,12 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
   price: 2.50,
   priceKg: 74.00,
   units: ['un', 'kg'],
+  sizeGroupLabel: 'Formato',
   flavors: ['Presunto', 'Frango', 'Queijo', 'Peito de peru', 'Palmito com milho', 'Brócolis', 'Alho poró'],
   sizes: [
     { label: 'Cortadinho', price: 1.80, image: 'img/cortadinhos-folhados.jpeg' },
     { label: 'Trouxinha', price: 2.20, image: 'img/mini_sonho_1_bz8dwc.png' },
-    { label: 'Hungáro', price: 2.20, image: 'img/IMG_2871_sbheqq.jpg' }
+    { label: 'Húngaro', price: 2.20, image: 'img/IMG_2871_sbheqq.jpg' }
   ]
 },
 
@@ -2588,6 +2590,7 @@ variants: {
   price: 4.50,
   priceKg: 52.00,
   units: ['un', 'kg'],
+  sizeGroupLabel: 'Massa', flavorGroupLabel: 'Recheio',
 
   // RECHEIOS
   flavors: [
@@ -2663,6 +2666,7 @@ variants: {
   image: 'img/muffin_jyhpsq.png',
   price: 5.50,
   units: ['un'],
+  flavorGroupLabel: 'Sabor e cobertura',
   flavors: [
     'Cenoura',
     'Limão',
@@ -2766,6 +2770,7 @@ price: 34.00,
   price: 5.50,
   priceKg: 60.00,
   units: ['un', 'kg'],
+  sizeGroupLabel: 'Opção',
     sizes: [
                     { label: 'Carolinas', price: 2.00 },
                     { label: 'Samantha', price: 5.50 }
@@ -2784,7 +2789,7 @@ price: 34.00,
 {
   id: 'dp_donuts',
   name: 'Donuts',
-  description: 'Donuts recheado com coberturas deliciosas.',
+  description: 'Donuts recheados com coberturas deliciosas.',
   category: 'Doces panificação',
   image: 'img/donuts_q0ibc6.png',
   price: 8.80,
@@ -2851,7 +2856,7 @@ price: 34.00,
 {
   id: 'bc_redondo',
   name: 'Bolo Redondo',
-  description: 'Bolo caseiro, selecione o tamanho e sabor ;)',
+  description: 'Bolo caseiro. Selecione o tamanho e o sabor.',
   category: 'Bolos caseiros',
   image: 'img/bolo-redondo.jpg',
   price: 18.00,
@@ -2860,7 +2865,7 @@ price: 34.00,
     sizes: [
                     { label: 'Pequeno', price: 18.00, description: 'Rende aprox. 6 fatias'},
                     { label: 'Vitrine', price: 28.00, description: 'Rende aprox. 8 fatias' },
-                    { label: 'Tam. familia', price: 75.00, description: 'Rende aprox. 20 fatias' }
+                    { label: 'Tam. família', price: 75.00, description: 'Rende aprox. 20 fatias' }
                 ]
 },
 {
@@ -3008,6 +3013,7 @@ price: 34.00,
   image: 'img/WhatsApp_Image_2026-02-26_at_15.46.55_2_lxsw4c.jpg',
   price: 6.50,
   units: ['un'],
+  sizeGroupLabel: 'Versão', flavorGroupLabel: 'Formato',
   sizes: [
     { label: 'Tradicional', price: 6.50 },
     { label: 'Gourmet (chocolate belga)', price: 8.50 }
@@ -3104,14 +3110,14 @@ price: 34.00,
     },
 
     'Chocolate': {
-      description: 'Massa amenteigada de chocolate.',
+      description: 'Massa amanteigada de chocolate.',
       price: 0.70,
       priceKg: 60.00,
       images: ['https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&q=80&w=900']
     },
 
     'Baunilha com Goiabada': {
-      description: 'Massade baunilha em formato de florzinha com goisabda no meio.',
+      description: 'Massa de baunilha em formato de florzinha com goiabada no meio.',
       price: 0.70,
       priceKg: 60.00,
       images: ['https://images.unsplash.com/photo-1542826438-8b3e3d6a0d3f?auto=format&fit=crop&q=80&w=900']
@@ -3124,14 +3130,14 @@ price: 34.00,
     },
 
     'Mini chocolate': {
-      description: 'Massa amenteigada de chocolate.',
+      description: 'Massa amanteigada de chocolate.',
       price: 0.50,
       priceKg: 60.00,
       images: ['https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&q=80&w=900']
     },
 
     'Mini baunilha com goiabada': {
-      description: 'Massade baunilha em formato de florzinha com goisabda no meio.',
+      description: 'Massa de baunilha em formato de florzinha com goiabada no meio.',
       price: 0.50,
       priceKg: 60.00,
       images: ['https://images.unsplash.com/photo-1542826438-8b3e3d6a0d3f?auto=format&fit=crop&q=80&w=900']
@@ -3240,7 +3246,7 @@ price: 34.00,
             {
   id: 'bg_papai_noel',
   name: 'Bolo Papai Noel',
-  description: 'Bolo temático de Papai Noel recehado de brigadeiro branco e morangos frescos. Bolo da foto mais ou menos 1,2kg',
+  description: 'Bolo temático de Papai Noel recheado com brigadeiro branco e morangos frescos. O bolo da foto tem aproximadamente 1,2 kg.',
   category: 'Especiais de Natal',
   image: 'img/bolo-papai-noel.png',
   priceKg: 98.00,
@@ -3284,7 +3290,7 @@ price: 34.00,
             {
   id: 'ms_mini_mousse',
   name: 'Mini Mousse',
-  description: 'Mini mousse caseiro, esoclhe seu sabor.',
+  description: 'Mini mousse caseiro. Escolha seu sabor.',
   category: 'Mini sobremesas',
   image: 'img/WhatsApp_Image_2026-02-27_at_14.23.25_2_fnqv2e.jpg',
   price: 6.50,
@@ -3311,7 +3317,7 @@ price: 34.00,
 {
   id: 'su_coxinhademorango',
   name: 'Coxinha de morango',
-  description: 'Brigadeiro recheado com morango',
+  description: 'Brigadeiro recheado com morango.',
   category: 'Sobremesas unitárias',
   image: 'img/coxinha-de-morango.png',
   price: 11.90,
@@ -3442,13 +3448,14 @@ price: 34.00,
           price: 5.25,
   priceKg: 89.00,
   units: ['un','kg'],
-      flavors: ['Toalha feupuda', 'Chocolate com recheio de brigadeiro', 'Abacaxi com coco']
+  flavorGroupLabel: 'Tipo',
+      flavors: ['Toalha felpuda', 'Chocolate com recheio de brigadeiro', 'Abacaxi com coco']
 
 },
 {
   id: 'bg_confeitado',
   name: 'Bolo Confeitado',
-  description: 'Bolo confeitado 1kg com sabores variados.  Recomendamos aprox. 100g/ 150g de bolo por pessoa, assim para 10 pessoas mais ou menos 1kg - 1,5kg de bolo',
+  description: 'Bolo confeitado de 1 kg com sabores variados. Recomendamos de 100 g a 150 g por pessoa — para 10 pessoas, cerca de 1 kg a 1,5 kg.',
   category: 'Bolos gelados',
   image: 'img/bolo-confeitado.jpg',
       price: 89.00,
@@ -3528,7 +3535,7 @@ price: 34.00,
 {
   id: 'td_torta_holandesa',
   name: 'Torta Holandesa',
-  description: 'Torta holandesa artesanal — 82,00 R$/kg',
+  description: 'Torta holandesa artesanal — R$ 82,00/kg',
   category: 'Tortas doces',
   image: 'img/torta-holandesa.jpg',
   units: ['un'],
@@ -4192,12 +4199,10 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             const estimatedUnit = hasEstimatedUnitPrice(item);
             
             const initialQty = item.isKit ? 10 : (item.units[0] === 'kg' ? 0.5 : 1);
-            const initialPrice = item.isKit
-                ? (getKitComputedTotal(item, initialQty) / initialQty)
-                : (hasSizes ? item.sizes[0].price : (item.units[0] === 'kg' ? item.priceKg : item.price));
+            const initialPrice = getDefaultDisplayPrice(item);
             const unitSuffix = item.isKit ? '/pessoa' : (item.units[0] === 'kg' ? '/kg' : '/un');
             const initialPriceLabel = estimatedUnit
-                ? `<span class="block text-[10px] uppercase tracking-[0.08em] font-semibold text-[#8C8676] mb-1">Valor aproximado</span>R$ ${getRoundedEstimatedUnitPrice(item).toFixed(2).replace('.', ',')}/un <span class="block text-[11px] font-normal text-[#8C8676] mt-1">R$ ${item.priceKg.toFixed(2).replace('.', ',')}/kg</span>`
+                ? `<span class="block text-[10px] uppercase tracking-[0.08em] font-semibold text-[#8C8676] mb-1">Preço fechado por unidade</span>R$ ${initialPrice.toFixed(2).replace('.', ',')}/un <span class="block text-[11px] font-normal text-[#8C8676] mt-1">R$ ${item.priceKg.toFixed(2).replace('.', ',')}/kg · unidade aproximada, pesada por quilo</span>`
                 : `R$ ${initialPrice.toFixed(2).replace('.', ',')} ${unitSuffix}`;
 
             return `
@@ -4259,11 +4264,11 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                             <!-- Seleção de Tamanho (Aro) -->
                             ${hasSizes ? `
                             <div class="space-y-2">
-                                <label class="text-[12px] font-semibold text-[#8C8676]">Tamanho</label>
+                                <label class="text-[12px] font-semibold text-[#8C8676]">${item.sizeGroupLabel || 'Tamanho'}</label>
 <div class="product-size-choices bg-[#ECE9E1] p-1 rounded-xl">
                                     ${item.sizes.map((s, idx) => `
                                         <button onclick="setCardSize('${item.id}', ${idx})" id="size-${item.id}-${idx}" class="size-btn ${idx === 0 ? 'bg-[#2C4A34] text-white' : 'text-[#8C8676]/60'} py-2 rounded-lg text-[12px] font-medium transition-all">
-                                            ${s.label}
+                                            ${s.label}${getSizeOptionPriceText(item, s.label)}
                                         </button>
                                     `).join('')}
                                 </div>
@@ -4273,9 +4278,9 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                             <!-- Seleção de Sabores -->
                             ${hasFlavors ? `
                             <div class="space-y-2">
-                                <label class="text-[12px] font-semibold text-[#8C8676]">Sabor/Tipo</label>
+                                <label class="text-[12px] font-semibold text-[#8C8676]">${item.flavorGroupLabel || 'Sabor/Tipo'}</label>
                                 <select id="flavor-${item.id}" onchange="onFlavorChange('${item.id}')" class="w-full min-h-[42px] bg-[#F4F1EA] border border-[#8C8676]/15 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#8C8676]/20 appearance-none text-[#22201C]">
-${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}</option>`).join('')}                                </select>
+${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}${getFlavorOptionPriceText(item, f.label)}</option>`).join('')}                                </select>
                             </div>
                             ` : ''}
 
@@ -4678,47 +4683,27 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}</option>`)
             let suffix = item.isKit ? '/pessoa' : (unit === 'kg' ? '/kg' : '/un');
 
             if (item.isKit) {
-                const total = getKitComputedTotal(item, qty);
-                const unitPrice = qty > 0 ? total / qty : 0;
+                const unitPrice = getKitPerPersonRounded(item, qty);
+                const total = unitPrice * qty;
                 document.getElementById('unit-price-label-' + id).innerText = 'R$ ' + unitPrice.toFixed(2).replace('.', ',') + ' ' + suffix;
                 document.getElementById('price-preview-' + id).innerText = 'R$ ' + total.toFixed(2).replace('.', ',');
                 return;
             }
 
-            if (unit === 'kg') {
-                price = item.priceKg;
-            } else if (item.sizes && item.sizes.length > 0) {
-                const activeIdx = Array.from(document.querySelectorAll(`[id^="size-${id}-"]`)).findIndex(b => b.classList.contains('bg-[#2C4A34]'));
-                price = item.sizes[Math.max(0, activeIdx)].price;
-            } else {
-                price = item.price;
-            }
-
             const select = document.getElementById(`flavor-${id}`);
             const selectedFlavor = select ? select.value : null;
-            if(unit==='kg' && item.sizes?.length){const active=Array.from(document.querySelectorAll(`[id^="size-${id}-"]`)).findIndex(b=>b.classList.contains('bg-[#2C4A34]'));price=getUnitPriceForSelection(item,unit,selectedFlavor,item.sizes[Math.max(0,active)].label);}
+            const activeSizeIdx = (item.sizes && item.sizes.length > 0)
+                ? Array.from(document.querySelectorAll(`[id^="size-${id}-"]`)).findIndex(b => b.classList.contains('bg-[#2C4A34]'))
+                : -1;
+            const activeSizeLabel = activeSizeIdx >= 0 ? item.sizes[activeSizeIdx].label : null;
+            // Fonte unica: o mesmo preco que o carrinho cobra (ja arredondado
+            // quando a unidade e estimada). Sem "aprox." no preco.
+            price = getUnitPriceForSelection(item, unit, selectedFlavor, activeSizeLabel);
 
-            if (!item.sizes && selectedFlavor && item.variants && item.variants[selectedFlavor]) {
-                const variant = item.variants[selectedFlavor];
-
-                if (unit === 'kg' && typeof variant.priceKg === 'number') {
-                    price = variant.priceKg;
-                }
-
-                if (unit !== 'kg' && typeof variant.price === 'number') {
-                    price = variant.price;
-                }
-            }
-
-            const isEstimatedUnit = unit === 'un' && hasEstimatedUnitPrice(item);
-            const displayPrice = isEstimatedUnit ? Math.round(price) : price;
-            const priceLabel = isEstimatedUnit
-                ? 'aprox. R$ ' + displayPrice.toFixed(2).replace('.', ',') + ' /un'
-                : 'R$ ' + price.toFixed(2).replace('.', ',') + ' ' + suffix;
-
+            const priceLabel = 'R$ ' + price.toFixed(2).replace('.', ',') + ' ' + suffix;
             document.getElementById('unit-price-label-' + id).innerText = priceLabel;
             document.getElementById('price-preview-' + id).innerText =
-                (isEstimatedUnit ? 'aprox. ' : '') + 'R$ ' + (displayPrice * qty).toFixed(2).replace('.', ',');
+                'R$ ' + (price * qty).toFixed(2).replace('.', ',');
         }
 
 function readCheckoutPreferences() {
@@ -4864,7 +4849,34 @@ function readCheckoutPreferences() {
                 if (unit !== 'kg' && typeof variant.price === 'number') price = variant.price;
             }
 
+            // Politica de precos (2026-12-05): itens vendidos por unidade E por quilo
+            // tem o preco unitario arredondado para o real cheio mais proximo. Esse
+            // valor arredondado e o preco cobrado E o preco exibido (lista = cesta).
+            // O preco por quilo (unit === 'kg') continua exato, sem arredondamento.
+            // Itens sem preco por quilo (ex.: R$ 82,80) nao sao arredondados.
+            if (unit !== 'kg' && hasEstimatedUnitPrice(item) && typeof price === 'number') {
+                price = Math.round(price);
+            }
+
             return price;
+        }
+
+        // Preco da opcao de sabor/tamanho, como texto (" · R$ 2,20"), ou '' quando
+        // a opcao nao tem preco proprio (o preco do tamanho manda, ou e o base).
+        function getFlavorOptionPriceText(item, flavorLabel) {
+            if (!item || !item.variants || !item.variants[flavorLabel]) return '';
+            if (item.sizes && item.sizes.length) return '';
+            const unit = (item.units && item.units[0] === 'kg') ? 'kg' : 'un';
+            const p = getUnitPriceForSelection(item, unit, flavorLabel, null);
+            if (typeof p !== 'number' || !Number.isFinite(p)) return '';
+            return ' \u00b7 R$ ' + p.toFixed(2).replace('.', ',');
+        }
+        function getSizeOptionPriceText(item, sizeLabel) {
+            if (!item || !item.sizes) return '';
+            const unit = (item.units && item.units[0] === 'kg') ? 'kg' : 'un';
+            const p = getUnitPriceForSelection(item, unit, null, sizeLabel);
+            if (typeof p !== 'number' || !Number.isFinite(p)) return '';
+            return ' \u00b7 R$ ' + p.toFixed(2).replace('.', ',');
         }
 
         function getImageForSelection(item, flavor = null, size = null) {
@@ -4939,10 +4951,10 @@ function readCheckoutPreferences() {
         }
         function closeCoffeeWizard(){document.getElementById('coffee-wizard').classList.add('hidden');if(document.getElementById('cart-modal').classList.contains('invisible')&&document.getElementById('kit-flavor-modal').classList.contains('invisible'))document.body.classList.remove('cart-open');}
         function coffeePeople(){const n=Number(document.getElementById('coffee-people').value);return Number.isInteger(n)&&n>=5&&n<=10000?n:null;}
-        function changeCoffeePeople(delta){const input=document.getElementById('coffee-people');input.value=Math.max(5,Math.min(10000,(coffeePeople()||20)+delta));updateCoffeeWizardPrices();}
+        function changeCoffeePeople(delta){const input=document.getElementById('coffee-people');input.value=Math.max(5,Math.min(10000,(coffeePeople()||10)+delta));updateCoffeeWizardPrices();}
         function chooseCoffeeWizard(id){coffeeWizardChoice=id;document.querySelectorAll('[data-coffee]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.coffee===id)));updateCoffeeWizardPrices();}
         function coffeeMoney(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
-        function updateCoffeeWizardPrices(){const n=coffeePeople();const selected=MENU_ITEMS.find(i=>i.id===coffeeWizardChoice&&i.isKit);document.querySelectorAll('[data-coffee-price]').forEach(el=>{const item=MENU_ITEMS.find(i=>i.id===el.dataset.coffeePrice);el.textContent=n&&item?coffeeMoney(getKitComputedTotal(item,n)/n)+' por pessoa · sugestão':'';});document.getElementById('coffee-wizard-estimate').textContent=!n?'Informe a quantidade (mínimo 5 pessoas)':selected?'Sugestão para '+n+' pessoas: '+coffeeMoney(getKitComputedTotal(selected,n)):'Total conforme os produtos escolhidos';}
+        function updateCoffeeWizardPrices(){const n=coffeePeople();const selected=MENU_ITEMS.find(i=>i.id===coffeeWizardChoice&&i.isKit);document.querySelectorAll('[data-coffee-price]').forEach(el=>{const item=MENU_ITEMS.find(i=>i.id===el.dataset.coffeePrice);el.textContent=n&&item?coffeeMoney(getKitPerPersonRounded(item,n))+' por pessoa · sugestão':'';});document.getElementById('coffee-wizard-estimate').textContent=!n?'Informe a quantidade (mínimo 5 pessoas)':selected?'Sugestão para '+n+' pessoas: '+coffeeMoney(getKitTotalRounded(selected,n)):'Total conforme os produtos escolhidos';}
         function startCoffeeWizard(){const n=coffeePeople();if(!n){document.getElementById('coffee-people').reportValidity();showValidationPopup('Informe uma quantidade válida de pessoas (mínimo 5).');return;}const item=coffeeWizardChoice==='custom'?{name:'Coffee personalizado',isKit:true,composition:[],custom:true}:MENU_ITEMS.find(i=>i.id===coffeeWizardChoice&&i.isKit);if(!item)return;closeCoffeeWizard();const discovery=document.getElementById('discovery-overlay');if(discovery&&discovery.style.display!=='none'){discovery.style.display='none';goToCategory('Coffee Breaks');}openKitFlavorModal(item,n);}
         function kitExtraProducts(){return MENU_ITEMS.filter(i=>!i.isKit&&i.category!=='Cestas de café da manhã'&&i.units?.some(u=>u==='un'||u==='kg'));}
         function kitExtraPicker(){return `<details id="kit-extra-picker" class="kit-extra-picker" ${pendingKitSelection.entries.length?'':'open'}><summary><i class="fas fa-plus-circle" aria-hidden="true"></i> Acrescentar outro produto</summary><label for="kit-extra-category">Categoria</label><select id="kit-extra-category" onchange="refreshKitExtraProducts()"><option value="">Todas as categorias</option>${CATEGORIES.filter(cat=>kitExtraProducts().some(i=>i.category===cat)).map(cat=>`<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}</select><label for="kit-extra-product">Produto</label><select id="kit-extra-product" onchange="refreshKitExtraOptions()"></select><div id="kit-extra-options"></div><button type="button" class="coffee-main-action" onclick="addKitExtraProduct()">Adicionar à composição</button></details>`;}
@@ -5147,7 +5159,7 @@ function v2Distribute(idx){const entry=getKitEntry(idx);if(!entry)return;const i
                 const progress=document.getElementById('v2-kit-progress-'+entry.idx); if(progress){const n=collectKitFlavorRows(entry.idx).reduce((s,r)=>s+r.qty,0);const delta=entry.qty-n;progress.textContent='Escolhido: '+formatKitQty(n,entry.unit)+(Math.abs(delta)<.001?' · Conforme sugestão':n===0?' · Item removido':delta>0?' · Abaixo da sugestão':' · Acima da sugestão');progress.classList.toggle('v2-complete',Math.abs(delta)<.001);}
                 total += entryTotal;
                 const entryTotalEl = document.getElementById(`kit-entry-total-${entry.idx}`);
-                if (entryTotalEl) entryTotalEl.innerText = 'R$ ' + entryTotal.toFixed(2);
+                if (entryTotalEl) entryTotalEl.innerText = entryTotal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
             });
 
             document.getElementById('kit-flavor-total').innerText = total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const pp=document.getElementById('kit-per-person');if(pp)pp.textContent=(total/pendingKitSelection.peopleQty).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' por pessoa';
@@ -5182,7 +5194,7 @@ function v2Distribute(idx){const entry=getKitEntry(idx);if(!entry)return;const i
             if (!item || !item.sizes) return [];
 
             const vitrineSize = item.sizes.find(s => s.label === 'Vitrine');
-            const familySize = item.sizes.find(s => s.label === 'Tam. familia');
+            const familySize = item.sizes.find(s => s.label === 'Tam. família');
             const vitrinePrice = vitrineSize?.price || 28;
             const familyPrice = familySize?.price || 72;
 
@@ -5226,7 +5238,7 @@ function v2Distribute(idx){const entry=getKitEntry(idx);if(!entry)return;const i
                     unit: 'un',
                     qty: bestPlan.familyQty,
                     flavor: comp.flavor || 'Chocomousse',
-                    size: 'Tam. familia'
+                    size: 'Tam. família'
                 });
             }
 
@@ -5276,6 +5288,34 @@ function v2Distribute(idx){const entry=getKitEntry(idx);if(!entry)return;const i
 
                 return sum + (getUnitPriceForSelection(subItem, comp.unit, getDefaultFlavorForKitItem(subItem,comp), comp.size) * comp.qty);
             }, 0);
+        }
+
+        // Preco por pessoa do kit, arredondado para o real cheio mais proximo.
+        // Fonte unica do preco do kit em lista, card, montador (Coffee Wizard) e
+        // compartilhamento: total do kit = preco por pessoa arredondado x pessoas.
+        function getKitPerPersonRounded(item, peopleQty) {
+            const n = Number(peopleQty) || 0;
+            if (!item || !item.isKit || n <= 0) return 0;
+            return Math.round(getKitComputedTotal(item, n) / n);
+        }
+        function getKitTotalRounded(item, peopleQty) {
+            return getKitPerPersonRounded(item, peopleQty) * (Number(peopleQty) || 0);
+        }
+        // Selecao padrao de um item (primeiro sabor e primeiro tamanho, na unidade
+        // padrao). Lista e card mostram o preco dessa selecao, que e o mesmo preco
+        // cobrado quando o cliente adiciona sem trocar nada.
+        function getDefaultSelection(item) {
+            const unit = (item.units && item.units[0] === 'kg') ? 'kg' : 'un';
+            const flavorList = getFlavorList(item);
+            const flavor = flavorList.length ? flavorList[0].label : null;
+            const size = (item.sizes && item.sizes.length) ? item.sizes[0].label : null;
+            return { unit, flavor, size };
+        }
+        function getDefaultDisplayPrice(item) {
+            if (item.isKit) return getKitPerPersonRounded(item, 10);
+            const sel = getDefaultSelection(item);
+            const p = getUnitPriceForSelection(item, sel.unit, sel.flavor, sel.size);
+            return (typeof p === 'number' && Number.isFinite(p)) ? p : (item.price || item.priceKg || 0);
         }
 
         function addToCart(id) {
@@ -5516,7 +5556,7 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
             if(mobileTotal){mobileTotal.textContent=subtotal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});mobileTotal.hidden=count===0;}
             document.getElementById('cart-badge').innerText = count;
             document.getElementById('cart-badge').classList.toggle('hidden', count === 0);
-            document.getElementById('header-total').innerText = 'R$ ' + subtotal.toFixed(2);
+            document.getElementById('header-total').innerText = subtotal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
             document.getElementById('sticky-total').innerText = subtotal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
             const reviewTotal = document.getElementById('cart-review-total');
@@ -5566,8 +5606,8 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
                                     ${item.size ? `<span class="text-[11px] bg-[#8C8676]/10 text-[#8C8676] px-2 py-0.5 rounded-full font-semibold">${item.size}</span>` : ''}
                                     ${item.flavor ? `<span class="text-[11px] bg-[#22201C]/5 text-[#22201C] px-2.5 py-1 rounded-full font-semibold">Sabor: ${item.flavor}</span>` : ''}
                                 </div>
-                                <p class="text-[12px] text-[#8C8676]/70 font-medium mt-1">${estimatedUnit ? 'aprox. ' : ''}R$ ${item.finalPrice.toFixed(2).replace('.', ',')} /${unitLabel}</p>
-                                ${estimatedUnit ? '<p class="text-[10px] leading-relaxed text-[#8C8676]/60 mt-1">Valor unitário estimado pelo peso. O preço final é calculado por quilo.</p>' : ''}
+                                <p class="text-[12px] text-[#8C8676]/70 font-medium mt-1">R$ ${item.finalPrice.toFixed(2).replace('.', ',')} /${unitLabel}</p>
+                                ${estimatedUnit ? '<p class="text-[10px] leading-relaxed text-[#8C8676]/60 mt-1">Preço fechado por unidade.</p>' : ''}
                             </div>
                             <button onclick="removeFromCart(${idx})" aria-label="Remover ${escapeHtml(item.name)}" class="text-red-300 hover:text-red-600 transition-colors p-2">
                                 <i class="fas fa-trash-alt text-sm"></i>
@@ -5579,7 +5619,7 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
                                 <input class="cart-edit-qty" type="number" aria-label="Quantidade de ${escapeHtml(item.name)} em ${unitLabel}" inputmode="${item.unit==='kg'?'decimal':'numeric'}" min="${item.unit==='kg'?0.1:1}" step="${item.unit==='kg'?0.1:1}" value="${item.qty.toFixed(item.unit==='kg'?1:0)}" onchange="setCartQty(${idx},this)">
                                 <button onclick="updateCartQty(${idx}, 1)" class="w-8 h-8 flex items-center justify-center text-[#2C4A34] text-xs hover:bg-[#2C4A34]/5 active:bg-[#2C4A34]/10 transition-colors"><i class="fas fa-plus"></i></button>
                             </div>
-                            <span class="text-base font-bold text-[#22201C]">${estimatedUnit ? 'aprox. ' : ''}R$ ${(item.finalPrice * item.qty).toFixed(2).replace('.', ',')}</span>
+                            <span class="text-base font-bold text-[#22201C]">R$ ${(item.finalPrice * item.qty).toFixed(2).replace('.', ',')}</span>
                         </div>
                         <button type="button" class="cart-edit-link" onclick="editCartItem(${idx})"><i class="fas fa-pen" aria-hidden="true"></i> Editar produto</button>
                     </div>
@@ -5634,7 +5674,7 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
                 lines.push(details.join(' • '));
             }
 
-            lines.push('*' + formatWhatsAppMoney(subtotal) + (estimatedUnit ? ' aprox.' : '') + '*');
+            lines.push('*' + formatWhatsAppMoney(subtotal) + '*');
 
             return lines.join('\n');
         }
@@ -6314,7 +6354,7 @@ function getRoundedEstimatedUnitPrice(item) {
 
 function getEstimatedUnitPriceText(item) {
     if (!hasEstimatedUnitPrice(item)) return '';
-    return 'aprox. R$ ' + getRoundedEstimatedUnitPrice(item).toFixed(2).replace('.', ',') + '/un';
+    return 'R$ ' + getRoundedEstimatedUnitPrice(item).toFixed(2).replace('.', ',') + '/un';
 }
 
 function getKgPriceText(item) {
@@ -6327,8 +6367,7 @@ function getSharePriceLines(item) {
     const formatMoney = value => 'R$ ' + Number(value).toFixed(2).replace('.', ',');
 
     if (item.isKit) {
-        const kitTotal = getKitComputedTotal(item, 10);
-        lines.push(formatMoney(kitTotal / 10) + '/pessoa');
+        lines.push(formatMoney(getKitPerPersonRounded(item, 10)) + '/pessoa');
         return lines;
     }
 
@@ -6346,7 +6385,8 @@ function getSharePriceLines(item) {
                 const specificPrice = source && source.sizePrices
                     ? source.sizePrices[size.label]
                     : undefined;
-                const value = typeof specificPrice === 'number' ? specificPrice : size.price;
+                let value = typeof specificPrice === 'number' ? specificPrice : size.price;
+                if (sizeSuffix === '/un' && hasEstimatedUnitPrice(item) && typeof value === 'number') value = Math.round(value);
 
                 if (typeof value === 'number') {
                     parts.push(size.label + ' · ' + formatMoney(value) + sizeSuffix);
@@ -6369,7 +6409,7 @@ function getSharePriceLines(item) {
         if (hasUn && typeof unitPrice === 'number') {
             const displayedUnitPrice = hasKg ? Math.round(unitPrice) : unitPrice;
             parts.push(
-                (hasKg ? 'Unidade estimada · aprox. ' : 'Unidade · ') +
+                'Unidade · ' +
                 formatMoney(displayedUnitPrice) +
                 '/un'
             );
@@ -6509,7 +6549,7 @@ function getSharePriceLines(item) {
 
     if (hasUn && typeof item.price === 'number') {
         lines.push(
-            (hasKg ? 'Unidade estimada · aprox. ' : 'Unidade · ') +
+            'Unidade · ' +
             formatMoney(hasKg ? Math.round(item.price) : item.price) +
             '/un'
         );
@@ -6606,8 +6646,7 @@ function getShareItemStartingPrice(item) {
     const formatMoney = value => 'R$ ' + Number(value).toFixed(2).replace('.', ',');
 
     if (item.isKit) {
-        const kitTotal = getKitComputedTotal(item, 10);
-        return formatMoney(kitTotal / 10) + '/pessoa';
+        return formatMoney(getKitPerPersonRounded(item, 10)) + '/pessoa';
     }
 
     const flavors = getFlavorList(item);
@@ -6619,7 +6658,7 @@ function getShareItemStartingPrice(item) {
         const prices = [];
 
         item.sizes.forEach(size => {
-            if (typeof size.price === 'number') prices.push(size.price);
+            if (typeof size.price === 'number') prices.push(hasEstimatedUnitPrice(item) && hasUn ? Math.round(size.price) : size.price);
         });
 
         flavors.forEach(flavor => {
@@ -6677,7 +6716,7 @@ function getShareItemStartingPrice(item) {
                 ? variant.price
                 : (typeof flavor.price === 'number' ? flavor.price : item.price);
 
-            if (typeof value === 'number') unitPrices.push(value);
+            if (typeof value === 'number') unitPrices.push(hasEstimatedUnitPrice(item) && hasUn ? Math.round(value) : value);
         });
     } else if (typeof item.price === 'number') {
         unitPrices.push(item.price);
@@ -7252,7 +7291,7 @@ async function buildProductShareBlob(item, options = {}) {
         drawShareSectionLabel(
             ctx,
             isSimpleKgAndUnit
-                ? 'Valor aproximado'
+                ? 'Preço por unidade'
                 : (useCompactUnitPriceRows ? 'Preços · por unidade' : 'Valores'),
             startX,
             priceY
@@ -7613,8 +7652,8 @@ async function buildCategoryShareBlobs(categoryName) {
             price = getKgPriceText(item);
             const estimatedWeight = getShareEstimatedUnitWeightText(item);
             estimated =
-                'aprox. R$ ' +
-                item.price.toFixed(2).replace('.', ',') +
+                'R$ ' +
+                getDefaultDisplayPrice(item).toFixed(2).replace('.', ',') +
                 '/un' +
                 (estimatedWeight ? ' · ' + estimatedWeight : '');
         }
@@ -8137,18 +8176,15 @@ function createProductListItem(item) {
     let priceText;
     let secondaryPriceText = '';
     if (item.isKit) {
-        const kitTotal = getKitComputedTotal(item, 10);
-        priceText = 'a partir de R$ ' + (kitTotal / 10).toFixed(2).replace('.', ',') + '/pessoa';
-    } else if (hasSizes) {
-        priceText = 'a partir de R$ ' + item.sizes[0].price.toFixed(2).replace('.', ',');
-    } else if (hasEstimatedUnitPrice(item)) {
-        priceText = getEstimatedUnitPriceText(item);
-        secondaryPriceText = 'R$ ' + item.priceKg.toFixed(2).replace('.', ',') + '/kg';
-    } else if (item.units && item.units[0] === 'kg') {
-        priceText = 'R$ ' + (item.priceKg || 0).toFixed(2).replace('.', ',') + '/kg';
+        priceText = 'a partir de R$ ' + getKitPerPersonRounded(item, 10).toFixed(2).replace('.', ',') + '/pessoa';
     } else {
-        const basePrice = item.price || item.priceKg || 0;
-        priceText = 'R$ ' + basePrice.toFixed(2).replace('.', ',') + '/un';
+        // Preco da selecao padrao (primeiro sabor/tamanho) — o mesmo que a cesta cobra.
+        const defaultPrice = getDefaultDisplayPrice(item);
+        const defaultUnit = (item.units && item.units[0] === 'kg') ? 'kg' : 'un';
+        priceText = 'R$ ' + (Number.isFinite(defaultPrice) ? defaultPrice : 0).toFixed(2).replace('.', ',') + '/' + defaultUnit;
+        if (hasEstimatedUnitPrice(item) && defaultUnit === 'un') {
+            secondaryPriceText = 'R$ ' + item.priceKg.toFixed(2).replace('.', ',') + '/kg';
+        }
     }
 
     const flavorCount = hasFlavors ? item.flavors.length : 0;
@@ -8175,6 +8211,7 @@ function createProductListItem(item) {
             <div class="flex-grow min-w-0">
                 <h3 class="serif-font text-[17px] text-[#22201C] leading-snug">${escapeHtml(item.name)}</h3>
                 <p class="product-summary text-[13px] leading-relaxed mt-1">${escapeHtml(item.description)}</p>
+                ${item.description && item.description.length > 90 ? `<button type="button" class="list-desc-toggle" onclick="event.stopPropagation(); toggleListDescription(this)" aria-expanded="false">Ver mais</button>` : ''}
                 <p class="product-list-price mt-2">${priceText}</p>
                 ${miniMeta ? `<p class="product-list-meta">${escapeHtml(miniMeta)}</p>` : ''}
             </div>
@@ -8187,7 +8224,7 @@ function toggleListDescription(button) {
     const summary=button.closest('.product-list-item')?.querySelector('.product-summary');
     if(!summary)return;
     const expanded=summary.classList.toggle('expanded');
-    button.textContent=expanded?'Ver menos':'Ler descrição completa';
+    button.textContent=expanded?'Ver menos':'Ver mais';
     button.setAttribute('aria-expanded',String(expanded));
 }
 
@@ -8301,13 +8338,13 @@ function buildProductModalContent(item) {
             ${hasSizes ? `
             <div class="modal-choice-group">
                 <div class="modal-choice-heading">
-                    <span>Tamanho</span>
+                    <span>${item.sizeGroupLabel || 'Tamanho'}</span>
                     
                 </div>
                 <div class="modal-segmented-control" style="grid-template-columns: repeat(${item.sizes.length}, minmax(0, 1fr));">
                     ${item.sizes.map((s, idx) => `
                         <button type="button" onclick="setModalSize(${idx})" id="modal-size-${idx}" class="modal-segment-btn ${idx === 0 ? 'is-active' : ''}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
-                            ${escapeHtml(s.label)}
+                            ${escapeHtml(s.label)}${getSizeOptionPriceText(item, s.label)}
                             ${s.description ? `<span class="modal-segment-description">${escapeHtml(s.description)}</span>` : ''}
                         </button>
                     `).join('')}
@@ -8318,14 +8355,14 @@ function buildProductModalContent(item) {
             ${hasFlavors ? `
             <div class="modal-choice-group">
                 <div class="modal-choice-heading">
-                    <span>Sabor</span>
+                    <span>${item.flavorGroupLabel || 'Sabor'}</span>
                     
                 </div>
                 <input type="hidden" id="modal-flavor" value="">
                 <div id="modal-flavor-menu" class="modal-picker-menu v2-visible-flavors" role="group" aria-label="Escolha o sabor">
                     ${getFlavorList(item).map(f => `
                         <button type="button" aria-pressed="false" data-flavor="${escapeHtml(f.label)}" onclick="selectModalFlavor(this.dataset.flavor)" class="modal-flavor-option">
-                            <span>${escapeHtml(f.label)}</span>
+                            <span>${escapeHtml(f.label)}${getFlavorOptionPriceText(item, f.label)}</span>
                             <span class="modal-option-check" aria-hidden="true"><i class="fas fa-check"></i></span>
                         </button>
                     `).join('')}
@@ -8427,8 +8464,8 @@ function updateModalPricePreview() {
     const suffix = item.isKit ? '/pessoa' : (unit === 'kg' ? '/kg' : '/un');
 
     if (item.isKit) {
-        const total = getKitComputedTotal(item, qty);
-        const unitPrice = qty > 0 ? total / qty : 0;
+        const unitPrice = getKitPerPersonRounded(item, qty);
+        const total = unitPrice * qty;
         const lbl = document.getElementById('modal-unit-price-label');
         const prv = document.getElementById('modal-price-preview');
         if (lbl) lbl.innerText = unitPrice.toFixed(2).replace('.', ',') + ' ' + suffix;
@@ -8436,46 +8473,23 @@ function updateModalPricePreview() {
         return;
     }
 
-    let price;
-    if (unit === 'kg') {
-        price = item.priceKg;
-    } else if (item.sizes && item.sizes.length > 0) {
-        const activeIdx = item.sizes.findIndex((_, i) => {
-            const btn = document.getElementById(`modal-size-${i}`);
-            return btn && btn.classList.contains('is-active');
-        });
-        price = item.sizes[Math.max(0, activeIdx)].price;
-    } else {
-        price = item.price;
-    }
-
     const flavorSelect = document.getElementById('modal-flavor');
     const selectedFlavor = flavorSelect ? flavorSelect.value : null;
-    if(unit==='kg' && item.sizes?.length){const active=item.sizes.findIndex((_,i)=>document.getElementById('modal-size-'+i)?.classList.contains('is-active'));price=getUnitPriceForSelection(item,unit,selectedFlavor,item.sizes[Math.max(0,active)].label);}
-    if (!item.sizes && selectedFlavor && item.variants && item.variants[selectedFlavor]) {
-        const variant = item.variants[selectedFlavor];
-        if (unit === 'kg' && typeof variant.priceKg === 'number') price = variant.priceKg;
-        if (unit !== 'kg' && typeof variant.price === 'number') price = variant.price;
-    }
-
+    const activeModalSizeIdx = (item.sizes && item.sizes.length > 0)
+        ? item.sizes.findIndex((_, i) => {
+            const btn = document.getElementById(`modal-size-${i}`);
+            return btn && btn.classList.contains('is-active');
+        })
+        : -1;
+    const activeModalSizeLabel = activeModalSizeIdx >= 0 ? item.sizes[activeModalSizeIdx].label : null;
+    // Fonte unica: o mesmo preco que o carrinho cobra (ja arredondado quando
+    // a unidade e estimada). Sem "aprox." no preco.
+    let price = getUnitPriceForSelection(item, unit, selectedFlavor, activeModalSizeLabel);
     const lbl = document.getElementById('modal-unit-price-label');
     const prv = document.getElementById('modal-price-preview');
     if (typeof price !== 'number' || Number.isNaN(price)) price = 0;
-
-    const isEstimatedUnit = unit === 'un' && hasEstimatedUnitPrice(item);
-    const displayPrice = isEstimatedUnit ? Math.round(price) : price;
-    if (lbl) {
-        if (qty > 1) {
-            lbl.innerText = (isEstimatedUnit ? 'aprox. ' : '') + displayPrice.toFixed(2).replace('.', ',') + ' ' + suffix;
-        } else {
-            lbl.innerText = isEstimatedUnit ? 'valor aproximado' : '';
-        }
-    }
-
-    if (prv) prv.textContent =
-        (isEstimatedUnit ? '≈ ' : '') +
-        'R$ ' +
-        (displayPrice * qty).toFixed(2).replace('.', ',');
+    if (lbl) lbl.innerText = 'R$ ' + price.toFixed(2).replace('.', ',') + ' ' + suffix;
+    if (prv) prv.textContent = 'R$ ' + (price * qty).toFixed(2).replace('.', ',');
 }
 
 function toggleModalFlavorMenu(forceOpen = null) {
