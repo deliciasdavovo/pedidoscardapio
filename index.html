@@ -1395,7 +1395,64 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 #catalog-content .product-list-clean .product-list-price{margin-top:5px;font-size:15px;color:#99501f}
 #catalog-content .product-list-clean .product-list-meta{color:#6b6f66}
 }
-</style></head>
+</style>
+<style>
+#discovery-overlay {
+    --ink: #793c34;
+    --paper: #f7f2e7;
+    background: #392f2a;
+    color: var(--ink);
+    padding: clamp(10px, 3vw, 44px);
+    overflow-y: auto;
+}
+.menu-book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1080px;
+    margin: max(0px, calc((100dvh - 720px) / 2)) auto 0;
+    background: var(--paper);
+    border: 9px solid #954c41;
+    border-radius: 7px;
+    box-shadow: 0 12px 35px #20171466;
+    font-family: Georgia, serif;
+}
+.book-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 12px;
+    background: linear-gradient(90deg,#e6dfd2 0, var(--paper) 2%,#f5efe3 94%,#d3cabb);
+}
+.bakery-mark { width: clamp(125px, 15vw, 185px); height: auto; }
+.book-cover h1 { margin: 12px 0 6px; font: normal clamp(30px,3.6vw,48px)/1.12 Georgia,serif; }
+.book-cover p { font: 11px/1.5 'DM Sans',sans-serif; letter-spacing: .19em; text-transform: uppercase; }
+.book-index {
+    padding: clamp(24px,4vw,58px);
+    background: linear-gradient(90deg,#ded7cb, var(--paper) 4%,#faf6ec);
+}
+.book-index header,.entry-line,.book-all { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.book-index header { padding-bottom:15px; margin-bottom:12px; border-bottom:1px solid #ae8074; }
+.book-index h2 { font: normal clamp(32px,4vw,48px)/1 Georgia,serif; }
+.book-index header button,.book-all { min-height:44px; font: 500 14px/1.3 'DM Sans',sans-serif; }
+.menu-entry { display:block; width:100%; padding:10px 0; text-align:left; color:inherit; }
+.entry-line { font: 19px/1.25 Georgia,serif; }
+.entry-dots { flex:1; border-bottom:1px dotted #b89a88; transform:translateY(4px); }
+.menu-entry small { display:block; margin-top:2px; color:#705e54; font: 13px/1.45 'DM Sans',sans-serif; }
+.book-all { width:100%; margin-top:16px; border-top:1px solid #ae8074; padding:14px 0 0; }
+.book-index button:hover { color:#49241c; text-decoration:underline; }
+@media(max-width:700px) {
+    #discovery-overlay { padding:7px; background:#783e35; }
+    .menu-book { grid-template-columns:1fr; border:0; margin:0 auto; border-radius:3px; overflow:hidden; }
+    .book-cover { padding:16px 10px; background:var(--paper); }
+    .bakery-mark { width:100px; }
+    .book-cover h1 { margin:3px 0; }
+    .book-index { padding:14px clamp(17px,6vw,36px) 22px; background:var(--paper); }
+    .book-index header { padding-bottom:8px; margin-bottom:4px; }
+}
+</style>
+</head>
 <body class="relative min-h-screen">
 
     <div id="site-toast" class="pointer-events-none fixed top-24 left-1/2 -translate-x-1/2 z-[90] opacity-0">
@@ -1520,37 +1577,46 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
     <!-- Tela de Descoberta -->
     
 <div id="discovery-overlay">
-        <div class="discovery-shell">
-            <div class="discovery-brand">
-                <div class="discovery-brand-name owner-mode-trigger select-none" onpointerup="handleOwnerModeTap(event)" ondblclick="event.preventDefault()">Delícias da Vovó</div>
-                <span class="home-brand-caption">Desde 2005 · Itu</span>
+        <main class="menu-book">
+            <div class="book-cover">
+                <svg class="bakery-mark" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M29 91c11 11 66 16 108 10 19-3 34-8 34-14 0-5-9-8-21-10M39 84c-12 1-18 4-17 8 4 15 66 23 119 13 19-4 32-10 30-18"/>
+                    <path d="M88 53c0 18 6 31 19 37 8 3 18 3 26-1 12-7 16-25 16-37M89 52c0-8 58-11 60-2s-54 13-60 2ZM95 53c12-5 34-5 47-2M150 56c18-9 21 15-6 21M151 61c9-5 11 5-4 10"/>
+                    <path d="M112 37c-10-10 10-13 2-25m12 24c-4-7 8-10 5-18M31 79c4-11 14-18 25-21 9-4 23-3 31 1 10 3 19 13 19 21 1 8-7 10-14 6-11 6-23 8-33 5-8 1-15-2-18-7-7 2-13 2-10-5Z" fill="var(--paper)"/>
+                    <path d="M39 81c1-6 6-13 10-17m-1 22c0-10 5-20 12-26m0 30c-1-11 5-24 12-31m3 31c-3-10 0-21 7-29m9 24c-4-9-4-16-2-21m8 17-3-9"/>
+                </svg>
+                <h1 class="owner-mode-trigger" onpointerup="handleOwnerModeTap(event)" ondblclick="event.preventDefault()">Delícias da Vovó</h1>
+                <p>Itu · Desde 2005</p>
             </div>
-
-            <section class="discovery-hero">
-                <p class="home-eyebrow">Cardápio &amp; encomendas</p>
-                <h1 class="discovery-title">Sabor de casa, <em>feito para você.</em></h1>
-                <p class="discovery-subtitle">Escolha suas delícias e monte seu pedido.</p>
+            <section class="book-index" aria-labelledby="book-title">
+                <header><h2 id="book-title">Cardápio</h2><button type="button" onclick="openCatalogSearch()">Buscar <span aria-hidden="true">⌕</span></button></header>
+                <button class="menu-entry" type="button" onclick="hideDiscoveryCategory('Pão de bolinha')">
+                    <span class="entry-line">Pão de bolinha<span class="entry-dots"></span><span aria-hidden="true">›</span></span>
+                    <small>Doce ou salgado, para compartilhar.</small>
+                </button>
+                <button class="menu-entry" type="button" onclick="hideDiscovery('Salgados &amp; Lanches')">
+                    <span class="entry-line">Salgados &amp; Lanches<span class="entry-dots"></span><span aria-hidden="true">›</span></span>
+                    <small>Mini salgados, quiches e lanches.</small>
+                </button>
+                <button class="menu-entry" type="button" onclick="hideDiscovery('Bolos &amp; Doces')">
+                    <span class="entry-line">Bolos &amp; Doces<span class="entry-dots"></span><span aria-hidden="true">›</span></span>
+                    <small>Bolos caseiros, brigadeiros e outras delícias.</small>
+                </button>
+                <button class="menu-entry" type="button" onclick="hideDiscovery('Sobremesas')">
+                    <span class="entry-line">Sobremesas<span class="entry-dots"></span><span aria-hidden="true">›</span></span>
+                    <small>Tortas doces, pudins e muito mais.</small>
+                </button>
+                <button class="menu-entry" type="button" onclick="hideDiscovery('Especiais')">
+                    <span class="entry-line">Especiais<span class="entry-dots"></span><span aria-hidden="true">›</span></span>
+                    <small>Seleções da casa.</small>
+                </button>
+                <button class="menu-entry" type="button" onclick="openCoffeeWizard()">
+                    <span class="entry-line">Coffee Break<span class="entry-dots"></span><span aria-hidden="true">›</span></span>
+                    <small>Monte um cardápio para o seu grupo.</small>
+                </button>
+                <button type="button" class="book-all" onclick="enterMenu()">Ver cardápio completo <span aria-hidden="true">→</span></button>
             </section>
-
-            <button type="button" class="discovery-search-quick" onclick="openCatalogSearch()" aria-label="Buscar produtos no cardápio"><i class="fas fa-search" aria-hidden="true"></i><span>O que você procura?</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-
-            <div class="home-section-heading">
-                <h2 class="discovery-section-label">Explore o cardápio</h2>
-                <button type="button" class="home-view-all" onclick="enterMenu()">Ver tudo <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-            </div>
-            <div id="discovery-cards"></div>
-
-            <button type="button" class="coffee-home-entry" onclick="openCoffeeWizard()">
-                <img class="home-coffee-image" src="img/coffee-premium.jpg" alt="" decoding="async" onerror="this.hidden=true">
-                <span><strong>Monte seu Coffee Break</strong><small>5 modelos ou um cardápio personalizado para seu grupo.</small></span>
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-            </button>
-
-            <button type="button" onclick="enterMenu()" class="discovery-cta" aria-label="Ver o cardápio completo">
-                <span>Ver cardápio completo</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
-            <p class="discovery-footnote">Paixão em servir! · Feito com carinho desde 2005</p>
-        </div>
+        </main>
     </div>
 
 <!-- Transição verde de tela cheia -->
@@ -3823,7 +3889,6 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             applyOwnerModeState();
             renderCategories();
             renderMenu();
-            renderDiscovery();
             setOrderType('Encomenda');
             restoreCheckoutPreferences();
             bindCheckoutPreferencePersistence();
@@ -3949,33 +4014,6 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             showValidationPopup(enabled
                 ? 'Modo proprietário ativado.'
                 : 'Modo proprietário desativado.');
-        }
-
-        function renderDiscovery() {
-            const container = document.getElementById('discovery-cards');
-            if (!container) return;
-
-            const discoveryItems = [
-                { label: 'Pão de bolinha', type: 'category', value: 'Pão de bolinha', image: 'img/pao-de-bolinha-salgado.png', featured: true },
-                { label: 'Salgados & Lanches', type: 'group', value: 'Salgados & Lanches', image: 'img/mini-salgados-fritos.jpeg' },
-                { label: 'Bolos & Doces', type: 'group', value: 'Bolos & Doces', image: 'img/bolo-redondo.jpg' },
-                { label: 'Sobremesas', type: 'group', value: 'Sobremesas', image: 'img/carolinas.jpg' },
-                { label: 'Especiais', type: 'group', value: 'Especiais', image: 'img/chocotone.jpg' }
-            ];
-
-            container.innerHTML = discoveryItems.map(item => {
-                const action = item.type === 'category'
-                    ? `hideDiscoveryCategory('${item.value}')`
-                    : `hideDiscovery('${item.value}')`;
-                const arrow = '<i class="fas fa-arrow-right home-card-arrow" aria-hidden="true"></i>';
-                const copy = item.featured
-                    ? `<span class="home-card-copy"><span class="home-featured-kicker">Especialidade da casa</span><span class="discovery-card-title">${item.label}</span><span class="home-featured-sub">Doce ou salgado, para compartilhar.</span><span class="home-featured-link">Ver opções ${arrow}</span></span>`
-                    : `<span class="home-card-copy"><span class="discovery-card-title">${item.label}</span>${arrow}</span>`;
-                return `<button type="button" class="discovery-card ${item.featured ? 'home-featured' : ''}" onclick="${action}">
-                    <img class="home-card-image" src="${item.image}" alt="" decoding="async" onerror="this.hidden=true">
-                    ${copy}
-                </button>`;
-            }).join('');
         }
 
         function showDiscovery() {
