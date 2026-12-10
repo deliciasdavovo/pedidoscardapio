@@ -1361,6 +1361,33 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 @media(min-width:640px){#discovery-overlay .discovery-shell{padding:28px 28px 24px;justify-content:flex-start}#discovery-overlay #discovery-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#discovery-overlay .home-card-image{height:108px}#discovery-overlay .home-featured .home-card-image{height:148px}#discovery-overlay .home-featured .home-card-copy{padding:18px 22px}}
 @media(max-width:350px){#discovery-overlay .discovery-shell{padding-inline:13px}#discovery-overlay .home-card-copy{padding-inline:8px}#discovery-overlay .home-card-image{height:65px}#discovery-overlay .home-featured .home-card-copy{padding:11px}}
 @media(prefers-reduced-motion:reduce){#discovery-overlay,#discovery-overlay button{transition:none!important}}
+/* Página inicial v3: seis categorias com ilustrações autorais em traço fino. */
+#discovery-overlay .discovery-shell,#discovery-overlay .discovery-shell *{box-sizing:border-box}
+#discovery-overlay .home-full-menu{border:0}
+#discovery-overlay{background:#f8f5ee}
+#discovery-overlay .discovery-shell{max-width:720px;padding:max(22px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+#discovery-overlay .discovery-brand{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;border-bottom:0;margin:0 0 26px;padding:0}
+#discovery-overlay .discovery-brand-name{font-family:'Lora',serif;font-size:clamp(21px,5.6vw,26px);font-weight:600;letter-spacing:-.02em;color:#294632}
+#discovery-overlay .home-brand-caption{font-size:10px;font-weight:600;letter-spacing:.18em;color:#8a8170}
+#discovery-overlay .home-intro{text-align:center;margin:0 0 20px}
+#discovery-overlay .home-intro-title{font-family:'Lora',serif;font-weight:500;font-size:clamp(26px,7vw,34px);line-height:1.15;letter-spacing:-.025em;color:#233b2b;margin:0}
+#discovery-overlay .home-intro-sub{font-family:'DM Sans',sans-serif;font-size:14px;color:#6b665b;margin:6px 0 0}
+#discovery-overlay .home-search{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;padding:0 16px;margin:0 0 18px;background:#fffdf8;border:1px solid #e3dccf;border-radius:14px;color:#6b665b;text-align:left;cursor:text}
+#discovery-overlay .home-search:hover{border-color:#c9bfa9}
+#discovery-overlay .home-search svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:#4f6b47;stroke-width:1.6;stroke-linecap:round}
+#discovery-overlay .home-search span{font-family:'DM Sans',sans-serif;font-size:15px}
+#discovery-overlay #discovery-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#discovery-overlay #discovery-cards .home-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:146px;padding:20px 10px 18px;background:#fffdf8;border:1px solid #e3dccf;border-radius:18px;box-shadow:none;color:#233b2b;text-align:center;transition:border-color .2s,background-color .2s,transform .15s}
+#discovery-overlay #discovery-cards .home-tile:hover{background:#fff;border-color:#b9c4b2}
+#discovery-overlay #discovery-cards .home-tile:active{transform:scale(.98)}
+#discovery-overlay .home-tile-icon{width:58px;height:58px;fill:none;stroke:#4f6b47;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#discovery-overlay .home-tile-label{font-family:'DM Sans',sans-serif;font-size:clamp(14px,3.9vw,16px);font-weight:600;line-height:1.25;letter-spacing:-.01em;color:#233b2b}
+#discovery-overlay .home-full-menu{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:22px 0 0;border-radius:14px;background:#294632;color:#fffdf8;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;box-shadow:none}
+#discovery-overlay .home-full-menu:hover{background:#203b29}
+#discovery-overlay .home-full-menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#discovery-overlay .home-footnote{margin:16px 0 0;text-align:center;font-family:'Lora',serif;font-style:italic;font-size:13px;color:#8a8170}
+@media(min-width:640px){#discovery-overlay .discovery-shell{padding:40px 32px 32px}#discovery-overlay #discovery-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#discovery-overlay #discovery-cards .home-tile{min-height:168px}#discovery-overlay .home-tile-icon{width:64px;height:64px}#discovery-overlay .home-full-menu{max-width:360px;margin-inline:auto}}
+@media(max-width:350px){#discovery-overlay #discovery-cards{gap:9px}#discovery-overlay #discovery-cards .home-tile{min-height:128px}#discovery-overlay .home-tile-icon{width:48px;height:48px}}
 </style><style>
 /* Cardápio interno compacto: preserva os títulos e reduz elementos repetidos. */
 #welcome-banner{display:none!important}
@@ -1523,33 +1550,26 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
         <div class="discovery-shell">
             <div class="discovery-brand">
                 <div class="discovery-brand-name owner-mode-trigger select-none" onpointerup="handleOwnerModeTap(event)" ondblclick="event.preventDefault()">Delícias da Vovó</div>
-                <span class="home-brand-caption">Desde 2005 · Itu</span>
+                <span class="home-brand-caption">Itu · desde 2005</span>
             </div>
 
-            <section class="discovery-hero">
-                <p class="home-eyebrow">Cardápio &amp; encomendas</p>
-                <h1 class="discovery-title">Sabor de casa, <em>feito para você.</em></h1>
-                <p class="discovery-subtitle">Escolha suas delícias e monte seu pedido.</p>
+            <section class="home-intro">
+                <h1 class="home-intro-title">O que vamos pedir?</h1>
+                <p class="home-intro-sub">Escolha uma categoria para começar.</p>
             </section>
 
-            <button type="button" class="discovery-search-quick" onclick="openCatalogSearch()" aria-label="Buscar produtos no cardápio"><i class="fas fa-search" aria-hidden="true"></i><span>O que você procura?</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-
-            <div class="home-section-heading">
-                <h2 class="discovery-section-label">Explore o cardápio</h2>
-                <button type="button" class="home-view-all" onclick="enterMenu()">Ver tudo <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-            </div>
-            <div id="discovery-cards"></div>
-
-            <button type="button" class="coffee-home-entry" onclick="openCoffeeWizard()">
-                <img class="home-coffee-image" src="img/coffee-premium.jpg" alt="" decoding="async" onerror="this.hidden=true">
-                <span><strong>Monte seu Coffee Break</strong><small>5 modelos ou um cardápio personalizado para seu grupo.</small></span>
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            <button type="button" class="home-search" onclick="openCatalogSearch()" aria-label="Buscar produtos no cardápio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+                <span>Buscar no cardápio</span>
             </button>
 
-            <button type="button" onclick="enterMenu()" class="discovery-cta" aria-label="Ver o cardápio completo">
-                <span>Ver cardápio completo</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+            <nav id="discovery-cards" aria-label="Categorias do cardápio"></nav>
+
+            <button type="button" onclick="enterMenu()" class="home-full-menu" aria-label="Ver o cardápio completo">
+                <span>Ver cardápio completo</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
             </button>
-            <p class="discovery-footnote">Paixão em servir! · Feito com carinho desde 2005</p>
+            <p class="home-footnote">Paixão em servir!</p>
         </div>
     </div>
 
@@ -4204,31 +4224,34 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                 : 'Modo proprietário desativado.');
         }
 
+        // Ilustrações autorais em traço fino (verde-musgo), desenhadas para a Delícias da Vovó.
+        const HOME_ICONS = {
+            bolinha: `<circle cx="32" cy="32" r="8.5"/><circle cx="32.0" cy="15.0" r="8.5"/><circle cx="46.7" cy="23.5" r="8.5"/><circle cx="46.7" cy="40.5" r="8.5"/><circle cx="32.0" cy="49.0" r="8.5"/><circle cx="17.3" cy="40.5" r="8.5"/><circle cx="17.3" cy="23.5" r="8.5"/><path d="M28.6 28.6c1.2-1.1 2.8-1.5 4.3-1.2M28.0 11.4c1.3-1.3 3.1-1.8 4.8-1.4M42.7 19.9c1.3-1.3 3.1-1.8 4.8-1.4M42.7 36.9c1.3-1.3 3.1-1.8 4.8-1.4M28.0 45.4c1.3-1.3 3.1-1.8 4.8-1.4M13.3 36.9c1.3-1.3 3.1-1.8 4.8-1.4M13.3 19.9c1.3-1.3 3.1-1.8 4.8-1.4"/><path d="M31 33.5h.01M34 31h.01M33 35.5h.01" stroke-width="2.2"/>`,
+            croissant: `<path d="M7 46C8 27 19 13 32 13s24 14 25 33c-3.8-3.6-8.2-6.4-12.6-7.4C40.6 35.8 36.4 34.6 32 34.6s-8.6 1.2-12.4 4C15.2 39.6 10.8 42.4 7 46Z"/><path d="M16.4 21.6 20.6 38.4M24 15.8l3 19.4M32 13.2v21.2M40 15.8l-3 19.4M47.6 21.6l-4.2 16.8"/><path d="M27.8 18.4c1.4-.8 2.8-1.2 4.2-1.2M11.6 37c.8-2.6 1.8-5 3.2-7"/>`,
+            bolo: `<path d="M9 51.5c10 1.4 36 1.4 46 0"/><path d="M14 31.5V49M50 31.5V49"/><path d="M14 31.5c7-2.4 29-2.4 36 0"/><path d="M14 31.5v4c0 2.6 3.6 2.6 3.6 0v-1.4c0-1.6 2.6-1.6 2.6 0v4.4c0 2.8 3.8 2.8 3.8 0v-3.2c0-1.6 2.6-1.6 2.6 0v1.8c0 2.6 3.6 2.6 3.6 0v-2.6c0-1.6 2.6-1.6 2.6 0v4.6c0 2.8 3.8 2.8 3.8 0v-3c0-1.6 2.6-1.6 2.6 0v1.4c0 2.6 3.6 2.6 3.6 0v-3c0-1.4 2.2-1.4 2.2 0v1.2c0 1.6 1.4 2.2 1.4 1"/><path d="M14 43.5c8 1.4 28 1.4 36 0"/><circle cx="32" cy="25" r="3.2"/><path d="M32.6 21.9c.2-2.4 1.6-4.4 4-5.6"/>`,
+            taca: `<path d="M13 30h38c0 9.6-8 16-19 16s-19-6.4-19-16Z"/><path d="M32 46v8.5M23.5 56.5c5.4-2 11.6-2 17 0"/><path d="M17.6 30c-1.4-6 3.2-10.6 9-9.2 1.8-5.8 10.6-6.4 13.2-.4 5-1.2 8.6 3.4 6.6 9.6"/><path d="M27 21c.8 2 .8 4.2 0 6.2M38.4 21.4c-.4 1.8-.2 3.6.6 5.4"/><circle cx="33" cy="13" r="2.8"/><path d="M33.6 10.3c.4-1.8 1.6-3 3.4-3.6"/><path d="M42.6 22.6 48.4 9.8M45.6 23.6l5.6-12.6M48.4 9.8l2.8 1.2"/><path d="M19 35.5c2.6 3.6 6.6 5.6 11 6"/>`,
+            panetone: `<path d="M14.4 34.5C14 21.6 22 13.6 32 13.6s18 8 17.6 20.9"/><path d="M13 34.5h38v14.6c0 2.2-1.8 4-4 4H17c-2.2 0-4-1.8-4-4Z"/><path d="M19 37.5v12.4M25 37.5v12.4M31 37.5v12.4M37 37.5v12.4M43 37.5v12.4"/><path d="M26.6 17.2c3.4 2.4 7.4 2.4 10.8 0"/><path d="M22 25.5h.01M29.5 24h.01M38 26h.01M43 30h.01M25 30.5h.01M34 30h.01" stroke-width="2.4"/><path d="M54 4.5c.5 3.6 1.4 4.5 5 5-3.6.5-4.5 1.4-5 5-.5-3.6-1.4-4.5-5-5 3.6-.5 4.5-1.4 5-5Z"/>`,
+            cafe: `<path d="M15 27.5h30v10.4c0 7.4-6.6 12.6-15 12.6s-15-5.2-15-12.6Z"/><path d="M45 31c5.6-1.4 8.8 1.8 7.8 6-.8 3.6-4.6 4.8-8.4 4.2"/><path d="M8.5 53.5c4 2.6 39 2.6 43 0"/><path d="M23 22.5c-3-3 2.6-5.6-.6-9.6M30 22.5c-3-3 2.6-5.6-.6-9.6M37 22.5c-3-3 2.6-5.6-.6-9.6"/><path d="M19.5 33.5c.6 4.6 3.6 8 8 9.4"/>`
+        };
+
         function renderDiscovery() {
             const container = document.getElementById('discovery-cards');
             if (!container) return;
 
             const discoveryItems = [
-                { label: 'Pão de bolinha', type: 'category', value: 'Pão de bolinha', image: 'img/pao-de-bolinha-salgado.png', featured: true },
-                { label: 'Salgados & Lanches', type: 'group', value: 'Salgados & Lanches', image: 'img/mini-salgados-fritos.jpeg' },
-                { label: 'Bolos & Doces', type: 'group', value: 'Bolos & Doces', image: 'img/bolo-redondo.jpg' },
-                { label: 'Sobremesas', type: 'group', value: 'Sobremesas', image: 'img/carolinas.jpg' },
-                { label: 'Especiais', type: 'group', value: 'Especiais', image: 'img/chocotone.jpg' }
+                { label: 'Pão de bolinha', icon: 'bolinha', action: "hideDiscoveryCategory('Pão de bolinha')" },
+                { label: 'Salgados e lanches', icon: 'croissant', action: "hideDiscovery('Salgados & Lanches')" },
+                { label: 'Bolos e doces', icon: 'bolo', action: "hideDiscovery('Bolos & Doces')" },
+                { label: 'Sobremesas', icon: 'taca', action: "hideDiscovery('Sobremesas')" },
+                { label: 'Especiais', icon: 'panetone', action: "hideDiscovery('Especiais')" },
+                { label: 'Coffee Break', icon: 'cafe', action: 'openCoffeeWizard()' }
             ];
 
-            container.innerHTML = discoveryItems.map(item => {
-                const action = item.type === 'category'
-                    ? `hideDiscoveryCategory('${item.value}')`
-                    : `hideDiscovery('${item.value}')`;
-                const arrow = '<i class="fas fa-arrow-right home-card-arrow" aria-hidden="true"></i>';
-                const copy = item.featured
-                    ? `<span class="home-card-copy"><span class="home-featured-kicker">Especialidade da casa</span><span class="discovery-card-title">${item.label}</span><span class="home-featured-sub">Doce ou salgado, para compartilhar.</span><span class="home-featured-link">Ver opções ${arrow}</span></span>`
-                    : `<span class="home-card-copy"><span class="discovery-card-title">${item.label}</span>${arrow}</span>`;
-                return `<button type="button" class="discovery-card ${item.featured ? 'home-featured' : ''}" onclick="${action}">
-                    <img class="home-card-image" src="${item.image}" alt="" decoding="async" onerror="this.hidden=true">
-                    ${copy}
-                </button>`;
-            }).join('');
+            container.innerHTML = discoveryItems.map(item => `
+                <button type="button" class="home-tile" onclick="${item.action}">
+                    <svg class="home-tile-icon" viewBox="0 0 64 64" aria-hidden="true">${HOME_ICONS[item.icon]}</svg>
+                    <span class="home-tile-label">${item.label}</span>
+                </button>`).join('');
         }
 
         function showDiscovery() {
