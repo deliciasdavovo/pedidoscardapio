@@ -1874,7 +1874,8 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
             'Sobremesas unitárias',
             'Tortas doces',
             'Sobremesas',
-            'Sobremesas clássicas'
+            'Sobremesas clássicas',
+            'Sobremesas especiais'
         ];
 
         let calculatedDeliveryFee = null;
@@ -1888,17 +1889,17 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
         const PRONTA_ENTREGA_MSG = 'Pedidos para hoje (pronta entrega): ligue (11) 4013-5248.';
         
         const MACRO_GROUPS = [
-            { name: 'Salgados & Lanches', short: 'Salgados & Lanches', icon: 'fa-bread-slice', subtitle: 'Petiscos, lanches e salgadinhos', categories: ['Pão de bolinha', 'Mini salgados', 'Salgados assados', 'Lanches frios', 'Tortas & Quiches'] },
+            { name: 'Salgados & Lanches', short: 'Salgados & Lanches', icon: 'fa-bread-slice', subtitle: 'Petiscos, lanches e salgadinhos', categories: ['Pão de bolinha', 'Mini salgados', 'Salgados assados', 'Lanches frios', 'Tortas & Quiches', 'Entradas & Frios'] },
             { name: 'Bolos & Doces', short: 'Bolos & Doces', icon: 'fa-cake-candles', subtitle: 'Bolos, doces e quitutes', categories: ['Bolos caseiros', 'Doces panificação', 'Bolachas & biscoitos', 'Bolos gelados', 'Docinhos festa'] },
-            { name: 'Sobremesas', short: 'Sobremesas', icon: 'fa-spoon', subtitle: 'Para se mimar com algo especial', categories: ['Mini sobremesas', 'Sobremesas unitárias', 'Tortas doces', 'Sobremesas clássicas'] },
-            { name: 'Especiais', short: 'Especiais', icon: 'fa-star', subtitle: 'Edições limitadas e sazonais', categories: ['Especiais de Natal'] },
+            { name: 'Sobremesas', short: 'Sobremesas', icon: 'fa-spoon', subtitle: 'Para se mimar com algo especial', categories: ['Mini sobremesas', 'Sobremesas unitárias', 'Tortas doces', 'Sobremesas clássicas', 'Sobremesas especiais'] },
+            { name: 'Especiais', short: 'Especiais', icon: 'fa-star', subtitle: 'Edições limitadas e sazonais', categories: ['Ceia de Natal', 'Especiais de Natal'] },
             { name: 'Coffees Sugeridos & Cestas', short: 'Coffees & Cestas', icon: 'fa-mug-hot', subtitle: 'Kits prontos para grupos e cestas especiais', categories: ['Coffee Breaks', 'Cestas de café da manhã', 'Bebidas'] },
         ];
 
         const CATEGORIES = [
             'Pão de bolinha', 'Bolos caseiros', 'Lanches frios', 'Mini salgados', 'Tortas & Quiches', 'Doces panificação',
             'Bolachas & biscoitos', 'Mini sobremesas', 'Sobremesas unitárias', 'Bolos gelados', 'Tortas doces',
-            'Sobremesas clássicas', 'Docinhos festa', 'Salgados assados', 'Especiais de Natal',
+            'Sobremesas clássicas', 'Sobremesas especiais', 'Docinhos festa', 'Salgados assados', 'Ceia de Natal', 'Especiais de Natal', 'Entradas & Frios',
             'Coffee Breaks', 'Cestas de café da manhã', 'Bebidas'
         ];
         
@@ -3105,7 +3106,8 @@ price: 34.00,
     'Mantecal',
     'Ferradura',
     'Sequilho',
-    'Beliscão'
+    'Beliscão',
+    'Bolachinha de Nata'
   ],
 
   variants: {
@@ -3136,6 +3138,12 @@ price: 34.00,
       price: 0.70,
       priceKg: 75.00,
       images: ['https://images.unsplash.com/photo-1542826438-8b3e3d6a0d3f?auto=format&fit=crop&q=80&w=900']
+    },
+
+    'Bolachinha de Nata': {
+      description: 'Bolachinha amanteigada feita com nata.',
+      price: 0.70,
+      priceKg: 69.00
     }
   }
 },
@@ -3790,6 +3798,251 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
 
   priceKg: 85.00,
   units: ['kg']
+},
+{
+  id: 'cn_pernil',
+  name: 'Pernil Assado',
+  description: 'Pernil assado sem osso e sem pele, em pedaços.',
+  category: 'Ceia de Natal',
+  image: '',
+  priceKg: 96.00,
+  units: ['kg']
+},
+{
+  id: 'cn_salpicao',
+  name: 'Salpicão de Frango',
+  description: 'Frango, batata, maçã e uva passa.',
+  category: 'Ceia de Natal',
+  image: '',
+  priceKg: 89.00,
+  units: ['kg']
+},
+{
+  id: 'cn_maionese',
+  name: 'Maionese de Legumes',
+  description: 'Maionese, batata e cenoura.',
+  category: 'Ceia de Natal',
+  image: '',
+  priceKg: 89.00,
+  units: ['kg']
+},
+{
+  id: 'cn_farofa',
+  name: 'Farofa',
+  description: 'Farofa salgada ou doce.',
+  category: 'Ceia de Natal',
+  image: '',
+  priceKg: 85.00,
+  flavors: ['Salgada', 'Doce'],
+  units: ['kg']
+},
+{
+  id: 'cn_terrine_tomate',
+  name: 'Terrine de Tomate Cereja Confitado',
+  description: 'Pote de 500 g.',
+  category: 'Ceia de Natal',
+  image: '',
+  price: 62.00,
+  units: ['un']
+},
+{
+  id: 'cn_pasta_creamcheese',
+  name: 'Pasta de Creamcheese com Geleia',
+  description: 'Pote de 500 g.',
+  category: 'Ceia de Natal',
+  image: '',
+  price: 62.00,
+  flavors: ['Geleia de frutas vermelhas', 'Geleia de damasco'],
+  units: ['un']
+},
+{
+  id: 'cn_antepasto_berinjela',
+  name: 'Antepasto de Berinjela',
+  description: 'Antepasto de berinjela caseiro.',
+  category: 'Ceia de Natal',
+  image: '',
+  priceKg: 98.00,
+  units: ['kg']
+},
+{
+  id: 'cn_molho_agridoce',
+  name: 'Molho Agridoce',
+  description: 'Molho agridoce para acompanhar o pernil.',
+  category: 'Ceia de Natal',
+  image: '',
+  priceKg: 98.00,
+  units: ['kg']
+},
+{
+  id: 'ef_torradas',
+  name: 'Torradas',
+  description: 'Torradinhas crocantes.',
+  category: 'Entradas & Frios',
+  image: '',
+  priceKg: 75.00,
+  flavors: ['Orégano & azeite', 'Natural', 'Alho', 'Integral'],
+  units: ['kg']
+},
+{
+  id: 'ef_pate',
+  name: 'Patê',
+  description: 'Patê caseiro.',
+  category: 'Entradas & Frios',
+  image: '',
+  priceKg: 82.00,
+  flavors: ['Ervas', 'Atum', 'Alho', 'Azeitona'],
+  units: ['kg']
+},
+{
+  id: 'ef_tabua_frios',
+  name: 'Tábua de Frios',
+  description: 'Monte com presunto, mozarela, queijo branco, queijo prato, gorgonzola, peito de peru, salame, blanquet de peru, rosbife, mortadela ou queijo meia cura.',
+  category: 'Entradas & Frios',
+  image: '',
+  priceKg: 175.00,
+  units: ['kg']
+},
+{
+  id: 'se_guirlanda_brownie',
+  name: 'Guirlanda de Brownie',
+  description: 'Massa de brownie com brigadeiro branco enfeitada com frutas da estação, ou com Nutella.',
+  category: 'Sobremesas especiais',
+  image: 'img/brownie.jpg',
+  priceKg: 119.00,
+  units: ['kg'],
+  flavors: ['Brigadeiro branco com frutas da estação', 'Nutella'],
+  variants: {
+    'Brigadeiro branco com frutas da estação': { priceKg: 119.00 },
+    'Nutella': { priceKg: 142.00 }
+  }
+},
+{
+  id: 'se_pavlova',
+  name: 'Pavlova',
+  description: 'Merengue crocante com creme e frutas.',
+  category: 'Sobremesas especiais',
+  image: 'img/pavlova.png',
+  priceKg: 118.00,
+  flavors: ['Frutas vermelhas', 'Frutas amarelas'],
+  units: ['kg']
+},
+{
+  id: 'se_tiramissu_limao',
+  name: 'Tiramissu de Limão Siciliano',
+  description: 'Tiramissu com creme de limão siciliano.',
+  category: 'Sobremesas especiais',
+  image: '',
+  priceKg: 136.00,
+  units: ['kg']
+},
+{
+  id: 'se_torta_natalina',
+  name: 'Torta Natalina',
+  description: 'Torta de chocolate branco com creamcheese e frutas vermelhas, ou de chocolate, caramelo e flor de sal.',
+  category: 'Sobremesas especiais',
+  image: '',
+  priceKg: 136.00,
+  flavors: ['Chocolate branco, creamcheese e frutas vermelhas', 'Chocolate, caramelo e flor de sal'],
+  units: ['kg']
+},
+{
+  id: 'sc_gelatina_mosaico',
+  name: 'Gelatina Mosaico',
+  description: 'Gelatina mosaico — R$ 68,00/kg',
+  category: 'Sobremesas clássicas',
+  image: '',
+  units: ['un'],
+  sizes: [
+    { label: 'Até 800g', price: 54.40 },
+    { label: 'Até 1,1kg', price: 74.80 },
+    { label: 'Até 1,5kg', price: 102.00 }
+  ]
+},
+{
+  id: 'sc_piramide_carolinas',
+  name: 'Pirâmide de Carolinas',
+  description: 'Pirâmide de carolinas — R$ 98,00/kg',
+  category: 'Sobremesas clássicas',
+  image: 'img/carolinas.jpg',
+  units: ['un'],
+  flavors: ['Chocolate', 'Creme', 'Limão', 'Doce de leite'],
+  sizes: [
+    { label: 'Até 800g', price: 78.40 },
+    { label: 'Até 1,1kg', price: 107.80 },
+    { label: 'Até 1,5kg', price: 147.00 }
+  ]
+},
+{
+  id: 'sc_bolo_chocolicia',
+  name: 'Bolo Chocolicia',
+  description: 'Bolo Chocolicia — R$ 98,00/kg',
+  category: 'Sobremesas clássicas',
+  image: '',
+  units: ['un'],
+  sizes: [
+    { label: 'Até 800g', price: 78.40 },
+    { label: 'Até 1,1kg', price: 107.80 },
+    { label: 'Até 1,5kg', price: 147.00 }
+  ]
+},
+{
+  id: 'sc_mousses',
+  name: 'Mousse',
+  description: 'Mousse — R$ 82,00/kg',
+  category: 'Sobremesas clássicas',
+  image: '',
+  units: ['un'],
+  flavors: ['Chocolate', 'Maracujá'],
+  sizes: [
+    { label: 'Até 800g', price: 65.60 },
+    { label: 'Até 1,1kg', price: 90.20 },
+    { label: 'Até 1,5kg', price: 123.00 }
+  ]
+},
+{
+  id: 'sc_gelado_abacaxi',
+  name: 'Gelado de Abacaxi',
+  description: 'Gelado de abacaxi — R$ 85,00/kg',
+  category: 'Sobremesas clássicas',
+  image: '',
+  units: ['un'],
+  sizes: [
+    { label: 'Até 800g', price: 68.00 },
+    { label: 'Até 1,1kg', price: 93.50 },
+    { label: 'Até 1,5kg', price: 127.50 }
+  ]
+},
+{
+  id: 'sc_gelado_coco',
+  name: 'Gelado de Coco',
+  description: 'Gelado de coco — R$ 85,00/kg',
+  category: 'Sobremesas clássicas',
+  image: '',
+  units: ['un'],
+  sizes: [
+    { label: 'Até 800g', price: 68.00 },
+    { label: 'Até 1,1kg', price: 93.50 },
+    { label: 'Até 1,5kg', price: 127.50 }
+  ]
+},
+{
+  id: 'bb_petit_four_salgado',
+  name: 'Petit Four Salgado',
+  description: 'Biscoitinhos salgados amanteigados.',
+  category: 'Bolachas & biscoitos',
+  image: '',
+  priceKg: 75.00,
+  flavors: ['Parmesão & orégano', 'Parmesão & gergelim'],
+  units: ['kg']
+},
+{
+  id: 'bb_cookie_grande',
+  name: 'Cookie Grande',
+  description: 'Cookie artesanal grande.',
+  category: 'Bolachas & biscoitos',
+  image: '',
+  price: 8.50,
+  units: ['un']
 }
 
 
