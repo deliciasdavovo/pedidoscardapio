@@ -1431,6 +1431,43 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 #catalog-content .product-list-clean .product-list-price{margin-top:5px;font-size:15px;color:#99501f}
 #catalog-content .product-list-clean .product-list-meta{color:#6b6f66}
 }
+
+/* Cardápio limpo (v3): cabeçalho leve, lista com respiro e sem caixas. */
+@media(max-width:639px){
+#main-header{background:#f8f5ee;box-shadow:none}
+#main-header header{background:#f8f5ee!important;color:#294632!important;border-bottom:0}
+#main-header header>div{padding:6px 10px!important;min-height:52px}
+#main-header header button{color:#294632!important}
+#main-header header button:hover{background:#2946320d!important}
+#main-header .owner-mode-trigger{font-family:'Lora',serif;font-size:17px!important;letter-spacing:-.01em!important;text-transform:none!important;font-weight:600!important;color:#294632!important}
+#main-header #cart-badge{border-color:#f8f5ee!important}
+#mobile-search-strip{background:transparent;border:0;padding:0 16px 8px!important;gap:0}
+#mobile-search-strip>i{position:absolute;margin-left:14px;font-size:14px;color:#6b7a66;pointer-events:none}
+#mobile-search-input{min-height:42px!important;width:100%;padding:0 14px 0 38px;border:1px solid #e3dccf;border-radius:12px;background:#fffdf8;font-size:15px;color:#22201c}
+#mobile-search-input:focus{outline:none;border-color:#9fb09a}
+#mobile-category-chips{background:#f8f5ee;border-bottom:1px solid #e9e3d8}
+#mobile-category-items{padding:2px 16px 10px!important;gap:8px!important}
+#mobile-category-items button{min-height:34px!important;padding:6px 13px!important;font-size:13px!important;font-weight:500!important;border:1px solid #e3dccf!important;background:#fffdf8!important;color:#3f4a3c!important;border-radius:999px}
+#mobile-category-items button.active{background:#294632!important;border-color:#294632!important;color:#fffdf8!important}
+#mobile-category-items .coffee-mobile-chip{background:#fffdf8!important}
+#catalog-content .coffee-menu-banner{padding-inline:16px!important;margin-top:14px!important}
+#catalog-content .catalog-coffee-shortcut{min-height:48px;border:1px solid #e3dccf;background:#fffdf8;font-weight:600;font-size:14px;border-radius:12px}
+#catalog-content #menu-container{padding:8px 16px calc(150px + env(safe-area-inset-bottom))!important}
+#catalog-content .catalog-product-section{margin:0 0 8px!important}
+#catalog-content .catalog-category-heading{margin:30px 0 4px!important;min-height:0;padding-bottom:10px;border-bottom:1px solid #e9e3d8}
+#catalog-content .catalog-category-title{font-size:21px!important;font-weight:600}
+#catalog-content .product-list-clean{gap:14px!important;padding:14px 0!important;border:0!important;border-bottom:1px solid #eee8dd!important;border-radius:0!important;background:transparent!important;align-items:center!important}
+#catalog-content .product-list-clean .product-list-image{width:76px!important;height:76px!important;border-radius:12px!important;background:#efebe2}
+#catalog-content .product-list-clean h3{font-family:'Lora',serif;font-size:16px!important;font-weight:600!important;line-height:1.3!important;color:#22201c}
+#catalog-content .product-list-clean .product-summary{font-size:13px!important;line-height:1.45!important;color:#6b665b!important;-webkit-line-clamp:1!important;margin-top:2px!important}
+#catalog-content .product-list-clean .list-desc-toggle{display:none!important}
+#catalog-content .product-list-clean .product-list-price{margin-top:6px!important;font-size:15px!important;font-weight:700!important;color:#294632!important}
+#catalog-content .product-list-clean .product-list-meta{margin-top:1px!important;font-size:12px!important;color:#8a8170!important}
+#catalog-content .product-list-clean .product-list-chevron{color:#c9c2b4!important;font-size:11px!important}
+#catalog-content .product-list-clean .product-list-image i{color:#c9c2b4!important}
+#back-to-top{width:44px;height:44px;min-height:44px;padding:0!important;justify-content:center;background:#fffdf8!important;color:#294632!important;border:1px solid #e3dccf!important;box-shadow:0 4px 14px rgba(34,32,28,.08)!important}
+#back-to-top span{display:none}
+}
 </style></head>
 <body class="relative min-h-screen">
 
