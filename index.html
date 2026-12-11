@@ -1431,6 +1431,50 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 #catalog-content .product-list-clean .product-list-price{margin-top:5px;font-size:15px;color:#99501f}
 #catalog-content .product-list-clean .product-list-meta{color:#6b6f66}
 }
+</style><style>
+/* ===== Navegação mobile v2: abas de departamento com ícone + subcategorias ===== */
+@media(max-width:639px){
+#mobile-category-chips{background:#faf8f4;border-bottom:1px solid #e1ded6;box-shadow:0 6px 14px -12px rgba(20,34,22,.35)}
+#mobile-group-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 6px 0}
+#mobile-group-tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 5px;border:0;background:none;color:#6b6f66;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;line-height:1.15;position:relative;-webkit-tap-highlight-color:transparent}
+#mobile-group-tabs button .grp-icon{width:38px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background .2s ease}
+#mobile-group-tabs svg{width:25px;height:25px;fill:none;stroke:#7d8578;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#mobile-group-tabs svg .mask{fill:#faf8f4}
+#mobile-group-tabs svg .fine{stroke-width:1.4}
+#mobile-group-tabs button.active{color:#233a29}
+#mobile-group-tabs button.active .grp-icon{background:#2c4a34}
+#mobile-group-tabs button.active svg{stroke:#f4f1ea}
+#mobile-group-tabs button.active svg .mask{fill:#2c4a34}
+#mobile-group-tabs button:focus-visible{outline:2px solid #be6b2e;outline-offset:-2px;border-radius:10px}
+#mobile-category-items{gap:4px!important;padding:0 10px!important;border-top:1px solid #ebe7de}
+#mobile-category-items:empty{display:none}
+#mobile-category-items button{min-height:38px!important;border:0!important;border-radius:0!important;background:none!important;padding:8px 10px!important;color:#6b6f66!important;font-size:13px!important;font-weight:600;position:relative}
+#mobile-category-items button.active{color:#233a29!important;font-weight:700}
+#mobile-category-items button.active::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#be6b2e}
+
+/* Cabeçalho de seção mais marcado */
+#catalog-content .catalog-product-section{margin-bottom:34px!important}
+#catalog-content .catalog-category-heading{display:flex;align-items:baseline;gap:8px;margin-bottom:12px!important;padding-bottom:8px;border-bottom:1px solid #e1dbcf}
+#catalog-content .catalog-category-title{font-size:22px!important}
+#catalog-content .catalog-category-count{margin-left:auto;font-size:12px;font-weight:600;color:#8c8676;white-space:nowrap}
+
+/* Itens em grade de 2 colunas, foto em destaque */
+.product-grid-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-tile{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #e7e1d5;border-radius:16px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease;box-shadow:0 1px 2px rgba(20,34,22,.05)}
+.product-tile:active{transform:scale(.97)}
+.product-tile:focus-visible{outline:2px solid #2c4a34;outline-offset:2px}
+.product-tile .tile-photo{position:relative;aspect-ratio:1/1;background:#ece9e1;overflow:hidden}
+.product-tile .tile-photo img{width:100%;height:100%;object-fit:cover}
+.product-tile .tile-badge{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:999px;background:rgba(255,253,248,.94);color:#2c4a34;font-size:10.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.product-tile .tile-body{display:flex;flex-direction:column;flex:1;padding:10px 11px 11px}
+.product-tile h3{font-family:'Lora',serif;font-size:15.5px;line-height:1.22;color:#22201c;font-weight:600;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.product-tile .tile-desc{margin-top:4px;font-size:12.5px;line-height:1.38;color:#5f645c;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.product-tile .tile-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:auto;padding-top:9px}
+.product-tile .tile-price{font-size:15px;font-weight:750;letter-spacing:-.015em;color:#a8571f;line-height:1.15}
+.product-tile .tile-price small{display:block;font-size:10.5px;font-weight:600;color:#8c8676;letter-spacing:0;margin-bottom:1px}
+.product-tile .tile-add{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#2c4a34;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 6px rgba(44,74,52,.3)}
+@media(max-width:350px){.product-grid-mobile{gap:9px}.product-tile h3{font-size:14.5px}.product-tile .tile-desc{display:none}}
+}
 </style></head>
 <body class="relative min-h-screen">
 
@@ -1471,7 +1515,7 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
             <input type="search" id="mobile-search-input" autocomplete="off" aria-label="Buscar no cardápio" placeholder="Buscar bolo, salgado, quiche..." oninput="handleMobileSearch(this.value)">
             <button id="mobile-search-clear" type="button" aria-label="Limpar busca" title="Limpar busca" onclick="clearSearch();document.getElementById('mobile-search-input').focus()" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
         </div>
-        <nav id="mobile-category-chips" class="sm:hidden" aria-label="Navegar por categorias"><div id="mobile-category-items"></div></nav>
+        <nav id="mobile-category-chips" class="sm:hidden" aria-label="Navegar por categorias"><div id="mobile-group-tabs" role="tablist"></div><div id="mobile-category-items"></div></nav>
     </div>
 
     <!-- Menu Lateral Retrátil (Departamentos) -->
@@ -4437,7 +4481,10 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             const groupName = groupForCategory(cat);
             suppressSpy();
             activeGroupName = groupName;
-            activeGroupCategories = [cat];
+            // Mostra o departamento inteiro e rola até a categoria: dá para
+            // continuar descendo e ver as categorias vizinhas.
+            const grp = MACRO_GROUPS.find(g => g.name === groupName);
+            activeGroupCategories = grp ? grp.categories : [cat];
             renderMenu();
             setActiveGroup(groupName);
             closeSideMenu();
@@ -4474,8 +4521,8 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                     section.dataset.cat = cat;
                     section.className = 'catalog-product-section';
 
-                    let mobileList = `<div class="sm:hidden space-y-2.5">`;
-                    items.forEach(item => { mobileList += createProductListItem(item); });
+                    let mobileList = `<div class="sm:hidden product-grid-mobile">`;
+                    items.forEach(item => { mobileList += createProductTile(item); });
                     mobileList += `</div>`;
 
                     let desktopGrid = `<div class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">`;
@@ -4489,6 +4536,7 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                     const headingHtml = hideDuplicateHeading ? '' : `
                         <div class="catalog-category-heading flex items-center gap-2.5">
                             <h2 class="catalog-category-title">${cat}</h2>
+                            <span class="catalog-category-count sm:hidden">${items.length} ${items.length === 1 ? 'item' : 'itens'}</span>
                             <button type="button" onclick="event.stopPropagation(); shareCategoryImage('${String(cat).replace(/'/g, "\\'")}')" class="owner-share-btn w-7 h-7 rounded-full" aria-label="${getOwnerShareActionLabel()} da categoria ${cat}" title="${getOwnerShareActionLabel()}">
                                 ${getOwnerShareIconHtml('text-[9px]')}
                             </button>
@@ -4701,44 +4749,104 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}${getFlavor
             openSideMenu();
         }
 
+        const MOBILE_GROUP_TABS = [
+            { group: 'Salgados & Lanches', label: 'Salgados', icon: 'croissant' },
+            { group: 'Bolos & Doces', label: 'Doces', icon: 'bolo' },
+            { group: 'Sobremesas', label: 'Sobremesas', icon: 'taca' },
+            { group: 'Especiais', label: 'Especiais', icon: 'panetone' },
+            { group: 'Coffees Sugeridos & Cestas', label: 'Coffee', icon: 'cafe' }
+        ];
+        let mobileSubGroup = null;
+
+        function renderedCategories() {
+            return Array.from(document.querySelectorAll('#menu-container section[data-cat]')).map(sec => sec.dataset.cat);
+        }
+
         function renderMobileCategoryChips() {
-            const el=document.getElementById('mobile-category-items');
-            if(!el)return;
-            const categories=Array.from(document.querySelectorAll('#menu-container section[data-cat]')).map(sec=>sec.dataset.cat);
-            el.replaceChildren();
-            if(!categories.length){document.getElementById('mobile-category-chips').hidden=true;return;}
-            document.getElementById('mobile-category-chips').hidden=false;
-            ['Todos',...categories].forEach(cat=>{
-                const button=document.createElement('button');
-                button.type='button';
-                button.textContent=cat;
-                button.dataset.cat=cat;
-                button.setAttribute('aria-pressed','false');
-                button.addEventListener('click',()=>{
-                    // Pílulas usam a mesma navegação única do menu lateral e dos
-                    // cards da tela inicial: filtram a categoria e rolam até ela.
-                    if (cat === 'Todos') { showFullMenu(); return; }
-                    goToCategory(cat);
+            const nav = document.getElementById('mobile-category-chips');
+            const tabs = document.getElementById('mobile-group-tabs');
+            if (!nav || !tabs) return;
+            const categories = renderedCategories();
+            if (!categories.length) { nav.hidden = true; return; }
+            nav.hidden = false;
+            if (!tabs.children.length) {
+                MOBILE_GROUP_TABS.forEach(t => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.dataset.group = t.group;
+                    b.setAttribute('role', 'tab');
+                    b.setAttribute('aria-selected', 'false');
+                    b.innerHTML = `<span class="grp-icon"><svg viewBox="0 0 64 64" aria-hidden="true">${HOME_ICONS[t.icon] || ''}</svg></span><span>${t.label}</span>`;
+                    b.addEventListener('click', () => {
+                        if (currentSearch) clearSearch();
+                        selectGroup(t.group);
+                    });
+                    tabs.appendChild(b);
                 });
-                el.appendChild(button);
-            });
+            }
+            mobileSubGroup = null;
             updateMobileChipSpy();
         }
 
+        // Subcategorias do departamento em foco (só as que têm itens na tela).
+        function renderMobileSubcats(groupName) {
+            const el = document.getElementById('mobile-category-items');
+            if (!el) return;
+            mobileSubGroup = groupName;
+            const group = MACRO_GROUPS.find(g => g.name === groupName);
+            const present = renderedCategories();
+            const cats = group ? present.filter(c => group.categories.includes(c)) : [];
+            el.replaceChildren();
+            if (cats.length < 2) return; // uma só categoria: a aba já diz tudo
+            cats.forEach(cat => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = cat;
+                button.dataset.cat = cat;
+                button.setAttribute('aria-pressed', 'false');
+                button.addEventListener('click', () => scrollToCategorySection(cat));
+                el.appendChild(button);
+            });
+        }
+
+        function scrollToCategorySection(cat) {
+            const sec = document.getElementById(sanitizeId(cat));
+            if (!sec) { goToCategory(cat); return; }
+            suppressSpy();
+            setMobileCategorySelected(cat);
+            const header = document.getElementById('main-header');
+            const offset = (header ? header.offsetHeight : 120) + 12;
+            const top = sec.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+
+        function setMobileGroupSelected(groupName) {
+            document.querySelectorAll('#mobile-group-tabs button').forEach(b => {
+                const on = b.dataset.group === groupName;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', String(on));
+            });
+            if (groupName !== mobileSubGroup) renderMobileSubcats(groupName);
+        }
+
         function setMobileCategorySelected(cat) {
-            const buttons=Array.from(document.querySelectorAll('#mobile-category-items button'));
-            const target=buttons.find(b=>b.dataset.cat===cat)||buttons[0];
-            buttons.forEach(b=>{const on=b===target;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
-            if(target && !target.matches(':focus'))target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+            const buttons = Array.from(document.querySelectorAll('#mobile-category-items button'));
+            const target = buttons.find(b => b.dataset.cat === cat) || buttons[0];
+            buttons.forEach(b => { const on = b === target; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+            if (target && !target.matches(':focus')) target.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
         }
 
         function updateMobileChipSpy() {
-            if(window.innerWidth>=640)return;
-            const header=document.getElementById('main-header');
-            const boundary=(header?.offsetHeight||0)+30;
-            const sections=Array.from(document.querySelectorAll('#menu-container section[data-cat]'));
-            let active='Todos';
-            for(const sec of sections){if(sec.getBoundingClientRect().top<=boundary)active=sec.dataset.cat;else break;}
+            if (window.innerWidth >= 640) return;
+            const header = document.getElementById('main-header');
+            const boundary = (header?.offsetHeight || 0) + 40;
+            const sections = Array.from(document.querySelectorAll('#menu-container section[data-cat]'));
+            if (!sections.length) return;
+            let active = sections[0].dataset.cat;
+            for (const sec of sections) { if (sec.getBoundingClientRect().top <= boundary) active = sec.dataset.cat; else break; }
+            // No fim da página a última seção pode não chegar ao topo.
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = sections[sections.length - 1].dataset.cat;
+            setMobileGroupSelected(groupForCategory(active));
             setMobileCategorySelected(active);
         }
 
@@ -8529,6 +8637,52 @@ async function shareProductCatalog(itemId) {
 }
 
 // ===== MOBILE: LISTA DE PRODUTOS =====
+
+// Card mobile em grade: foto grande em cima, nome, preço e botão +.
+function createProductTile(item) {
+    const hasFlavors = item.flavors && item.flavors.length > 0;
+    const imgSrc = (item.images && item.images.length) ? item.images[0] : (item.image || '');
+    let priceHtml;
+    if (item.isKit) {
+        priceHtml = '<small>a partir de</small>R$ ' + getKitPerPersonRounded(item, 10).toFixed(2).replace('.', ',') + '<small style="display:inline">/pessoa</small>';
+    } else {
+        const unit = (item.units && item.units[0] === 'kg') ? 'kg' : 'un';
+        const flavorLabels = hasFlavors ? getFlavorList(item).map(f => f.label) : [null];
+        const sizeLabels = (item.sizes && item.sizes.length) ? item.sizes.map(z => z.label) : [null];
+        const prices = [];
+        flavorLabels.forEach(f => sizeLabels.forEach(z => { const v = getUnitPriceForSelection(item, unit, f, z); if (typeof v === 'number' && Number.isFinite(v) && v > 0) prices.push(v); }));
+        const p = prices.length ? Math.min(...prices) : getDefaultDisplayPrice(item);
+        const varies = prices.length > 1 && Math.max(...prices) - p > 0.009;
+        priceHtml = (varies ? '<small>a partir de</small>' : '') + 'R$ ' + (Number.isFinite(p) ? p : 0).toFixed(2).replace('.', ',') + '<small style="display:inline">/' + unit + '</small>';
+    }
+    const flavorCount = hasFlavors ? item.flavors.length : 0;
+    const badge = item.isKit ? 'Personalizável' : (flavorCount > 1 ? `${flavorCount} sabores` : (item.sizes && item.sizes.length > 1 ? `${item.sizes.length} tamanhos` : ''));
+    const name = escapeHtml(item.name);
+    return `
+        <div class="product-tile product-list-item" role="button" tabindex="0" aria-label="Ver detalhes de ${name}" onclick="openProductModal('${item.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openProductModal('${item.id}');}">
+            <div class="tile-photo product-list-image">
+                <button type="button" onclick="event.stopPropagation(); shareProductImage('${item.id}')" class="owner-share-btn absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-full" aria-label="${getOwnerShareActionLabel()} de ${name}" title="${getOwnerShareActionLabel()}">
+                    ${getOwnerShareIconHtml('text-[9px]')}
+                </button>
+                <button type="button" onclick="event.stopPropagation(); shareProductCatalog('${item.id}')" class="owner-share-btn owner-catalog-btn absolute top-1.5 left-1.5 z-10 w-7 h-7 rounded-full" aria-label="Modo catálogo de ${name}" title="Modo catálogo: foto + informações">
+                    <i class="fas fa-images text-[9px]"></i>
+                </button>
+                ${imgSrc
+                    ? `<img src="${escapeHtml(imgSrc)}" alt="${name}" onerror="handleImgError(this)" loading="lazy">`
+                    : `<div class="w-full h-full flex items-center justify-center"><i class="fas fa-cookie-bite text-2xl text-[#8C8676]/25"></i></div>`}
+                ${badge ? `<span class="tile-badge">${escapeHtml(badge)}</span>` : ''}
+            </div>
+            <div class="tile-body">
+                <h3>${name}</h3>
+                ${item.description ? `<p class="tile-desc">${escapeHtml(item.description)}</p>` : ''}
+                <div class="tile-foot">
+                    <p class="tile-price">${priceHtml}</p>
+                    <span class="tile-add" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                </div>
+            </div>
+        </div>
+    `;
+}
 
 function createProductListItem(item) {
     const hasKg = item.units && item.units.includes('kg');
