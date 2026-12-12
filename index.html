@@ -1538,7 +1538,11 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
     #cart-items-list .cart-editorial-row button[onclick^="removeFromCart"]{color:#8a7969;flex-shrink:0}
     #cart-items-list .cart-editorial-quantity-row{flex-wrap:wrap;gap:8px;align-items:center}
     #cart-items-list .cart-editorial-quantity-row>div{background:#f8f2e7;box-shadow:none;border:0;border-radius:8px}
-    #cart-items-list .cart-editorial-quantity-row .cart-edit-qty{width:46px;background:transparent;border-color:#e7ddcf;font-weight:500}
+    #cart-items-list .cart-editorial-quantity-row button[onclick^="updateCartQty"]{width:36px;min-width:36px;height:40px;min-height:40px;font-size:10px}
+    #cart-items-list .cart-editorial-quantity-row .cart-edit-qty{width:38px;min-height:40px;padding:0;background:transparent;border-color:#e7ddcf;font-weight:500;font-size:13px!important;line-height:1.2;font-variant-numeric:tabular-nums;appearance:textfield}
+    #cart-items-list .cart-editorial-quantity-row .cart-edit-qty:focus{font-size:16px!important}
+    #cart-items-list .cart-editorial-quantity-row .cart-edit-qty::-webkit-inner-spin-button,
+    #cart-items-list .cart-editorial-quantity-row .cart-edit-qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
     #cart-items-list .cart-editorial-quantity-row>span{font-size:15px;color:#99501f;font-weight:650;white-space:nowrap}
     #cart-items-list .cart-editorial-row .cart-edit-link{font-weight:500;font-size:12px;color:#52634c}
     #cart-checkout{background:#fffdf9;border-color:#eae5db;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
