@@ -1484,6 +1484,91 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 #catalog-content .product-list-clean .product-list-price{margin-top:5px;font-size:15px;color:#99501f}
 #catalog-content .product-list-clean .product-list-meta{color:#6b6f66}
 }
+</style><style>
+/* Mobile editorial — identidade Delícias da Vovó. Somente telas internas. */
+#cart-editorial-count{display:none}
+@media(max-width:639px){
+    #catalog-content{background:#fffdf9}
+    #main-header header{background:#fffdf9;color:#294632;border-bottom:1px solid #eee8df}
+    #main-header header button{color:#294632!important}
+    #main-header header .owner-mode-trigger{color:#294632;font-family:'Lora',serif;font-size:15px;letter-spacing:-.025em;text-transform:none;font-weight:600}
+    #mobile-search-strip{background:#fffdf9}
+    #mobile-category-chips{background:#fffdf9;border-color:#e9e3d9}
+    #mobile-category-items button{border:0;background:transparent;color:#6a6a60;font-weight:500;border-radius:6px;min-height:40px}
+    #mobile-category-items button.active{background:#e9eee5;color:#294632;font-weight:700}
+    #catalog-content .catalog-category-title{font-size:25px;font-weight:500;color:#294632;letter-spacing:-.035em}
+    #catalog-content .catalog-category-heading{margin-bottom:10px}
+    #catalog-content .product-list-clean{
+        background:transparent;border:0;border-bottom:1px solid #eae5db;
+        border-radius:0;padding:13px 0;gap:13px;box-shadow:none;min-height:116px;
+    }
+    #catalog-content .product-list-clean:active{background:#f8f3ea;transform:scale(.992)}
+    #catalog-content .product-list-clean .product-list-image{width:clamp(88px,26vw,112px);height:clamp(88px,26vw,112px);border-radius:7px;background:#f2ebe0;align-self:flex-start}
+    #catalog-content .product-list-clean h3{font-family:'Lora',serif;font-size:19px;font-weight:500;line-height:1.23;letter-spacing:-.035em;color:#252b20}
+    #catalog-content .product-list-clean .product-summary{font-size:13px!important;line-height:1.38;color:#63635c!important;margin-top:5px}
+    #catalog-content .product-list-clean .product-list-price{color:#99501f;font-size:15px;font-weight:650;margin-top:7px}
+    #catalog-content .product-list-clean .product-list-meta{font-size:11px;color:#68665e}
+    #catalog-content .product-list-clean .product-list-chevron{color:#8d9686;font-size:11px}
+    #catalog-content .product-list-clean .list-desc-toggle{color:#4e6347;font-weight:600;min-height:30px}
+    #catalog-content .catalog-product-section{margin-bottom:30px}
+    #mobile-bottom-nav{background:#fffdf9;box-shadow:none;border-color:#eae5db}
+    #mobile-bottom-nav>button{font-weight:600}
+
+    /* Detalhes: página vertical, foto em primeiro plano, controles compactos. */
+    #product-modal-panel{top:0;bottom:0;height:100dvh;max-height:none;border-radius:0;background:#fffdf9;box-shadow:none}
+    #product-modal-handle{background:#fffdf9;min-height:54px;padding:calc(4px + env(safe-area-inset-top)) 16px 4px;border-bottom:1px solid #eee9e1}
+    #product-modal-handle>div:nth-child(2){visibility:hidden}
+    #product-modal-handle button{width:44px;height:44px;color:#2a3127!important}
+    #product-modal-body{background:#fffdf9;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+    #product-modal-body>div:first-child{height:clamp(235px,38dvh,360px);min-height:235px;max-height:360px;background:#f2ebe0}
+    #product-modal-body>div:first-child #modal-img{object-fit:contain;background:#f2ebe0}
+    #product-modal-body>div:nth-child(2){padding:20px 20px 18px}
+    #product-modal-body h2{font-family:'Lora',serif;font-size:clamp(26px,7.5vw,32px);line-height:1.12;letter-spacing:-.045em;font-weight:500;color:#272c22;margin-bottom:9px}
+    #product-modal-body #modal-description{font-size:14px;line-height:1.55;color:#4f544b}
+    #product-modal-body .modal-choice-heading>span{font-family:'DM Sans',sans-serif;text-transform:none;font-size:13px;letter-spacing:0;color:#5c6256;font-weight:650}
+    #product-modal-body .modal-segment-btn{border:1px solid #e3dace;border-radius:8px;box-shadow:none;background:#f7f1e7;color:#484a40;font-weight:550}
+    #product-modal-body .modal-segment-btn.is-active{background:#e6eee4;color:#294632;border-color:#82937c;box-shadow:none;font-weight:700}
+    #product-modal-body #modal-flavor-menu{background:transparent;box-shadow:none;padding:0}
+    #product-modal-body #modal-flavor-menu .modal-flavor-option{border:1px solid transparent;border-bottom-color:#eee8dd;border-radius:6px}
+    #product-modal-body #modal-flavor-menu .modal-flavor-option.is-selected{background:#e6eee4;border-color:#82937c;box-shadow:none}
+    #modal-price-preview{font-family:'Lora',serif;font-size:27px;font-weight:500;color:#99501f}
+    #modal-qty{background:#f8f2e7;border-color:#e7ddcf}
+    #product-modal-body button[onclick^="changeModalQty"]{background:#f8f2e7}
+    #modal-cart-action{background:#294632;color:#fffdf9;border-radius:10px;box-shadow:none;font-weight:650}
+    #modal-cart-action:active{background:#203b29;transform:scale(.99)}
+
+    /* Cesta: leitura editorial, miniaturas generosas e separadores discretos. */
+    #cart-panel{background:#fffdf9;box-shadow:none}
+    #cart-panel>div:first-child{background:#fffdf9;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid #eee8de}
+    #cart-panel>div:first-child h2{font-family:'Lora',serif;font-size:clamp(24px,6.5vw,29px);font-weight:500;letter-spacing:-.045em;gap:6px;flex-wrap:wrap;line-height:1.12;color:#252b20}
+    #cart-panel>div:first-child h2>i{display:none}
+    #cart-editorial-count{display:inline;font-family:'Lora',serif;font-size:clamp(17px,4.8vw,21px);font-weight:400;color:#726e64;letter-spacing:-.02em}
+    #cart-panel>div:first-child button{width:44px;height:44px;color:#32382c}
+    #cart-items-list{padding:4px 16px 18px;background:#fffdf9}
+    #cart-items-list>div.cart-editorial-row{background:transparent;border:0;border-bottom:1px solid #eae5db;border-radius:0;padding:16px 0;margin-top:0;gap:12px;box-shadow:none;align-items:flex-start}
+    #cart-items-list>div.cart-editorial-row>img{width:clamp(76px,22vw,100px);height:clamp(76px,22vw,100px);object-fit:cover;border-radius:7px;box-shadow:none;background:#f2ebe0}
+    #cart-items-list .cart-editorial-row h4{font-family:'Lora',serif;font-size:18px;line-height:1.24;letter-spacing:-.025em;font-weight:500;color:#252b20;overflow-wrap:anywhere}
+    #cart-items-list .cart-editorial-row h4+div{gap:4px;margin-top:4px}
+    #cart-items-list .cart-editorial-row h4+div>span{padding:0;background:transparent;color:#68665e;font-size:11px;font-weight:500;border-radius:0}
+    #cart-items-list .cart-editorial-row h4+div+p{font-size:13px;font-weight:650;color:#99501f}
+    #cart-items-list .cart-editorial-row button[onclick^="removeFromCart"]{color:#8a7969;flex-shrink:0}
+    #cart-items-list .cart-editorial-quantity-row{flex-wrap:wrap;gap:8px;align-items:center}
+    #cart-items-list .cart-editorial-quantity-row>div{background:#f8f2e7;box-shadow:none;border:0;border-radius:8px}
+    #cart-items-list .cart-editorial-quantity-row .cart-edit-qty{width:46px;background:transparent;border-color:#e7ddcf;font-weight:500}
+    #cart-items-list .cart-editorial-quantity-row>span{font-size:15px;color:#99501f;font-weight:650;white-space:nowrap}
+    #cart-items-list .cart-editorial-row .cart-edit-link{font-weight:500;font-size:12px;color:#52634c}
+    #cart-checkout{background:#fffdf9;border-color:#eae5db;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+    #cart-review-total{font-family:'Lora',serif;color:#294632;font-weight:500;font-size:26px}
+    #cart-checkout>button{background:#294632;border-radius:10px;box-shadow:none;min-height:48px}
+    #cart-checkout>button:active{background:#203b29}
+    #checkout-panel{background:#fffdf9}
+    #checkout-header{background:#fffdf9;border-color:#eae5db}
+    #checkout-title{font-family:'Lora',serif;font-weight:500;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:639px){
+    #product-modal-panel,#cart-panel{transition:none}
+    #catalog-content .product-list-clean:active{transform:none}
+}
 </style></head>
 <body class="relative min-h-screen">
 
@@ -1765,7 +1850,7 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
         <div id="cart-panel" class="absolute inset-y-0 right-0 w-full max-w-lg bg-[#F4F1EA] shadow-2xl translate-x-full transition-transform duration-600 flex flex-col h-full">
             <div class="p-6 sm:p-8 border-b border-[#8C8676]/10 bg-white flex justify-between items-center shrink-0">
                 <h2 class="text-xl sm:text-2xl font-medium flex items-center gap-4 serif-font">
-                    <i class="fas fa-shopping-basket text-[#8C8676] text-lg"></i> Minha seleção
+                    <i class="fas fa-shopping-basket text-[#8C8676] text-lg"></i> Minha seleção <span id="cart-editorial-count" aria-live="polite"></span>
                 </h2>
                 <button onclick="closeCart()" class="text-[#8C8676] w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full hover:bg-[#ECE9E1] transition-all">
                     <i class="fas fa-times text-xl sm:text-2xl"></i>
@@ -5991,6 +6076,8 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
 
         function renderCartItems() {
             const container = document.getElementById('cart-items-list');
+            const editorialCount = document.getElementById('cart-editorial-count');
+            if (editorialCount) editorialCount.textContent = `· ${cart.length} ${cart.length === 1 ? 'item' : 'itens'}`;
             if (cart.length === 0) {
                 container.innerHTML = `
                     <div class="min-h-[55vh] flex items-center justify-center px-2">
@@ -6012,7 +6099,7 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
                 const unitLabel = item.unit === 'kg' ? 'kg' : 'un';
                 const estimatedUnit = item.unit === 'un' && hasEstimatedUnitPrice(item);
                 return `
-                <div class="bg-white p-4 sm:p-5 rounded-[2rem] border border-[#8C8676]/10 flex gap-4 sm:gap-5 animate-fade shadow-sm">
+                <div class="cart-editorial-row bg-white p-4 sm:p-5 rounded-[2rem] border border-[#8C8676]/10 flex gap-4 sm:gap-5 animate-fade shadow-sm">
                     <img src="${item.image}" onerror="handleImgError(this)" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-2xl shadow-md">
                     <div class="flex-grow min-w-0">
                         <div class="flex justify-between items-start mb-1">
@@ -6029,7 +6116,7 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
                                 <i class="fas fa-trash-alt text-sm"></i>
                             </button>
                         </div>
-                        <div class="flex justify-between items-end mt-2">
+                        <div class="cart-editorial-quantity-row flex justify-between items-end mt-2">
                             <div class="inline-flex items-stretch bg-white rounded-xl shadow-sm border border-[#8C8676]/15 overflow-hidden">
                                 <button onclick="updateCartQty(${idx}, -1)" class="w-8 h-8 flex items-center justify-center text-[#2C4A34] text-xs hover:bg-[#2C4A34]/5 active:bg-[#2C4A34]/10 transition-colors"><i class="fas fa-minus"></i></button>
                                 <input class="cart-edit-qty" type="number" aria-label="Quantidade de ${escapeHtml(item.name)} em ${unitLabel}" inputmode="${item.unit==='kg'?'decimal':'numeric'}" min="${item.unit==='kg'?0.1:1}" step="${item.unit==='kg'?0.1:1}" value="${item.qty.toFixed(item.unit==='kg'?1:0)}" onchange="setCartQty(${idx},this)">
