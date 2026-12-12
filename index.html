@@ -1414,13 +1414,14 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 #discovery-overlay #discovery-cards .home-tile .home-tile-label{color:#fffdf8}
 #discovery-overlay #discovery-cards .home-tile .home-tile-icon,
 #discovery-overlay #discovery-cards .home-tile:hover .home-tile-icon{
-    width:clamp(48px,13vw,58px);
-    height:clamp(48px,13vw,58px);
+    width:clamp(58px,17vw,72px);
+    height:clamp(58px,17vw,72px);
     stroke:#f5eddb;
-    stroke-width:1.55;
+    stroke-width:1.9;
     transform:none;
     transition:none;
 }
+#discovery-overlay .home-tile-icon .ink-detail{stroke-width:1.15}
 #discovery-overlay .home-full-menu,
 #discovery-overlay .home-full-menu:hover{
     background:#294632;
@@ -4285,14 +4286,14 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                 : 'Modo proprietário desativado.');
         }
 
-        // Ilustrações autorais: contornos delicados, formas orgânicas e poucos detalhes.
+        // Doodles autorais de padaria: traços orgânicos, curvas desenhadas à mão e pequenas marcas de tinta.
         const HOME_ICONS = {
-            bolinha: `<path d="M31 20c-2.2-7.2-11.6-8-15.2-1.5-6.8-1.1-11.7 5.1-9.2 11.1-4.3 4.8-1.8 12.8 4.8 14.4 1.4 7.2 10.8 9.4 15.4 4 3.7 5.8 13.1 5.3 16.1-.6 7.3.8 12.2-6 9.5-12.4 5.1-5.3 1.9-13.8-5.1-14.5-3.3-7.2-12.4-7.6-16.3-.5Z"/><path d="M16 18.5c6.5-.1 10.8 6.3 8.1 12.1M6.6 29.6c7-3.4 13.8.4 14.8 7.2M11.4 44c6.7 1.7 11.3-1 13.2-7.1M26.8 48c-2-6.4 1.8-11.5 7.4-12.3M43 47.4c1.4-6.5-1.9-11.6-7.8-13M47.3 20.5c-6.5-.9-10.9 3.5-11.1 9.1"/><path d="M24.1 30.6c2.9-4.5 8.6-5.6 12.1-1-1.6 6.5-9.6 8.5-14.8 7.2Z"/>`,
-            croissant: `<path d="M7.3 42.6c.6-10.5 7-19.3 14.8-23.4 7.2-3.8 13.3-3.5 19.8-.1 8.3 4.4 14.1 12.7 14.8 23.5.2 2.6-2.4 3.4-4 1.4L42 35.9c-5.7-4-14.2-4-20 0l-10.7 8.1c-1.7 1.8-4.2 1.2-4-1.4Z"/><path d="M21.6 19.6c4.8 3.6 6.7 8 6.4 13.6M42.2 19.6c-4.7 3.6-6.5 8-6.3 13.6M13.6 27.1c4.2 1.1 7.2 4.3 8.4 8.8M50.4 27.1c-4.2 1.1-7.2 4.3-8.4 8.8"/>`,
-            bolo: `<path d="M12 31 37 16c6 2.2 11 7.2 15 13L12 31Z"/><path d="M12 31v15c0 2.1 1.2 3.2 3.5 3.2H48c2.4 0 4-1.3 4-3.2V29M13 37c6.4 2 10.2 0 15 .1s9.3 2.1 15.3 0c3-1 5-.8 8.7-.3M8 53h48"/><path d="M34.5 16c-1.3-3.6 2.9-5.8 5.1-2.7 1.7-1.2 3.6-1.5 5.3-.2"/>`,
-            taca: `<path d="M13 31h38c-1.5 9-8.8 15.8-19 15.8S14.8 40 13 31Z"/><path d="M32 47v8M25 55h14M19 31c-1.4-4.5 1.7-8.8 6.5-9.2-1.1-4.2 3.4-7.3 7.3-5.8 0-3.8 3.8-6.2 7.6-4.9-3 4.2 2.5 6.2 1.8 10.1 4.8 1.1 6.4 5.3 4.8 9.8"/>`,
-            panetone: `<path d="M16 30c-2.4-9.7 5.1-17.8 16-17.8 11 0 18.6 7.7 16.2 17.8L45 52H19l-3-22Z"/><path d="M16 30c9.8 2.2 22.2 2.2 32.2 0M25 34l1 14M32 34v14M39 34l-1 14M27 18c2.1 1.1 4.2 2.6 5 4.8M37 18c-2.2 1.2-3.9 2.8-5 4.8"/>`,
-            cafe: `<path d="M14 27h30v11c0 7.9-6.4 13-15 13s-15-5.1-15-13V27Z"/><path d="M44 30.5c5.5-2 9.1.8 9.1 4.7 0 4.6-4.5 7.5-9.2 7.2M9 55c9.4 1.6 31.6 1.6 41.8 0M28 21c-3-2.8 3.2-4.7 0-8.3"/>`
+            bolinha: `<g transform="rotate(-8 32 32)"><path d="M8 36c-1-5 2-9 7-10-1-6 4-11 10-10 3-6 12-7 16-1 7-1 13 4 12 11 6 2 9 8 5 14 0 7-7 12-15 11-4 5-13 6-18 1C15 54 6 47 8 36Z"/><path d="M15 26c6-2 12 1 13 7M25 16c4 1 8 5 8 10M41 15c-4 2-5 6-5 10M53 26c-5-1-11 2-12 8M58 40c-5-3-11-3-15 1M43 51c0-5-3-8-7-9M25 52c3-4 2-9-1-12M8 36c6-3 12-2 16 4"/><path d="M28 33c-1-5 4-8 8-7 6 1 9 7 5 12-4 5-13 3-13-5Z"/><path class="ink-detail" d="M19 21l2 2M29 12l2 1M44 20l2 2M51 32l2 1M47 45l2-1M31 47l1 2M15 42l2 2M34 31l2 1"/></g><path class="ink-detail" d="M6 15l4 3M13 9l2 4M54 53l4 2"/>`,
+            croissant: `<g transform="rotate(-10 32 32)"><path d="M7 38c-3-8 0-15 7-18 3-6 10-9 17-7 6-3 14 0 17 5 6 0 10 6 10 12 4 5 3 12-1 16-3 4-8 5-12 4 3-3 5-7 1-9-4-3-10-4-15-3-6 1-11 3-13 7-1 2 1 5 3 5-6 3-14 0-15-6Z"/><path d="M14 20c5 1 9 5 11 15M31 13c4 6 4 16 0 25M48 18c-4 5-5 13-5 20M7 38c4-2 10-1 14 2M58 31c-5 2-9 6-10 11"/><path class="ink-detail" d="M18 18c5 3 9 10 10 15M35 17c2 5 2 12-1 17M48 24c-2 3-3 6-3 10M10 29l5 2M54 39l3-5M11 44l2 1"/></g><path class="ink-detail" d="M5 10l4 3M12 7l2 4M58 53l3 1"/>`,
+            bolo: `<g transform="rotate(7 32 32)"><path d="M10 31 34 14c8 2 15 7 20 15L10 31Z"/><path d="M10 31v17c12 4 30 4 44-1V29M10 35c7 4 10-2 16 1s11 4 15 0 7 0 13-2M10 43c10 3 13-2 21 1s13-2 23-3"/><path d="M31 16c-3-5 1-8 5-6 4-3 10 1 7 5-2 5-10 6-12 1Z"/><path d="M37 11c-1-4 1-7 4-8"/><path class="ink-detail" d="M34 14l1 1M39 13l1 1M23 25l3-1M41 24l3 1M20 46l2 1M41 45l2-.5"/><path d="M5 51c7 4 36 7 54-1M11 55c14 4 32 4 43-1"/></g>`,
+            taca: `<g transform="rotate(-6 32 32)"><path d="M13 32c-1-5 2-10 9-10-3-5 2-10 8-9 1-5 7-6 11-5-5 4 1 7 1 11 7-1 11 6 8 13"/><path d="M9 33c8-2 37-2 46 0-2 10-12 17-24 17-11 0-19-5-22-17Z"/><path d="M31 50v8M23 59c4-1 11-1 16 0M4 35l5-2M16 39c4 5 9 7 14 7"/><path class="ink-detail" d="M20 23c2-1 4-1 6 0M29 14c2 1 3 2 4 4M42 25l3 1M45 15l2-2M50 10l1 3"/></g>`,
+            panetone: `<g transform="rotate(5 32 32)"><path d="M13 29c-3-10 4-17 10-17 5-5 12-6 18-1 6 0 11 5 10 10 4 3 4 9 0 12L48 52c-8 5-24 6-33 0l-2-23Z"/><path d="M13 30c11 4 26 5 38 2M20 35l1 10M27 36l-1 11M37 36l1 12M45 35l-1 11M14 45c10 4 23 5 35 0"/><path d="M29 45c-2-7-10-8-9-3 1 4 7 5 9 3 3-6 11-7 11-2-1 4-6 5-11 2Zm0 0c-1 5-3 8-5 10m5-10c2 5 6 7 8 9"/><path class="ink-detail" d="M23 17l2 2M31 13l2 2M41 19l2 2M18 23l2 1M36 26l2-2M47 25l1 1"/></g><path class="ink-detail" d="M5 17l4 2m-1-8 3 3M55 11l3-4M57 18l4-1"/>`,
+            cafe: `<g transform="rotate(-9 31 34)"><path d="M10 29c9-3 26-3 36 0l-2 13c-1 8-7 13-16 13-10 0-16-5-17-13l-1-13Z"/><path d="M46 31c10-5 15 1 13 8-2 6-8 9-15 7m3-11c5-3 8 0 7 3-1 3-4 5-8 5M10 29c8 7 27 7 36 0"/><path d="M6 53c-5 2 1 6 11 7 11 2 30 0 38-5M18 39c0 4 2 7 5 8"/><path d="M26 20c-6-5 7-8 1-15M37 21c-3-4 6-7 3-10"/><path class="ink-detail" d="M13 14l4 1M15 8l3 3M50 19l4-2"/></g>`
         };
 
         function renderDiscovery() {
