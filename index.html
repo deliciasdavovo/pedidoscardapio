@@ -1397,6 +1397,52 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 @media(min-width:640px){#discovery-overlay .home-tile-icon{width:68px;height:68px}}
 @media(max-width:350px){#discovery-overlay .home-tile-icon{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){#discovery-overlay .home-tile-icon{transition:none}}
+
+/* Página inicial: botões verde-pinho com resposta tátil de pressão. */
+#discovery-overlay #discovery-cards{padding-bottom:4px}
+#discovery-overlay #discovery-cards .home-tile,
+#discovery-overlay .home-full-menu{
+    --home-button-face:#34543d;
+    --home-button-base:#203a29;
+    --home-button-hover:#3d6046;
+    --home-button-pressed:#2b4934;
+    background:var(--home-button-face);
+    border:1px solid var(--home-button-base);
+    color:#fffdf8;
+    box-shadow:0 4px 0 var(--home-button-base),0 6px 9px rgba(35,59,43,.13),inset 0 1px 0 rgba(255,255,255,.13);
+    transform:translateY(0);
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease-out,box-shadow .12s ease-out,background-color .12s ease-out,border-color .12s ease-out;
+}
+#discovery-overlay #discovery-cards .home-tile .home-tile-label{color:#fffdf8}
+#discovery-overlay #discovery-cards .home-tile .home-tile-icon,
+#discovery-overlay #discovery-cards .home-tile:hover .home-tile-icon{stroke:#f5eddb;transform:none;transition:none}
+#discovery-overlay #discovery-cards .home-tile .home-tile-icon .mask{fill:var(--home-button-face)}
+@media(hover:hover){
+    #discovery-overlay #discovery-cards .home-tile:hover,
+    #discovery-overlay .home-full-menu:hover{
+        --home-button-face:var(--home-button-hover);
+        background:var(--home-button-face);
+        border-color:var(--home-button-base);
+    }
+}
+#discovery-overlay #discovery-cards .home-tile:active,
+#discovery-overlay .home-full-menu:active{
+    --home-button-face:var(--home-button-pressed);
+    background:var(--home-button-face);
+    transform:translateY(4px) scale(.985);
+    box-shadow:0 0 0 var(--home-button-base),inset 0 2px 5px rgba(15,33,21,.28);
+    transition-duration:65ms;
+}
+@media(prefers-reduced-motion:reduce){
+    #discovery-overlay #discovery-cards .home-tile,
+    #discovery-overlay .home-full-menu{transition:none}
+    #discovery-overlay #discovery-cards .home-tile:active,
+    #discovery-overlay .home-full-menu:active{transform:none}
+}
+
 </style><style>
 /* Cardápio interno compacto: preserva os títulos e reduz elementos repetidos. */
 #welcome-banner{display:none!important}
