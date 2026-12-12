@@ -1488,31 +1488,15 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 /* Mobile editorial — identidade Delícias da Vovó. Somente telas internas. */
 #cart-editorial-count{display:none}
 @media(max-width:639px){
-    #catalog-content{background:#fffdf9}
-    #main-header header{background:#fffdf9;color:#294632;border-bottom:1px solid #eee8df}
-    #main-header header button{color:#294632!important}
-    #main-header header .owner-mode-trigger{color:#294632;font-family:'Lora',serif;font-size:15px;letter-spacing:-.025em;text-transform:none;font-weight:600}
-    #mobile-search-strip{background:#fffdf9}
-    #mobile-category-chips{background:#fffdf9;border-color:#e9e3d9}
-    #mobile-category-items button{border:0;background:transparent;color:#6a6a60;font-weight:500;border-radius:6px;min-height:40px}
-    #mobile-category-items button.active{background:#e9eee5;color:#294632;font-weight:700}
-    #catalog-content .catalog-category-title{font-size:25px;font-weight:500;color:#294632;letter-spacing:-.035em}
-    #catalog-content .catalog-category-heading{margin-bottom:10px}
-    #catalog-content .product-list-clean{
-        background:transparent;border:0;border-bottom:1px solid #eae5db;
-        border-radius:0;padding:13px 0;gap:13px;box-shadow:none;min-height:116px;
-    }
-    #catalog-content .product-list-clean:active{background:#f8f3ea;transform:scale(.992)}
-    #catalog-content .product-list-clean .product-list-image{width:clamp(88px,26vw,112px);height:clamp(88px,26vw,112px);border-radius:7px;background:#f2ebe0;align-self:flex-start}
-    #catalog-content .product-list-clean h3{font-family:'Lora',serif;font-size:19px;font-weight:500;line-height:1.23;letter-spacing:-.035em;color:#252b20}
-    #catalog-content .product-list-clean .product-summary{font-size:13px!important;line-height:1.38;color:#63635c!important;margin-top:5px}
-    #catalog-content .product-list-clean .product-list-price{color:#99501f;font-size:15px;font-weight:650;margin-top:7px}
-    #catalog-content .product-list-clean .product-list-meta{font-size:11px;color:#68665e}
-    #catalog-content .product-list-clean .product-list-chevron{color:#8d9686;font-size:11px}
-    #catalog-content .product-list-clean .list-desc-toggle{color:#4e6347;font-weight:600;min-height:30px}
-    #catalog-content .catalog-product-section{margin-bottom:30px}
-    #mobile-bottom-nav{background:#fffdf9;box-shadow:none;border-color:#eae5db}
-    #mobile-bottom-nav>button{font-weight:600}
+    /* Cards originais do catálogo e navegação verde-pinho. */
+    #main-header header{background:#2c4a34;color:#f4f1ea;border-bottom:1px solid #233a29}
+    #main-header header button{color:#f4f1ea!important}
+    #main-header header .owner-mode-trigger{color:#f4f1ea;font-family:'Lora',serif;font-size:15px;letter-spacing:-.025em;text-transform:none;font-weight:600}
+    #mobile-bottom-nav{background:#2c4a34;box-shadow:none;border-color:#233a29}
+    #mobile-bottom-nav>button{color:#f4f1ea;font-weight:600}
+    #mobile-bottom-nav small{color:#f4f1ea}
+    #mobile-bottom-nav>button:active{background:rgba(255,255,255,.07)}
+    #mobile-bottom-nav button:focus-visible{outline-color:#e4bc89}
 
     /* Detalhes: página vertical, foto em primeiro plano, controles compactos. */
     #product-modal-panel{top:0;bottom:0;height:100dvh;max-height:none;border-radius:0;background:#fffdf9;box-shadow:none}
