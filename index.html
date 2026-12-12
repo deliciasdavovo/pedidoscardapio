@@ -1398,42 +1398,49 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
 @media(max-width:350px){#discovery-overlay .home-tile-icon{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){#discovery-overlay .home-tile-icon{transition:none}}
 
-/* Página inicial: botões verde-pinho com resposta tátil de pressão. */
-#discovery-overlay #discovery-cards{padding-bottom:4px}
+/* Página inicial: ícones artesanais leves e microinteração apenas ao pressionar. */
 #discovery-overlay #discovery-cards .home-tile,
-#discovery-overlay .home-full-menu{
-    --home-button-face:#34543d;
-    --home-button-base:#203a29;
-    --home-button-hover:#3d6046;
-    --home-button-pressed:#2b4934;
-    background:var(--home-button-face);
-    border:1px solid var(--home-button-base);
+#discovery-overlay #discovery-cards .home-tile:hover{
+    background:#34543d;
+    border:1px solid #34543d;
     color:#fffdf8;
-    box-shadow:0 4px 0 var(--home-button-base),0 6px 9px rgba(35,59,43,.13),inset 0 1px 0 rgba(255,255,255,.13);
-    transform:translateY(0);
+    box-shadow:none;
+    transform:none;
     cursor:pointer;
     touch-action:manipulation;
     -webkit-tap-highlight-color:transparent;
-    transition:transform .12s ease-out,box-shadow .12s ease-out,background-color .12s ease-out,border-color .12s ease-out;
+    transition:transform 110ms ease-out,box-shadow 110ms ease-out,background-color 110ms ease-out;
 }
 #discovery-overlay #discovery-cards .home-tile .home-tile-label{color:#fffdf8}
 #discovery-overlay #discovery-cards .home-tile .home-tile-icon,
-#discovery-overlay #discovery-cards .home-tile:hover .home-tile-icon{stroke:#f5eddb;transform:none;transition:none}
-#discovery-overlay #discovery-cards .home-tile .home-tile-icon .mask{fill:var(--home-button-face)}
-@media(hover:hover){
-    #discovery-overlay #discovery-cards .home-tile:hover,
-    #discovery-overlay .home-full-menu:hover{
-        --home-button-face:var(--home-button-hover);
-        background:var(--home-button-face);
-        border-color:var(--home-button-base);
-    }
+#discovery-overlay #discovery-cards .home-tile:hover .home-tile-icon{
+    width:clamp(48px,13vw,58px);
+    height:clamp(48px,13vw,58px);
+    stroke:#f5eddb;
+    stroke-width:1.55;
+    transform:none;
+    transition:none;
 }
-#discovery-overlay #discovery-cards .home-tile:active,
+#discovery-overlay .home-full-menu,
+#discovery-overlay .home-full-menu:hover{
+    background:#294632;
+    box-shadow:none;
+    transform:none;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform 110ms ease-out,box-shadow 110ms ease-out,background-color 110ms ease-out;
+}
+#discovery-overlay #discovery-cards .home-tile:active{
+    background:#304d38;
+    transform:translateY(1px) scale(.985);
+    box-shadow:inset 0 1px 3px rgba(15,33,21,.14);
+    transition-duration:65ms;
+}
 #discovery-overlay .home-full-menu:active{
-    --home-button-face:var(--home-button-pressed);
-    background:var(--home-button-face);
-    transform:translateY(4px) scale(.985);
-    box-shadow:0 0 0 var(--home-button-base),inset 0 2px 5px rgba(15,33,21,.28);
+    background:#26402e;
+    transform:translateY(1px) scale(.985);
+    box-shadow:inset 0 1px 3px rgba(15,33,21,.14);
     transition-duration:65ms;
 }
 @media(prefers-reduced-motion:reduce){
@@ -1442,7 +1449,6 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
     #discovery-overlay #discovery-cards .home-tile:active,
     #discovery-overlay .home-full-menu:active{transform:none}
 }
-
 </style><style>
 /* Cardápio interno compacto: preserva os títulos e reduz elementos repetidos. */
 #welcome-banner{display:none!important}
@@ -4279,14 +4285,14 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                 : 'Modo proprietário desativado.');
         }
 
-        // Ilustrações autorais em traço fino (verde-musgo), desenhadas para a Delícias da Vovó.
+        // Ilustrações autorais: contornos delicados, formas orgânicas e poucos detalhes.
         const HOME_ICONS = {
-            bolinha: `<path d="M14 38v10.4c0 3.6 8 6 18 6s18-2.4 18-6V38"/><circle class="mask" cx="19.5" cy="29" r="5.8"/><circle class="mask" cx="27.8" cy="26.6" r="5.8"/><circle class="mask" cx="36.2" cy="26.6" r="5.8"/><circle class="mask" cx="44.5" cy="29" r="5.8"/><circle class="mask" cx="14.6" cy="37" r="5.8"/><circle class="mask" cx="49.4" cy="37" r="5.8"/><circle class="mask" cx="23.3" cy="38.4" r="5.8"/><circle class="mask" cx="40.7" cy="38.4" r="5.8"/><circle class="mask" cx="32" cy="38.8" r="5.8"/>`,
-            croissant: `<path d="M7 46.4c-1.4-4.4.4-8.4 4.4-10 1-4.8 4.4-8.2 9-8.8C22.2 21.6 26.6 18 32 18s9.8 3.6 11.6 9.6c4.6.6 8 4 9 8.8 4 1.6 5.8 5.6 4.4 10-15 1.4-35 1.4-50 0Z"/><path d="M11.4 36.4c2.4 2.6 3.4 6.2 3 10.6M20.4 27.6c2.6 3.8 3.8 10.8 3.2 19.8M52.6 36.4c-2.4 2.6-3.4 6.2-3 10.6M43.6 27.6c-2.6 3.8-3.8 10.8-3.2 19.8"/><path class="fine" d="M28.6 21.6c-1.4 6.4-1.4 15.6-.2 23.6M35.4 21.6c1.4 6.4 1.4 15.6.2 23.6M17 32c1.4 4 1.8 9 1.4 13.4M47 32c-1.4 4-1.8 9-1.4 13.4"/>`,
-            bolo: `<path d="M14 32v17h36V32"/><path d="M14 32c0-2 36-2 36 0v4c0 2.4-3.6 2.4-3.6 0 0 3.4-4.4 3.4-4.4 0 0 2.4-3.6 2.4-3.6 0 0 3.4-4.4 3.4-4.4 0 0 2.4-3.6 2.4-3.6 0 0 3.4-4.4 3.4-4.4 0 0 2.4-3.6 2.4-3.6 0 0 3.4-4.4 3.4-4.4 0"/><path d="M10 49h44"/><circle cx="32" cy="25.5" r="3"/><path d="M32.6 22.6c.4-2.4 1.8-4 4-5"/>`,
-            taca: `<path d="M14 31h36c0 8.6-7.6 14.6-18 14.6S14 39.6 14 31Z"/><path d="M32 45.6v9M25 55.6h14"/><path d="M19 31c-1-5.6 3.4-9.6 8.6-8 1.8-5 9-5 10.8 0 5.2-1.6 9.6 2.4 8.6 8"/><circle cx="33" cy="15.6" r="2.6"/>`,
-            panetone: `<path d="M26 54V22c0-6.6 4.6-11 10-11s10 4.4 10 11v3"/><path d="M33 54V22c0-2 1.4-3.6 3-3.6s3 1.6 3 3.6v3"/><path d="M26 54h7M39 25h7"/><path d="M26 47l7-5M26 38l7-5M26 29l7-5M30.6 15.4l4.6 3.4M41.8 13.6l-2.4 5.6"/>`,
-            cafe: `<path d="M14 28h30v10c0 7.2-6.6 12.4-15 12.4S14 45.2 14 38Z"/><path d="M44 31.6c5.4-1.2 8.4 1.8 7.4 5.6-.8 3.2-4.2 4.4-7.8 3.8"/><path d="M9 54.6h40"/><path d="M23 22.6c-2.6-2.8 2.2-5 0-8.6M31 22.6c-2.6-2.8 2.2-5 0-8.6"/>`
+            bolinha: `<path d="M31 20c-2.2-7.2-11.6-8-15.2-1.5-6.8-1.1-11.7 5.1-9.2 11.1-4.3 4.8-1.8 12.8 4.8 14.4 1.4 7.2 10.8 9.4 15.4 4 3.7 5.8 13.1 5.3 16.1-.6 7.3.8 12.2-6 9.5-12.4 5.1-5.3 1.9-13.8-5.1-14.5-3.3-7.2-12.4-7.6-16.3-.5Z"/><path d="M16 18.5c6.5-.1 10.8 6.3 8.1 12.1M6.6 29.6c7-3.4 13.8.4 14.8 7.2M11.4 44c6.7 1.7 11.3-1 13.2-7.1M26.8 48c-2-6.4 1.8-11.5 7.4-12.3M43 47.4c1.4-6.5-1.9-11.6-7.8-13M47.3 20.5c-6.5-.9-10.9 3.5-11.1 9.1"/><path d="M24.1 30.6c2.9-4.5 8.6-5.6 12.1-1-1.6 6.5-9.6 8.5-14.8 7.2Z"/>`,
+            croissant: `<path d="M7.3 42.6c.6-10.5 7-19.3 14.8-23.4 7.2-3.8 13.3-3.5 19.8-.1 8.3 4.4 14.1 12.7 14.8 23.5.2 2.6-2.4 3.4-4 1.4L42 35.9c-5.7-4-14.2-4-20 0l-10.7 8.1c-1.7 1.8-4.2 1.2-4-1.4Z"/><path d="M21.6 19.6c4.8 3.6 6.7 8 6.4 13.6M42.2 19.6c-4.7 3.6-6.5 8-6.3 13.6M13.6 27.1c4.2 1.1 7.2 4.3 8.4 8.8M50.4 27.1c-4.2 1.1-7.2 4.3-8.4 8.8"/>`,
+            bolo: `<path d="M12 31 37 16c6 2.2 11 7.2 15 13L12 31Z"/><path d="M12 31v15c0 2.1 1.2 3.2 3.5 3.2H48c2.4 0 4-1.3 4-3.2V29M13 37c6.4 2 10.2 0 15 .1s9.3 2.1 15.3 0c3-1 5-.8 8.7-.3M8 53h48"/><path d="M34.5 16c-1.3-3.6 2.9-5.8 5.1-2.7 1.7-1.2 3.6-1.5 5.3-.2"/>`,
+            taca: `<path d="M13 31h38c-1.5 9-8.8 15.8-19 15.8S14.8 40 13 31Z"/><path d="M32 47v8M25 55h14M19 31c-1.4-4.5 1.7-8.8 6.5-9.2-1.1-4.2 3.4-7.3 7.3-5.8 0-3.8 3.8-6.2 7.6-4.9-3 4.2 2.5 6.2 1.8 10.1 4.8 1.1 6.4 5.3 4.8 9.8"/>`,
+            panetone: `<path d="M16 30c-2.4-9.7 5.1-17.8 16-17.8 11 0 18.6 7.7 16.2 17.8L45 52H19l-3-22Z"/><path d="M16 30c9.8 2.2 22.2 2.2 32.2 0M25 34l1 14M32 34v14M39 34l-1 14M27 18c2.1 1.1 4.2 2.6 5 4.8M37 18c-2.2 1.2-3.9 2.8-5 4.8"/>`,
+            cafe: `<path d="M14 27h30v11c0 7.9-6.4 13-15 13s-15-5.1-15-13V27Z"/><path d="M44 30.5c5.5-2 9.1.8 9.1 4.7 0 4.6-4.5 7.5-9.2 7.2M9 55c9.4 1.6 31.6 1.6 41.8 0M28 21c-3-2.8 3.2-4.7 0-8.3"/>`
         };
 
         function renderDiscovery() {
