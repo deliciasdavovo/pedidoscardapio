@@ -1557,6 +1557,17 @@ body.cart-open #mobile-bottom-nav,body:has(#mobile-search-input:focus) #mobile-b
     #product-modal-panel,#cart-panel{transition:none}
     #catalog-content .product-list-clean:active{transform:none}
 }
+</style><style>
+html{scroll-behavior:auto;scrollbar-gutter:stable}
+#search-bar,#discovery-overlay,#discovery-sweep,#side-menu-panel,#side-menu-overlay,#info-overlay,#info-panel,#cart-panel,#cart-overlay,#checkout-panel,#checkout-overlay,#product-modal-panel,#product-modal-overlay,#kit-flavor-modal .kit-flavor-panel,#kit-flavor-modal>.absolute{transition:none!important}
+#side-menu-list .nav-section{padding:8px 0;border-top:1px solid #e1dbcd}
+#side-menu-list .nav-group-heading{font-size:14px;font-weight:700;justify-content:space-between}
+#side-menu-list .nav-group-heading i{font-size:10px}
+#side-menu-list .nav-subcategories{display:flex;flex-wrap:wrap;gap:5px;padding:5px 4px 6px 8px}
+#side-menu-list .nav-subcategories .side-cat{font-size:12px;line-height:1.2;min-height:36px;padding:7px 9px;border:1px solid #ded8cb;background:#fffdf8;color:#2c4a34;border-radius:8px}
+#side-menu-list .nav-subcategories .nav-cat-active{background:#2c4a34;color:#fff;border-color:#2c4a34}
+#side-menu-list button:focus-visible{outline:2px solid #be6b2e;outline-offset:1px}
+@media(max-width:639px){#mobile-category-items{touch-action:pan-x}}
 </style></head>
 <body class="relative min-h-screen">
 
@@ -4226,6 +4237,199 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
         const CHECKOUT_PREFS_KEY = 'delicias_checkout_preferences_v1';
         const WHATSAPP_RETURN_KEY = 'delicias_return_from_whatsapp';
 
+
+        // Navegação única: uma seleção, uma posição e o histórico nativo do navegador.
+        const NAV_KEY = 'delicias_nav_v3';
+        let navState = null;
+        let navRestoring = false;
+        let navPending = false;
+        let navScrollTimer = 0;
+        let navBackTimer = 0;
+        let navSearchOrigin = null;
+
+        function navRoute(view = 'catalog', group = 'Todos', cats = null, search = '') {
+            return { view, group, cats, search };
+        }
+        function navHeaderHeight() {
+            return document.getElementById('main-header')?.offsetHeight || 0;
+        }
+        function navVisibleCards() {
+            return [...document.querySelectorAll('[data-nav-product]')].filter(el => el.getClientRects().length && el.offsetWidth);
+        }
+        function navCapturePosition() {
+            const y = window.scrollY;
+            const boundary = navHeaderHeight() + 4;
+            const cards = navVisibleCards();
+            const anchor = cards.find(el => {
+                const r = el.getBoundingClientRect();
+                return r.bottom > boundary && r.top < window.innerHeight;
+            }) || cards.filter(el => el.getBoundingClientRect().top < boundary).at(-1);
+            return { y, product: anchor?.dataset.navProduct || null,
+                offset: anchor ? anchor.getBoundingClientRect().top - navHeaderHeight() : 0 };
+        }
+        function navScrollTo(y) {
+            window.scrollTo({top: Math.max(0, y), left: 0, behavior: 'instant'});
+        }
+        function navRestorePosition(pos, preferAnchor = true, fallbackToTop = false) {
+            if (!pos) { navScrollTo(0); return; }
+            const anchor = preferAnchor && pos.product && navVisibleCards().find(el => el.dataset.navProduct === pos.product);
+            navScrollTo(anchor ? window.scrollY + anchor.getBoundingClientRect().top - navHeaderHeight() - pos.offset : fallbackToTop ? 0 : pos.y || 0);
+        }
+        function navStore(state, replace = false) {
+            navState = { ...state, key: NAV_KEY };
+            try { history[replace ? 'replaceState' : 'pushState'](navState, '', location.href); } catch (_) {}
+        }
+        function navRememberPosition() {
+            if (!navState || navRestoring || navPending || navState.layers.length || navState.route.view !== 'catalog') return;
+            navStore({...navState, pos: navCapturePosition()}, true);
+        }
+        function navCanAct() { return !navPending; }
+        function navSyncSearch(value) {
+            currentSearch = value || '';
+            for (const id of ['search-input','mobile-search-input']) {
+                const input=document.getElementById(id); if(input && input.value!==currentSearch) input.value=currentSearch;
+            }
+            const clear=document.getElementById('mobile-search-clear'); if(clear)clear.hidden=!currentSearch;
+            if(currentSearch && window.innerWidth>=640) {
+                const bar=document.getElementById('search-bar');bar.classList.remove('opacity-0','max-h-0');bar.classList.add('opacity-100','max-h-52');
+                const icon=document.getElementById('search-toggle-icon');if(icon)icon.className='fas fa-times text-lg';
+                const btn=document.getElementById('search-toggle-btn');btn?.setAttribute('aria-label','Fechar busca');btn?.setAttribute('title','Fechar busca');
+            }
+            updateSearchUI(currentSearch);
+            updateWelcomeBanner(Boolean(currentSearch));
+        }
+        function navRenderRoute(route) {
+            activeGroupName = route.group;
+            activeGroupCategories = route.cats;
+            navSyncSearch(route.search);
+            if(route.view === 'home') showDiscovery(); else closeDiscoveryForNavigation();
+            renderMenu();
+            setActiveGroup(route.group);
+        }
+        function navNavigate(route, {target=null, preserve=false, replace=false, position=null} = {}) {
+            if (!navCanAct()) return;
+            const before = navState;
+            const sameRoute = before && JSON.stringify(before.route) === JSON.stringify(route);
+            const pos = position || (preserve && before?.route.view === 'catalog' ? navCapturePosition() : null);
+            navRememberPosition();
+            // Selecionar algo pelo painel lateral substitui a camada do painel no histórico.
+            const fromLayer = Boolean(before?.layers.length);
+            if (fromLayer) navHideAllLayers();
+            navRestoring = true;
+            if (!sameRoute || fromLayer) navRenderRoute(route);
+            if (route.view === 'home') {
+                const overlay = document.getElementById('discovery-overlay');
+                overlay.scrollTop = 0;
+                navScrollTo(0);
+            } else if (target) {
+                const section = document.getElementById(sanitizeId(target));
+                navScrollTo(section ? window.scrollY + section.getBoundingClientRect().top - navHeaderHeight() - 10 : 0);
+            } else if (pos) navRestorePosition(pos,true,Boolean(route.search));
+            else navScrollTo(0);
+            navRestoring = false;
+            const next = {route, pos: route.view === 'catalog' ? navCapturePosition() : {y:0}, layers:[], searchOrigin: route.search ? (navSearchOrigin || before?.searchOrigin || before?.pos) : null};
+            navStore(next, replace || fromLayer || (sameRoute && !target));
+            updateMobileChipSpy();
+            updateBackToTop();
+        }
+        function navHideAllLayers() {
+            ['side-menu','info-modal','cart-modal','checkout-modal','product-detail-modal','kit-flavor-modal'].forEach(id => document.getElementById(id)?.classList.add('invisible'));
+            ['side-menu-overlay','info-overlay','cart-overlay','checkout-overlay','product-modal-overlay'].forEach(id => {
+                const el=document.getElementById(id); if(el){el.classList.remove('opacity-100');el.classList.add('opacity-0');}
+            });
+            document.getElementById('side-menu-panel')?.classList.add('-translate-x-full');
+            document.getElementById('cart-panel')?.classList.add('translate-x-full');
+            document.getElementById('checkout-panel')?.classList.remove('checkout-open');
+            document.getElementById('product-modal-panel')?.classList.add('translate-y-full');
+            document.getElementById('info-panel')?.classList.remove('info-open');
+            const kit=document.getElementById('kit-flavor-modal');
+            kit?.querySelector('.absolute.inset-0')?.classList.remove('opacity-100');
+            const kitPanel=kit?.querySelector('.kit-flavor-panel');
+            kitPanel?.classList.remove('opacity-100','scale-100');kitPanel?.classList.add('opacity-0','scale-95');
+            document.getElementById('coffee-wizard')?.classList.add('hidden');
+            document.body.style.overflow = '';
+            document.body.classList.remove('cart-open');
+        }
+        function navOpenLayer(type, details = {}, replaceTop = false) {
+            if (navRestoring) return true;
+            if (!navCanAct() || !navState) return false;
+            const layers = navState.layers;
+            const top = layers.at(-1);
+            if (top?.type === type && !replaceTop) return false;
+            navRememberPosition();
+            if(top?.type==='cart') {
+                top.scroll=document.getElementById('cart-items-list')?.scrollTop||0;
+                navStore({...navState,layers:[...layers]},true);
+            }
+            const replaceLayer = Boolean(top && (replaceTop || top.type === 'side'));
+            if (replaceLayer) navHideAllLayers();
+            const nextLayers = replaceLayer ? [...layers.slice(0,-1),{type,...details}] : [...layers,{type,...details}];
+            navStore({...navState, layers:nextLayers}, replaceLayer);
+            return true;
+        }
+        function navCloseLayer(type, all = false) {
+            if (navRestoring || !navCanAct() || !navState?.layers.length) return;
+            if (navState.layers.at(-1)?.type !== type && !all) return;
+            navPending = true;
+            clearTimeout(navBackTimer);
+            history.go(all ? -navState.layers.length : -1);
+            // Alguns WebViews não disparam popstate ao fechar um diálogo: não travar a interface.
+            navBackTimer=setTimeout(() => {
+                if (!navPending) return;
+                navPending = false;
+                const fallback = {...navState, layers:all ? [] : navState.layers.slice(0,-1)};
+                navApplyState(fallback);
+                navStore(fallback,true);
+            }, 650);
+        }
+        function navApplyState(state) {
+            if (!state?.route || state.key !== NAV_KEY) return;
+            const routeChanged = !navState || JSON.stringify(navState.route) !== JSON.stringify(state.route);
+            navRestoring = true;
+            navHideAllLayers();
+            navState = state;
+            navSearchOrigin = state.searchOrigin || null;
+            if (routeChanged) navRenderRoute(state.route);
+            if(state.route.view === 'catalog') navRestorePosition(state.pos);
+            const top = state.layers.at(-1);
+            if (top) {
+                if (top.type === 'side') openSideMenu();
+                else if (top.type === 'info') openInfoPanel();
+                else if (top.type === 'cart') {openCart();document.getElementById('cart-items-list').scrollTop=top.scroll||0;}
+                else if (top.type === 'checkout') openCheckout();
+                else if (top.type === 'coffee') openCoffeeWizard();
+                else if (top.type === 'kit') {
+                    const item = top.custom ? {name:'Coffee personalizado',isKit:true,composition:[],custom:true} : MENU_ITEMS.find(i=>i.id===top.id);
+                    if(item) openKitFlavorModal(item,top.people);
+                } else if (top.type === 'product') {
+                    const editing=top.editIndex>=0 ? cart[top.editIndex] : null;
+                    if(top.editIndex>=0) openCart();
+                    openProductModal(top.id, editing);
+                }
+            }
+            navRestoring = false;
+            updateMobileChipSpy();
+            updateBackToTop();
+        }
+        function initNavigation() {
+            if ('scrollRestoration' in history) history.scrollRestoration='manual';
+            const saved=history.state;
+            const home={route:navRoute('home'),pos:{y:0},layers:[],key:NAV_KEY};
+            if(saved?.key===NAV_KEY && saved.route) {
+                navApplyState({...saved,layers:[]});
+                navStore({...saved,layers:[]},true);
+            } else navStore(home,true);
+            window.addEventListener('popstate', event => {
+                navPending=false;
+                clearTimeout(navBackTimer);
+                if(event.state?.key===NAV_KEY) navApplyState(event.state);
+            });
+            window.addEventListener('scroll', () => {
+                clearTimeout(navScrollTimer);
+                navScrollTimer=setTimeout(navRememberPosition,120);
+            }, {passive:true});
+        }
+
         window.onload = () => {
             restoreV2Cart();
             applyOwnerModeState();
@@ -4239,25 +4443,15 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             initModalSwipe();
             window.addEventListener('scroll', onScrollSpy, { passive: true });
             updateBackToTop();
+            initNavigation();
 
             // Tecla Escape fecha busca/modais na ordem de prioridade
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
-                if (!document.getElementById('coffee-wizard').classList.contains('hidden')) {closeCoffeeWizard();return;}
-                const bar = document.getElementById('search-bar');
-                const kitModal = document.getElementById('kit-flavor-modal');
-                const cartModal = document.getElementById('cart-modal');
-                const checkoutModal = document.getElementById('checkout-modal');
-                const productModal = document.getElementById('product-detail-modal');
-                const sideMenu = document.getElementById('side-menu');
-                const infoModal = document.getElementById('info-modal');
-                if (infoModal && !infoModal.classList.contains('invisible')) { closeInfoPanel(); return; }
-                if (!sideMenu.classList.contains('invisible')) { closeSideMenu(); return; }
-                if (!bar.classList.contains('opacity-0')) { toggleSearch(); return; }
-                if (!kitModal.classList.contains('invisible')) { closeKitFlavorModal(); return; }
-                if (!checkoutModal.classList.contains('invisible')) { closeCheckout(); return; }
-                if (!cartModal.classList.contains('invisible')) { closeCart(); return; }
-                if (!productModal.classList.contains('invisible')) { closeProductModal(); return; }
+                if (navState?.layers.length) { navCloseLayer(navState.layers.at(-1).type); return; }
+                if (currentSearch) { clearSearch(); return; }
+                if (!document.getElementById('search-bar').classList.contains('opacity-0')) toggleSearch();
+
             });
         };
 
@@ -4265,22 +4459,8 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
         // Fecha imediatamente qualquer camada de pedido que tenha ficado
         // congelada pelo navegador antes do fim de uma animação.
         function resetOrderLayersImmediately() {
-            const checkoutModal = document.getElementById('checkout-modal');
-            const checkoutOverlay = document.getElementById('checkout-overlay');
-            const checkoutPanel = document.getElementById('checkout-panel');
-            const cartModal = document.getElementById('cart-modal');
-            const cartOverlay = document.getElementById('cart-overlay');
-            const cartPanel = document.getElementById('cart-panel');
-
-            if (checkoutOverlay) checkoutOverlay.classList.remove('opacity-100');
-            if (checkoutPanel) checkoutPanel.classList.remove('checkout-open');
-            if (checkoutModal) checkoutModal.classList.add('invisible');
-
-            if (cartOverlay) cartOverlay.classList.remove('opacity-100');
-            if (cartPanel) cartPanel.classList.add('translate-x-full');
-            if (cartModal) cartModal.classList.add('invisible');
-
-            document.body.classList.remove('cart-open');
+            navHideAllLayers();
+            if(navState?.layers.length) navCloseLayer(navState.layers.at(-1).type,true);
         }
 
         function handleReturnFromWhatsApp() {
@@ -4297,10 +4477,7 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             } catch (_) {}
         }
 
-        window.addEventListener('pageshow', () => {
-            resetOrderLayersImmediately();
-            handleReturnFromWhatsApp();
-        });
+        window.addEventListener('pageshow', handleReturnFromWhatsApp);
 
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) handleReturnFromWhatsApp();
@@ -4397,85 +4574,25 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
             if (sweep) sweep.classList.remove('on', 'reveal', 'busy');
         }
 
-        // Transição verde: o verde sobe cobrindo a tela e revela o cardápio completo
-        function enterMenu() {
-            const sweep = document.getElementById('discovery-sweep');
-            if (!sweep || sweep.classList.contains('busy')) return;
-            sweep.classList.add('busy', 'on');
-            // 1) verde termina de cobrir a tela → troca o conteúdo por baixo
-            setTimeout(() => {
-                const overlay = document.getElementById('discovery-overlay');
-                overlay.style.display = 'none';
-                overlay.classList.remove('hiding');
-                activeGroupName = 'Todos';
-                activeGroupCategories = null;
-                renderMenu();
-                setActiveGroup('Todos');
-                window.scrollTo({ top: 0 });
-                // 2) verde sai para cima revelando o cardápio
-                requestAnimationFrame(() => sweep.classList.add('reveal'));
-                setTimeout(() => sweep.classList.remove('on', 'reveal', 'busy'), 640);
-            }, 600);
-        }
-
-        function hideDiscovery(groupName) {
-            const overlay = document.getElementById('discovery-overlay');
-            overlay.classList.add('hiding');
-            setTimeout(() => {
-                overlay.style.display = 'none';
-                if (groupName) {
-                    selectGroup(groupName);
-                } else {
-                    activeGroupName = 'Todos';
-                    activeGroupCategories = null;
-                    renderMenu();
-                    setActiveGroup('Todos');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            }, 400);
-        }
-
-        function hideDiscoveryCategory(categoryName) {
-            const overlay = document.getElementById('discovery-overlay');
-            overlay.classList.add('hiding');
-            setTimeout(() => {
-                overlay.style.display = 'none';
-                goToCategory(categoryName);
-            }, 400);
-        }
+        // Entrada imediata, sem animação de tela inteira.
+        function enterMenu() { navNavigate(navRoute()); }
+        function hideDiscovery(groupName) { selectGroup(groupName || 'Todos'); }
+        function hideDiscoveryCategory(categoryName) { goToCategory(categoryName); }
 
         function renderCategories() {
-            const list = document.getElementById('side-menu-list');
-            if (!list) return;
-            const esc = (s) => s.replace(/'/g, "\\'");
-
-            let html = `<button onclick="selectGroupFromMenu('Todos')" data-group="Todos" class="side-group active">
-                <i class="fas fa-utensils mr-2.5 text-[11px] opacity-60"></i>Todos os produtos
-            </button>
-            <button type="button" class="side-group coffee-side-link" onclick="closeSideMenu();openCoffeeWizard()"><i class="fas fa-mug-hot mr-2.5" aria-hidden="true"></i>Monte seu Coffee Break</button>`;
-
-            MACRO_GROUPS.forEach(group => {
-                html += `<div class="side-section">
-                    <div data-group="${esc(group.name)}" class="side-group side-group-row">
-                        <button onclick="selectGroupFromMenu('${esc(group.name)}')" class="side-group-label">${group.name}</button>
-                        <button onclick="toggleSideSection(this)" class="side-chevron-btn" aria-label="Expandir subcategorias de ${esc(group.name)}"><i class="fas fa-chevron-down side-chevron"></i></button>
-                    </div>
-                    <div class="side-sub">`;
-                group.categories.forEach(cat => {
-                    html += `<button onclick="goToCategory('${esc(cat)}')" class="side-cat">${cat}</button>`;
-                });
-                html += `</div></div>`;
+            const list=document.getElementById('side-menu-list');
+            if(!list)return;
+            let html = `<button type="button" onclick="goMobileHome()" class="side-group"><i class="fas fa-home mr-2" aria-hidden="true"></i>Início</button>
+            <button type="button" onclick="showFullMenu()" data-group="Todos" class="side-group active"><i class="fas fa-utensils mr-2" aria-hidden="true"></i>Todos os produtos</button>
+            <button type="button" class="side-group coffee-side-link" onclick="openCoffeeWizard()"><i class="fas fa-mug-hot mr-2" aria-hidden="true"></i>Monte seu Coffee Break</button>`;
+            MACRO_GROUPS.forEach(group=>{
+                html += `<div class="side-section nav-section">
+                    <button type="button" data-group="${escapeHtml(group.name)}" onclick="selectGroupFromMenu(this.dataset.group)" class="side-group nav-group-heading">${escapeHtml(group.name)}<i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    <div class="nav-subcategories">${group.categories.map(cat=>`<button type="button" data-cat="${escapeHtml(cat)}" onclick="goToCategory(this.dataset.cat)" class="side-cat">${escapeHtml(cat)}</button>`).join('')}</div>
+                </div>`;
             });
-
-            html += `
-                <div class="my-3 h-px bg-[#8C8676]/15"></div>
-                <button type="button" onclick="openInfoPanel()" class="side-group">
-                    <i class="fas fa-circle-info mr-2.5 text-[11px] opacity-60"></i>
-                    Informações & programação
-                </button>
-            `;
-
-            list.innerHTML = html;
+            html += `<div class="my-3 h-px bg-[#8C8676]/15"></div><button type="button" onclick="openInfoPanel()" class="side-group"><i class="fas fa-circle-info mr-2" aria-hidden="true"></i>Informações & programação</button>`;
+            list.innerHTML=html;
         }
 
         // Expande/recolhe as subcategorias de uma categoria maior (accordion, uma aberta por vez)
@@ -4490,92 +4607,32 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
         }
 
         function openInfoPanel() {
-            closeSideMenu();
-            const modal = document.getElementById('info-modal');
-            const overlay = document.getElementById('info-overlay');
-            const panel = document.getElementById('info-panel');
-            if (!modal || !overlay || !panel) return;
-
-            setTimeout(() => {
-                modal.classList.remove('invisible');
-                requestAnimationFrame(() => {
-                    overlay.classList.remove('opacity-0');
-                    panel.classList.add('info-open');
-                });
-                document.body.classList.add('cart-open');
-            }, 220);
+            if(!navOpenLayer('info'))return;
+            document.getElementById('info-modal').classList.remove('invisible');
+            document.getElementById('info-overlay').classList.remove('opacity-0');
+            document.getElementById('info-panel').classList.add('info-open');
+            document.body.classList.add('cart-open');
         }
+        function closeInfoPanel() { navCloseLayer('info'); }
 
-        function closeInfoPanel() {
-            const modal = document.getElementById('info-modal');
-            const overlay = document.getElementById('info-overlay');
-            const panel = document.getElementById('info-panel');
-            if (!modal || !overlay || !panel) return;
-
-            overlay.classList.add('opacity-0');
-            panel.classList.remove('info-open');
-            setTimeout(() => {
-                modal.classList.add('invisible');
-                document.body.classList.remove('cart-open');
-            }, 320);
-        }
-
-        // ===== Controle de abertura/fechamento do menu lateral =====
         function openSideMenu() {
-            const m = document.getElementById('side-menu');
-            m.classList.remove('invisible');
-            requestAnimationFrame(() => {
-                document.getElementById('side-menu-overlay').classList.remove('opacity-0');
-                document.getElementById('side-menu-panel').classList.remove('-translate-x-full');
-            });
-            // Expande automaticamente a categoria ativa
-            const activeBtn = document.querySelector('#side-menu-list .side-group.active');
-            const activeSection = activeBtn ? activeBtn.closest('.side-section') : null;
-            document.querySelectorAll('#side-menu-list .side-section.open').forEach(s => {
-                if (s !== activeSection) s.classList.remove('open');
-            });
-            if (activeSection) activeSection.classList.add('open');
-            document.body.style.overflow = 'hidden';
+            if(!navOpenLayer('side'))return;
+            document.getElementById('side-menu').classList.remove('invisible');
+            document.getElementById('side-menu-overlay').classList.remove('opacity-0');
+            document.getElementById('side-menu-panel').classList.remove('-translate-x-full');
+            document.body.classList.add('cart-open');
         }
-
-        function closeSideMenu() {
-            const m = document.getElementById('side-menu');
-            document.getElementById('side-menu-overlay').classList.add('opacity-0');
-            document.getElementById('side-menu-panel').classList.add('-translate-x-full');
-            document.body.style.overflow = '';
-            setTimeout(() => m.classList.add('invisible'), 300);
-        }
-
+        function closeSideMenu() { navCloseLayer('side'); }
         function toggleSideMenu() {
-            const m = document.getElementById('side-menu');
-            if (m.classList.contains('invisible')) openSideMenu();
-            else closeSideMenu();
+            if(document.getElementById('side-menu').classList.contains('invisible'))openSideMenu();else closeSideMenu();
         }
-
-        function selectGroupFromMenu(name) {
-            selectGroup(name);
-            closeSideMenu();
-        }
-
-        // Navegação única: uma categoria por vez. O grupo (departamento) só
-        // serve para destacar o item correspondente no menu lateral.
+        function selectGroupFromMenu(name) { if(name==='Todos')showFullMenu();else selectGroup(name); }
         function goToCategory(cat) {
-            const groupName = groupForCategory(cat);
-            suppressSpy();
-            activeGroupName = groupName;
-            activeGroupCategories = [cat];
-            renderMenu();
-            setActiveGroup(groupName);
-            closeSideMenu();
-            setTimeout(() => {
-                const sec = document.getElementById(sanitizeId(cat));
-                if (sec) {
-                    const header = document.getElementById('main-header');
-                    const offset = (header ? header.offsetHeight : 120) + 16;
-                    const top = sec.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-                }
-            }, 320);
+            if(!CATEGORIES.includes(cat))return;
+            // No cardápio completo, a categoria funciona como índice; em uma seleção, troca o filtro.
+            const full = navState?.route.view==='catalog' && !activeGroupCategories && !currentSearch;
+            const route = full ? navRoute() : navRoute('catalog',groupForCategory(cat),[cat]);
+            navNavigate(route,{target:cat});
         }
 
         function renderMenu() {
@@ -4660,11 +4717,8 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
         }
 
         function showFullMenu() {
-            activeGroupName = 'Todos';
-            activeGroupCategories = null;
-            renderMenu();
-            setActiveGroup('Todos');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(navState?.route.view==='home') { enterMenu(); return; }
+            navNavigate(navRoute(),{preserve:true});
         }
 
         function createProductCard(item) {
@@ -4681,7 +4735,7 @@ function saveV2Cart(){try{localStorage.setItem(V2_CART_KEY,JSON.stringify(cart.m
                 : `R$ ${initialPrice.toFixed(2).replace('.', ',')} ${unitSuffix}`;
 
             return `
-                <div class="product-card group relative flex flex-col h-full overflow-hidden">
+                <div data-nav-product="${item.id}" class="product-card group relative flex flex-col h-full overflow-hidden">
                     <button type="button" onclick="event.stopPropagation(); shareProductImage('${item.id}')" class="owner-share-btn absolute top-3 right-3 z-20 w-8 h-8 rounded-full" aria-label="${getOwnerShareActionLabel()} de ${item.name}" title="${getOwnerShareActionLabel()}">
                         ${getOwnerShareIconHtml('text-[10px]')}
                     </button>
@@ -4789,81 +4843,62 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}${getFlavor
         }
 
         function openCatalogSearch() {
-            closeDiscoveryForNavigation();
-            activeGroupName='Todos';
-            activeGroupCategories=null;
-            if(currentSearch)clearSearch();
-            renderMenu();
-            setActiveGroup('Todos');
-            window.scrollTo({top:0,behavior:'instant'});
+            if(navState?.route.view==='home') navNavigate(navRoute());
             const input=document.getElementById('mobile-search-input');
-            if(input&&window.matchMedia('(max-width:639px)').matches){input.focus();}
-            else toggleSearch();
+            if(input&&window.matchMedia('(max-width:639px)').matches)input.focus({preventScroll:true});
+            else if(document.getElementById('search-bar').classList.contains('opacity-0'))toggleSearch();
         }
-
-        function handleMobileSearch(value) {
-            currentSearch=value;
-            const desktopInput=document.getElementById('search-input');
-            if(desktopInput)desktopInput.value=value;
-            renderMenu();
-            updateSearchUI(value);
-            updateWelcomeBanner(Boolean(value));
-            const btn=document.getElementById('mobile-search-clear');
-            if(btn)btn.hidden=!value;
-            window.scrollTo({top:0,behavior:'instant'});
-        }
-
-        function goMobileHome() {
-            clearSearch();
-            const input=document.getElementById('mobile-search-input');
-            if(input)input.blur();
-            window.scrollTo({top:0,behavior:'instant'});
-            showDiscovery();
-        }
-
-        function openMobileCategories() {
-            closeDiscoveryForNavigation();
-            if(currentSearch)clearSearch();
-            openSideMenu();
-        }
-
-        function renderMobileCategoryChips() {
-            const el=document.getElementById('mobile-category-items');
-            if(!el)return;
-            const categories=Array.from(document.querySelectorAll('#menu-container section[data-cat]')).map(sec=>sec.dataset.cat);
-            el.replaceChildren();
-            if(!categories.length){document.getElementById('mobile-category-chips').hidden=true;return;}
-            document.getElementById('mobile-category-chips').hidden=false;
-            ['Todos',...categories].forEach(cat=>{
-                const button=document.createElement('button');
-                button.type='button';
-                button.textContent=cat;
-                button.dataset.cat=cat;
-                button.setAttribute('aria-pressed','false');
-                button.addEventListener('click',()=>{
-                    // Pílulas usam a mesma navegação única do menu lateral e dos
-                    // cards da tela inicial: filtram a categoria e rolam até ela.
-                    if (cat === 'Todos') { showFullMenu(); return; }
-                    goToCategory(cat);
-                });
-                el.appendChild(button);
+        function navSearch(value) {
+            if(!navCanAct() || value===currentSearch)return;
+            const wasSearching=Boolean(currentSearch), isSearching=Boolean(value);
+            if(!wasSearching && isSearching) {
+                navSearchOrigin=navCapturePosition();
+                navRememberPosition();
+            }
+            const route=navRoute('catalog',activeGroupName,activeGroupCategories,value);
+            navNavigate(route,{
+                replace:wasSearching,
+                preserve:wasSearching && isSearching,
+                position:wasSearching && !isSearching ? navSearchOrigin : null
             });
+            if(!isSearching)navSearchOrigin=null;
+        }
+        function handleMobileSearch(value) { navSearch(value); }
+        function goMobileHome() {
+            document.getElementById('mobile-search-input')?.blur();
+            navNavigate(navRoute('home'));
+        }
+        function openMobileCategories() { openSideMenu(); }
+        function renderMobileCategoryChips() {
+            const el=document.getElementById('mobile-category-items'); if(!el)return;
+            if(el.children.length!==CATEGORIES.length+1) {
+                el.replaceChildren();
+                ['Todos',...CATEGORIES].forEach(cat=>{
+                    const button=document.createElement('button');
+                    button.type='button';button.textContent=cat;button.dataset.cat=cat;
+                    button.setAttribute('aria-pressed','false');
+                    button.addEventListener('click',()=>cat==='Todos'?showFullMenu():goToCategory(cat));
+                    el.appendChild(button);
+                });
+            }
+            document.getElementById('mobile-category-chips').hidden=false;
             updateMobileChipSpy();
         }
-
         function setMobileCategorySelected(cat) {
-            const buttons=Array.from(document.querySelectorAll('#mobile-category-items button'));
+            const list=document.getElementById('mobile-category-items');
+            const buttons=[...list.querySelectorAll('button')];
             const target=buttons.find(b=>b.dataset.cat===cat)||buttons[0];
+            if(!target || target.classList.contains('active'))return;
             buttons.forEach(b=>{const on=b===target;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
-            if(target && !target.matches(':focus'))target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+            // Move somente a faixa horizontal, nunca a janela.
+            const r=target.getBoundingClientRect(), box=list.getBoundingClientRect();
+            if(r.left<box.left || r.right>box.right) list.scrollLeft+= r.left<box.left?r.left-box.left-8:r.right-box.right+8;
         }
-
         function updateMobileChipSpy() {
             if(window.innerWidth>=640)return;
-            const header=document.getElementById('main-header');
-            const boundary=(header?.offsetHeight||0)+30;
-            const sections=Array.from(document.querySelectorAll('#menu-container section[data-cat]'));
-            let active='Todos';
+            const boundary=navHeaderHeight()+30;
+            const sections=[...document.querySelectorAll('#menu-container section[data-cat]')];
+            let active=activeGroupCategories?.length===1 && !currentSearch?activeGroupCategories[0]:'Todos';
             for(const sec of sections){if(sec.getBoundingClientRect().top<=boundary)active=sec.dataset.cat;else break;}
             setMobileCategorySelected(active);
         }
@@ -4911,29 +4946,8 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}${getFlavor
             banner.classList.toggle('hidden', !!searchOpen);
         }
 
-        function clearSearch() {
-            const input = document.getElementById('search-input');
-            if (input) input.value = '';
-            const mobileInput=document.getElementById('mobile-search-input');
-            if(mobileInput) mobileInput.value='';
-            const mobileClear=document.getElementById('mobile-search-clear');
-            if(mobileClear) mobileClear.hidden=true;
-            currentSearch = '';
-            renderMenu();
-            updateSearchUI('');
-            updateWelcomeBanner(!document.getElementById('search-bar').classList.contains('opacity-0'));
-        }
-
-        function handleSearch(val) {
-            currentSearch = val;
-            const mobileInput=document.getElementById('mobile-search-input');
-            if(mobileInput)mobileInput.value=val;
-            const mobileClear=document.getElementById('mobile-search-clear');
-            if(mobileClear)mobileClear.hidden=!val;
-            renderMenu();
-            updateSearchUI(val);
-            updateWelcomeBanner(true);
-        }
+        function clearSearch() { if(currentSearch)navSearch(''); }
+        function handleSearch(val) { navSearch(val); }
 
         // Normaliza texto para busca: minúsculas e sem acentos
         function normalizeSearch(s) {
@@ -4981,17 +4995,9 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}${getFlavor
 
         // Selecionar um departamento no menu superior
         function selectGroup(name) {
-            suppressSpy();
-            activeGroupName = name;
-            if (name === 'Todos') {
-                activeGroupCategories = null;
-            } else {
-                const group = MACRO_GROUPS.find(g => g.name === name);
-                activeGroupCategories = group ? group.categories : null;
-            }
-            renderMenu();
-            setActiveGroup(name);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(name==='Todos'){showFullMenu();return;}
+            const group=MACRO_GROUPS.find(g=>g.name===name);if(!group)return;
+            navNavigate(navRoute('catalog',name,group.categories));
         }
 
         // ======= Destaque do departamento conforme rolagem (scroll spy) =======
@@ -5001,17 +5007,17 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}${getFlavor
         let spyScheduled = false;
 
         function setActiveGroup(name) {
-            let activeBtn = null;
-            document.querySelectorAll('.side-group').forEach(btn => {
-                const on = btn.dataset.group === name;
-                btn.classList.toggle('active', on);
-                if (on) activeBtn = btn;
+            document.querySelectorAll('.side-group').forEach(btn=>{
+                const on=btn.dataset.group===name;
+                btn.classList.toggle('active',on);
+                if(btn.dataset.group)btn.setAttribute('aria-current',on?'true':'false');
             });
-            if (name !== lastActiveCat) {
-                lastActiveCat = name;
-                // Mantém o departamento ativo visível caso o menu lateral esteja aberto
-                if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
-            }
+            document.querySelectorAll('#side-menu-list .side-cat[data-cat]').forEach(btn=>{
+                const on=activeGroupCategories?.length===1&&btn.dataset.cat===activeGroupCategories[0];
+                btn.classList.toggle('nav-cat-active',Boolean(on));
+                btn.setAttribute('aria-current',on?'true':'false');
+            });
+            lastActiveCat=name;
         }
 
         function suppressSpy() {
@@ -5263,60 +5269,27 @@ function readCheckoutPreferences() {
 
         // LÓGICA DO CARRINHO
         function openCart() {
+            if(!navOpenLayer('cart'))return;
             document.getElementById('cart-modal').classList.remove('invisible');
-            setTimeout(() => {
-                document.getElementById('cart-overlay').classList.add('opacity-100');
-                document.getElementById('cart-panel').classList.remove('translate-x-full');
-            }, 10);
+            document.getElementById('cart-overlay').classList.remove('opacity-0');
+            document.getElementById('cart-overlay').classList.add('opacity-100');
+            document.getElementById('cart-panel').classList.remove('translate-x-full');
             document.body.classList.add('cart-open');
-            renderCartItems();
-            updateCartSummary();
+            renderCartItems();updateCartSummary();
         }
-
-        function closeCart() {
-            document.getElementById('cart-overlay').classList.remove('opacity-100');
-            document.getElementById('cart-panel').classList.add('translate-x-full');
-            setTimeout(() => { document.getElementById('cart-modal').classList.add('invisible'); document.body.classList.remove('cart-open'); }, 500);
-        }
-
+        function closeCart() { navCloseLayer('cart'); }
         function openCheckout() {
-            if (cart.length === 0) return;
-
-            const cartModal = document.getElementById('cart-modal');
-            document.getElementById('cart-overlay').classList.remove('opacity-100');
-            document.getElementById('cart-panel').classList.add('translate-x-full');
-            cartModal.classList.add('invisible');
-
-            const checkoutModal = document.getElementById('checkout-modal');
-            const checkoutPanel = document.getElementById('checkout-panel');
-            checkoutModal.classList.remove('invisible');
-
-            requestAnimationFrame(() => {
-                document.getElementById('checkout-overlay').classList.add('opacity-100');
-                checkoutPanel.classList.add('checkout-open');
-            });
-
+            if(cart.length===0 || !navOpenLayer('checkout'))return;
+            document.getElementById('cart-modal').classList.add('invisible');
+            document.getElementById('checkout-modal').classList.remove('invisible');
+            document.getElementById('checkout-overlay').classList.remove('opacity-0');
+            document.getElementById('checkout-overlay').classList.add('opacity-100');
+            document.getElementById('checkout-panel').classList.add('checkout-open');
             document.body.classList.add('cart-open');
-            configurarRestricoesEncomenda();
-            updateCartSummary();
+            configurarRestricoesEncomenda();updateCartSummary();
         }
-
-        function closeCheckout() {
-            const modal = document.getElementById('checkout-modal');
-            document.getElementById('checkout-overlay').classList.remove('opacity-100');
-            document.getElementById('checkout-panel').classList.remove('checkout-open');
-            setTimeout(() => {
-                modal.classList.add('invisible');
-                document.body.classList.remove('cart-open');
-            }, 320);
-        }
-
-        function backToCart() {
-            document.getElementById('checkout-overlay').classList.remove('opacity-100');
-            document.getElementById('checkout-panel').classList.remove('checkout-open');
-            document.getElementById('checkout-modal').classList.add('invisible');
-            openCart();
-        }
+        function closeCheckout() { navCloseLayer('checkout'); }
+        function backToCart() { navCloseLayer('checkout'); }
 
         function getUnitPriceForSelection(item, unit = 'un', flavor = null, size = null) {
             let price = unit === 'kg' ? item.priceKg : item.price;
@@ -5428,6 +5401,7 @@ function readCheckoutPreferences() {
         }
 
         function openCoffeeWizard(){
+            if(!navOpenLayer('coffee'))return;
             const modal=document.getElementById('coffee-wizard');
             const kits=MENU_ITEMS.filter(i=>i.isKit&&i.category==='Coffee Breaks');
             if(!kits.some(i=>i.id===coffeeWizardChoice)&&coffeeWizardChoice!=='custom')coffeeWizardChoice=kits[0]?.id||'custom';
@@ -5438,19 +5412,30 @@ function readCheckoutPreferences() {
                 <button type="button" class="coffee-option" data-coffee="custom" onclick="chooseCoffeeWizard('custom')" aria-pressed="false"><span class="coffee-custom-icon"><i class="fas fa-plus"></i></span><span class="coffee-option-copy"><strong>Monte do zero</strong><small>Selecione os produtos e as quantidades que preferir.</small></span><span class="coffee-radio" aria-hidden="true"></span></button>`;
             modal.classList.remove('hidden');document.body.classList.add('cart-open');chooseCoffeeWizard(coffeeWizardChoice);
         }
-        function closeCoffeeWizard(){document.getElementById('coffee-wizard').classList.add('hidden');if(document.getElementById('cart-modal').classList.contains('invisible')&&document.getElementById('kit-flavor-modal').classList.contains('invisible'))document.body.classList.remove('cart-open');}
+        function closeCoffeeWizard(){navCloseLayer('coffee');}
+
         function coffeePeople(){const n=Number(document.getElementById('coffee-people').value);return Number.isInteger(n)&&n>=5&&n<=10000?n:null;}
         function changeCoffeePeople(delta){const input=document.getElementById('coffee-people');input.value=Math.max(5,Math.min(10000,(coffeePeople()||10)+delta));updateCoffeeWizardPrices();}
         function chooseCoffeeWizard(id){coffeeWizardChoice=id;document.querySelectorAll('[data-coffee]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.coffee===id)));updateCoffeeWizardPrices();}
         function coffeeMoney(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
         function updateCoffeeWizardPrices(){const n=coffeePeople();const selected=MENU_ITEMS.find(i=>i.id===coffeeWizardChoice&&i.isKit);document.querySelectorAll('[data-coffee-price]').forEach(el=>{const item=MENU_ITEMS.find(i=>i.id===el.dataset.coffeePrice);el.textContent=n&&item?coffeeMoney(getKitPerPersonRounded(item,n))+' por pessoa · sugestão':'';});document.getElementById('coffee-wizard-estimate').textContent=!n?'Informe a quantidade (mínimo 5 pessoas)':selected?'Sugestão para '+n+' pessoas: '+coffeeMoney(getKitTotalRounded(selected,n)):'Total conforme os produtos escolhidos';}
-        function startCoffeeWizard(){const n=coffeePeople();if(!n){document.getElementById('coffee-people').reportValidity();showValidationPopup('Informe uma quantidade válida de pessoas (mínimo 5).');return;}const item=coffeeWizardChoice==='custom'?{name:'Coffee personalizado',isKit:true,composition:[],custom:true}:MENU_ITEMS.find(i=>i.id===coffeeWizardChoice&&i.isKit);if(!item)return;closeCoffeeWizard();const discovery=document.getElementById('discovery-overlay');if(discovery&&discovery.style.display!=='none'){discovery.style.display='none';goToCategory('Coffee Breaks');}openKitFlavorModal(item,n);}
+        function startCoffeeWizard(){
+            const n=coffeePeople();
+            if(!n){document.getElementById('coffee-people').reportValidity();showValidationPopup('Informe uma quantidade válida de pessoas (mínimo 5).');return;}
+            const item=coffeeWizardChoice==='custom'?{name:'Coffee personalizado',isKit:true,composition:[],custom:true}:MENU_ITEMS.find(i=>i.id===coffeeWizardChoice&&i.isKit);
+            if(!item)return;
+            if(navState?.route.view==='home'){
+                navNavigate(navRoute('catalog',groupForCategory('Coffee Breaks'),['Coffee Breaks']));
+                openKitFlavorModal(item,n);
+            }else openKitFlavorModal(item,n,true);
+        }
+
         function kitExtraProducts(){return MENU_ITEMS.filter(i=>!i.isKit&&i.category!=='Cestas de café da manhã'&&i.units?.some(u=>u==='un'||u==='kg'));}
         function kitExtraPicker(){return `<details id="kit-extra-picker" class="kit-extra-picker" ${pendingKitSelection.entries.length?'':'open'}><summary><i class="fas fa-plus-circle" aria-hidden="true"></i> Acrescentar outro produto</summary><label for="kit-extra-category">Categoria</label><select id="kit-extra-category" onchange="refreshKitExtraProducts()"><option value="">Todas as categorias</option>${CATEGORIES.filter(cat=>kitExtraProducts().some(i=>i.category===cat)).map(cat=>`<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}</select><label for="kit-extra-product">Produto</label><select id="kit-extra-product" onchange="refreshKitExtraOptions()"></select><div id="kit-extra-options"></div><button type="button" class="coffee-main-action" onclick="addKitExtraProduct()">Adicionar à composição</button></details>`;}
         function refreshKitExtraProducts(){const cat=document.getElementById('kit-extra-category').value;const list=kitExtraProducts().filter(i=>!cat||i.category===cat);document.getElementById('kit-extra-product').innerHTML=list.map(i=>`<option value="${escapeHtml(i.id)}">${escapeHtml(i.name)}</option>`).join('');refreshKitExtraOptions();}
         function refreshKitExtraOptions(){const item=MENU_ITEMS.find(i=>i.id===document.getElementById('kit-extra-product')?.value);const el=document.getElementById('kit-extra-options');if(!item){el.innerHTML='';return;}el.innerHTML=`<label for="kit-extra-unit">Forma de venda</label><select id="kit-extra-unit">${item.units.filter(u=>u==='un'||u==='kg').map(u=>`<option value="${u}">${u==='kg'?'Quilo':'Unidade'}</option>`).join('')}</select>`+(item.sizes?.length?`<label for="kit-extra-size">Tamanho</label><select id="kit-extra-size">${item.sizes.map(s=>`<option value="${escapeHtml(s.label)}">${escapeHtml(s.label)}</option>`).join('')}</select>`:'');}
         function addKitExtraProduct(){if(!pendingKitSelection)return;const item=MENU_ITEMS.find(i=>i.id===document.getElementById('kit-extra-product')?.value);if(!item)return;const unit=document.getElementById('kit-extra-unit')?.value;const size=document.getElementById('kit-extra-size')?.value||null;const defaultFlavor=getDefaultFlavorForKitItem(item,{});if(!item.units.includes(unit)||!Number.isFinite(getUnitPriceForSelection(item,unit,defaultFlavor,size))){showValidationPopup('Este produto não está disponível nesta forma de venda.');return;}const existing=pendingKitSelection.entries.find(e=>e.id===item.id&&e.unit===unit&&e.size===size);if(existing){document.querySelector('[data-kit-entry="'+existing.idx+'"]')?.scrollIntoView({block:'start',behavior:'smooth'});showValidationPopup('Produto já está na composição. Ajuste a quantidade.');return;}const snap=new Map(pendingKitSelection.entries.map(e=>[e.idx,collectKitFlavorRows(e.idx)]));const idx=Math.max(-1,...pendingKitSelection.entries.map(e=>e.idx))+1;pendingKitSelection.entries.push({id:item.id,idx,name:item.name,unit,size,qty:unit==='kg'?0.5:1,flavors:getFlavorList(item),defaultFlavor,flavor:defaultFlavor,image:getImageForSelection(item,defaultFlavor,size),extra:true});renderKitFlavorItems(snap);document.querySelector('[data-kit-entry="'+idx+'"]')?.scrollIntoView({block:'start',behavior:'smooth'});}
-        function openKitFlavorModal(item, peopleQty) {
+        function openKitFlavorModal(item, peopleQty, replaceTop = false) {
             const entries = resolveKitComposition(item, peopleQty)
                 .map((comp, idx) => {
                     const baseItem = MENU_ITEMS.find(si => si.id === comp.id);
@@ -5471,6 +5456,7 @@ function readCheckoutPreferences() {
                 return;
             }
 
+            if(!navOpenLayer('kit',{id:item.id||null,custom:!!item.custom,people:peopleQty},replaceTop))return;
             pendingKitSelection = { item, peopleQty, entries };
             document.getElementById('kit-flavor-title').innerText = item.name;
             document.getElementById('kit-flavor-subtitle').innerText = `${peopleQty} ${peopleQty === 1 ? 'pessoa' : 'pessoas'} · ajuste as quantidades e sabores à vontade.`;
@@ -5479,30 +5465,12 @@ function readCheckoutPreferences() {
             const modal = document.getElementById('kit-flavor-modal');
             modal.classList.remove('invisible');
             document.body.classList.add('cart-open');
-            setTimeout(() => {
-                modal.querySelector('.opacity-0').classList.add('opacity-100');
-                const panel = modal.querySelector('.scale-95');
-                panel.classList.remove('scale-95', 'opacity-0');
-                panel.classList.add('scale-100', 'opacity-100');
-            }, 10);
+            modal.querySelector('.absolute.inset-0').classList.add('opacity-100');
+            const panel = modal.querySelector('.kit-flavor-panel');
+            panel.classList.remove('scale-95','opacity-0');
+            panel.classList.add('scale-100','opacity-100');
         }
-
-        function closeKitFlavorModal() {
-            const modal = document.getElementById('kit-flavor-modal');
-            const overlay = modal.querySelector('.absolute.inset-0');
-            const panel = modal.querySelector('.absolute.inset-x-4');
-
-            overlay.classList.remove('opacity-100');
-            panel.classList.remove('scale-100', 'opacity-100');
-            panel.classList.add('scale-95', 'opacity-0');
-
-            setTimeout(() => {
-                modal.classList.add('invisible');
-                if (document.getElementById('cart-modal').classList.contains('invisible')) {
-                    document.body.classList.remove('cart-open');
-                }
-            }, 300);
-        }
+        function closeKitFlavorModal() { navCloseLayer('kit'); }
 
         function renderKitFlavorItems(snapshot = null) {
             const container = document.getElementById('kit-flavor-items');
@@ -8685,7 +8653,7 @@ function createProductListItem(item) {
         secondaryPriceText
     ].filter(Boolean).join(' · ');
     return `
-        <div class="product-list-item product-list-clean relative flex items-center gap-3 px-3 py-3" role="button" tabindex="0" aria-label="Ver detalhes de ${escapeHtml(item.name)}" onclick="openProductModal('${item.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openProductModal('${item.id}');}">
+        <div data-nav-product="${item.id}" class="product-list-item product-list-clean relative flex items-center gap-3 px-3 py-3" role="button" tabindex="0" aria-label="Ver detalhes de ${escapeHtml(item.name)}" onclick="openProductModal('${item.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openProductModal('${item.id}');}">
             <div class="product-list-image relative shrink-0 w-[96px] h-[96px] rounded-2xl overflow-hidden bg-[#ECE9E1]">
             <button type="button" onclick="event.stopPropagation(); shareProductImage('${item.id}')" class="owner-share-btn absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-full" aria-label="${getOwnerShareActionLabel()} de ${escapeHtml(item.name)}" title="${getOwnerShareActionLabel()}">
                 ${getOwnerShareIconHtml('text-[9px]')}
@@ -8728,9 +8696,9 @@ let currentModalImages = [];
 
 function v2QuickAdd(id){const item=MENU_ITEMS.find(i=>i.id===id);if(!item)return;if(item.isKit||item.flavors?.length||item.sizes?.length||item.units?.includes('kg')||!item.units?.includes('un')){openProductModal(id);return;}const price=getUnitPriceForSelection(item,'un',null,null);if(!Number.isFinite(price)||price<=0){openProductModal(id);return;}addIndividualToCart(id,'un',1,null,null,price,getImageForSelection(item,null,null));updateCartSummary();showValidationPopup(item.name+' entrou na sua cesta','cart');}
 function openProductModal(id, editing = null) {
-    editingCartRow = editing;
     const item = MENU_ITEMS.find(i => i.id === id);
-    if (!item) return;
+    if (!item || !navOpenLayer('product',{id,editIndex:editing?cart.indexOf(editing):-1})) return;
+    editingCartRow = editing;
     currentModalItemId = id;
     modalImageIdx = 0;
     currentModalImages = (item.images && item.images.length) ? [...item.images] : (item.image ? [item.image] : []);
@@ -8741,12 +8709,10 @@ function openProductModal(id, editing = null) {
     modal.classList.remove('invisible');
     document.body.classList.add('cart-open');
 
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
+    document.getElementById('product-modal-overlay').classList.remove('opacity-0');
             document.getElementById('product-modal-overlay').classList.add('opacity-100');
-            document.getElementById('product-modal-panel').classList.remove('translate-y-full');
-        });
-    });
+    document.getElementById('product-modal-panel').classList.remove('translate-y-full');
+    document.getElementById('product-modal-body').scrollTop = 0;
 
     if(editing){
         if(item.units?.includes('kg') && item.units?.includes('un')) setModalUnit(editing.unit);
@@ -8760,19 +8726,7 @@ function openProductModal(id, editing = null) {
 
 function closeProductModal() {
     editingCartRow=null;
-    const overlay = document.getElementById('product-modal-overlay');
-    const panel = document.getElementById('product-modal-panel');
-    if (!overlay || !panel) return;
-
-    overlay.classList.remove('opacity-100');
-    panel.classList.add('translate-y-full');
-
-    setTimeout(() => {
-        document.getElementById('product-detail-modal').classList.add('invisible');
-        const cartOpen = !document.getElementById('cart-modal').classList.contains('invisible');
-        const kitOpen = !document.getElementById('kit-flavor-modal').classList.contains('invisible');
-        if (!cartOpen && !kitOpen) document.body.classList.remove('cart-open');
-    }, 420);
+    navCloseLayer('product');
 }
 
 function buildProductModalContent(item) {
@@ -9092,12 +9046,11 @@ function addToCartFromModal() {
     }
 
     const edited=editingCartRow;
-    closeProductModal();
-
     if (item.isKit && item.composition) {
-        setTimeout(() => openKitFlavorModal(item, qty), 380);
+        openKitFlavorModal(item,qty,true);
         return;
     }
+    closeProductModal();
 
     const price = getUnitPriceForSelection(item, unit, flavor, size);
     const image = getImageForSelection(item, flavor, size);
