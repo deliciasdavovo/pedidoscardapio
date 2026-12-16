@@ -6120,22 +6120,15 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
 
         function formatWhatsAppCartItem(item) {
             const isKg = item.unit === 'kg';
-            const qtyText = item.qty.toFixed(isKg ? 1 : 0).replace('.', ',') + (isKg ? ' kg' : ' un');
-            const estimatedUnit = !isKg && hasEstimatedUnitPrice(item);
+            const qtyText = isKg
+                ? item.qty.toFixed(1).replace('.', ',') + ' kg'
+                : item.qty.toFixed(0) + 'x';
+            const details = [item.size, item.flavor].filter(Boolean).join(', ');
             const subtotal = item.finalPrice * item.qty;
 
-            const lines = [
-                '*' + item.name + '* — ' + qtyText
-            ];
-
-            const details = [item.size, item.flavor].filter(Boolean);
-            if (details.length) {
-                lines.push(details.join(' • '));
-            }
-
-            lines.push('*' + formatWhatsAppMoney(subtotal) + '*');
-
-            return lines.join('\n');
+            return '- ' + qtyText + ' ' + item.name +
+                (details ? ' (' + details + ')' : '') +
+                ' - ' + formatWhatsAppMoney(subtotal);
         }
 
 function formatWhatsAppOrderDate(value) {
@@ -6201,57 +6194,42 @@ function formatWhatsAppOrderDate(value) {
                 if (!validarDataEncomenda(true, true) || !validarHorarioEncomenda(true, true)) return;
             }
 
-            const itemsText = cart.map(item => formatWhatsAppCartItem(item)).join('\n\n');
-            let total = cart.reduce((acc, item) => acc + (item.finalPrice * item.qty), 0);
-            const deliveryFee = activeFulfillment === 'Entrega' ? getSelectedDeliveryFee() : 0;
-
-            if (activeFulfillment === 'Entrega' && deliveryFee > 0) {
-                total += deliveryFee;
-            }
-
-            let deliveryText = '';
-            if (activeFulfillment === 'Entrega') {
-                const cepText = cep.length === 8 ? formatCepValue(cep) : 'não informado';
-                const distanceText = '';
-                const reason = specialDelivery
-                    ? 'pedido com bolo/sobremesa — confirmar transporte'
-                    : deliveryQuoteReason;
-
-                deliveryText =
-                    '\nCEP: ' + cepText +
-                    distanceText +
-                    '\nTaxa de entrega: ' + (deliveryFee > 0 ? formatWhatsAppMoney(deliveryFee) : '*a confirmar*') +
-                    (reason ? '\nObservação: ' + reason : '');
-            }
-
-            const fulfillmentInfo = activeFulfillment === 'Entrega'
-                ? 'Entrega: ' + fullAddress
-                : 'Retirada: ' + document.getElementById('pickup-location').value;
+            const itemsText = cart.map(item => formatWhatsAppCartItem(item)).join('\n');
+            const subtotal = cart.reduce((acc, item) => acc + (item.finalPrice * item.qty), 0);
+            const isDelivery = activeFulfillment === 'Entrega';
+            const deliveryFee = isDelivery ? getSelectedDeliveryFee() : 0;
+            const total = subtotal + (deliveryFee > 0 ? deliveryFee : 0);
 
             const selectedDate = document.getElementById('order-date').value;
             const selectedTime = document.getElementById('order-time').value;
-            const encomendaDateTimeText =
-                'Data: ' + formatWhatsAppOrderDate(selectedDate) +
-                ' • Horário: ' + selectedTime;
 
-            const totalLabel = activeFulfillment === 'Entrega' && !deliveryFee
-                ? '*Subtotal dos produtos:* '
-                : '*Total estimado:* ';
+            const infoLines = [
+                'Nome: ' + name,
+                'Data: ' + formatWhatsAppOrderDate(selectedDate) + ' às ' + selectedTime
+            ];
+
+            if (isDelivery) {
+                infoLines.push('Entrega: ' + fullAddress + (cep.length === 8 ? ' - CEP ' + formatCepValue(cep) : ''));
+            } else {
+                infoLines.push('Retirada: ' + document.getElementById('pickup-location').value);
+            }
+
+            const totalLines = [];
+            if (isDelivery) {
+                totalLines.push('Entrega: ' + (deliveryFee > 0 ? formatWhatsAppMoney(deliveryFee) : 'a confirmar'));
+            }
+            totalLines.push('*Total: ' + formatWhatsAppMoney(total) + '*' +
+                (isDelivery && !deliveryFee ? ' + entrega' : ''));
+
+            const hasEstimated = cart.some(item => item.unit !== 'kg' && hasEstimatedUnitPrice(item));
 
             const message =
-                '*ENCOMENDA • DELÍCIAS DA VOVÓ*\n' +
-                'Cliente: ' + name + '\n' +
-                encomendaDateTimeText + '\n' +
-                fulfillmentInfo + deliveryText + '\n\n' +
+                'Olá! Gostaria de fazer uma encomenda.\n\n' +
+                infoLines.join('\n') + '\n\n' +
+                '*Pedido*\n' +
                 itemsText + '\n\n' +
-                totalLabel + formatWhatsAppMoney(total) +
-                (cart.some(item => item.unit !== 'kg' && hasEstimatedUnitPrice(item))
-                    ? '\n_Valores aproximados podem variar conforme o peso final._'
-                    : '') +
-                (activeFulfillment === 'Entrega' && !deliveryFee
-                    ? '\n_Taxa de entrega será confirmada pela equipe._'
-                    : '') +
-                '\n\n_Aguardo confirmação._';
+                totalLines.join('\n') +
+                (hasEstimated ? '\n(valor aproximado, pode variar com o peso)' : '');
 
             saveCheckoutPreferences();
 
