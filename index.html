@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 87248a8d1e5d62f996246299d002a8610734479a)
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -5400,6 +5401,18 @@ function readCheckoutPreferences() {
             return Number(qty).toFixed(unit === 'kg' ? 1 : 0) + (unit === 'kg' ? 'kg' : 'un');
         }
 
+
+        function coffeeKitItemsHtml(kit){
+            const rows=(kit.composition||[]).map(comp=>{
+                const base=MENU_ITEMS.find(i=>i.id===(comp.id||comp.baseId));
+                const qty=comp.multiplier??comp.piecesPerPerson??comp.slicesPerPerson;
+                if(!base||qty==null)return '';
+                const q=String(qty).replace('.',',');
+                const unit=comp.slicesPerPerson!=null?(qty>1?'fatias':'fatia'):(comp.piecesPerPerson!=null&&comp.id==='lf_baguete'?'fatias':'');
+                return `<span class="coffee-kit-row"><b>${q}${unit?' '+unit:''}</b><span>${escapeHtml(base.name)}${comp.flavor?` <em>${escapeHtml(comp.flavor)}</em>`:''}</span></span>`;
+            }).join('');
+            return `<span class="coffee-kit-items"><span class="coffee-kit-head">Por pessoa</span>${rows}</span>`;
+        }
         function openCoffeeWizard(){
             if(!navOpenLayer('coffee'))return;
             const modal=document.getElementById('coffee-wizard');
@@ -5408,7 +5421,7 @@ function readCheckoutPreferences() {
             document.getElementById('coffee-options').innerHTML=kits.map(kit=>`
                 <button type="button" class="coffee-option" data-coffee="${escapeHtml(kit.id)}" onclick="chooseCoffeeWizard(this.dataset.coffee)" aria-pressed="false">
                 <img src="${escapeHtml(kit.image)}" alt="" onerror="handleImgError(this)">
-                <span class="coffee-option-copy"><strong>${escapeHtml(kit.name)}</strong><small>${escapeHtml(kit.description.replace(/^Sugestão para coffee break com /i,''))}</small><span class="coffee-option-price" data-coffee-price="${escapeHtml(kit.id)}"></span></span><span class="coffee-radio" aria-hidden="true"></span></button>`).join('')+`
+                <span class="coffee-option-copy"><strong>${escapeHtml(kit.name)}</strong>${coffeeKitItemsHtml(kit)}<span class="coffee-option-price" data-coffee-price="${escapeHtml(kit.id)}"></span></span><span class="coffee-radio" aria-hidden="true"></span></button>`).join('')+`
                 <button type="button" class="coffee-option" data-coffee="custom" onclick="chooseCoffeeWizard('custom')" aria-pressed="false"><span class="coffee-custom-icon"><i class="fas fa-plus"></i></span><span class="coffee-option-copy"><strong>Monte do zero</strong><small>Selecione os produtos e as quantidades que preferir.</small></span><span class="coffee-radio" aria-hidden="true"></span></button>`;
             modal.classList.remove('hidden');document.body.classList.add('cart-open');chooseCoffeeWizard(coffeeWizardChoice);
         }
@@ -8626,7 +8639,6 @@ function createProductListItem(item) {
 
     const flavorCount = hasFlavors ? item.flavors.length : 0;
     const miniMeta = [
-        flavorCount > 1 ? `${flavorCount} opções de sabor` : null,
         item.isKit ? 'Kit personalizável' : null,
         secondaryPriceText
     ].filter(Boolean).join(' · ');
@@ -9038,5 +9050,150 @@ function addToCartFromModal() {
     showValidationPopup(item.name + ' entrou na sua cesta', 'cart');
 }
      </script>
+
+<style id="visual-neutro-ac">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+body{background:#FAF7F1!important;color:#2B2721!important}
+/* cabeçalho e navegação: creme/grafite, sem faixa verde */
+#main-header header{background:#FAF7F1!important;color:#2B2721!important;border-bottom:1px solid #EAE3D7!important}
+#main-header header button,#main-header header .owner-mode-trigger{color:#2B2721!important}
+#mobile-bottom-nav{background:#FFFDF9!important;border-top:1px solid #EAE3D7!important;box-shadow:0 -4px 16px rgba(43,39,33,.06)!important}
+#mobile-bottom-nav>button{color:#6F6355!important}
+#mobile-bottom-nav small{color:#8A7F70!important}
+#mobile-category-chips{background:#FAF7F1!important;border-bottom:1px solid #EAE3D7!important}
+#mobile-category-items button{color:#6F6355!important;background:#fff!important;border-color:#EAE3D7!important}
+#mobile-category-items button.active{background:#2B2721!important;border-color:#2B2721!important;color:#fff!important}
+/* verde de texto/borda vira grafite; verde fica só no botão principal */
+.text-\[\#2C4A34\]{color:#2B2721!important}
+.border-\[\#2C4A34\]{border-color:#EAE3D7!important}
+.bg-\[\#2C4A34\]{background-color:#2B2721!important}
+.hover\:bg-\[\#243D2B\]:hover{background-color:#3A342C!important}
+#modal-cart-action{background:#2C4A34!important;color:#FFFDF9!important}
+button[onclick="sendWhatsAppOrder()"]{background:#2C4A34!important}
+.v2-add{background:#2B2721!important}
+.v2-count{color:#6F6355!important}
+.coffee-menu-banner{background:#F7F1E7!important;border-color:#EAE3D7!important;color:#2B2721!important}
+#checkout-title{color:#2B2721!important}
+#checkout-scroll section>p:first-child{color:#2B2721!important}
+#checkout-scroll .checkout-field:focus{border-color:#C9A576!important;box-shadow:0 0 0 2px rgba(201,165,118,.25)!important}
+/* A+C: tamanho = botão grafite; sabor = fundo quente + nome forte + check discreto caramelo, sem bolinha */
+#product-modal-body .modal-segment-btn{background:#fff!important;border:1px solid #EAE3D7!important;color:#6F6355!important;border-radius:10px!important}
+#product-modal-body .modal-segment-btn.is-active{background:#2B2721!important;border-color:#2B2721!important;color:#fff!important;font-weight:700!important}
+#modal-flavor-menu .modal-flavor-option,.v2-visible-flavors .modal-flavor-option{background:#fff!important;border:1px solid transparent!important;border-bottom:1px solid #F0E9DC!important;border-radius:6px!important;color:#4A443B!important}
+#modal-flavor-menu .modal-flavor-option.is-selected,.v2-visible-flavors .modal-flavor-option.is-selected{background:#F7F1E7!important;border-color:#F7F1E7!important;border-left:3px solid #BE6B2E!important;color:#2B2721!important;font-weight:800!important}
+.modal-option-check,.v2-visible-flavors .modal-option-check{width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:transparent!important;color:#BE6B2E!important;font-size:15px!important;opacity:0!important}
+.modal-flavor-option.is-selected .modal-option-check,.v2-visible-flavors .is-selected .modal-option-check{background:transparent!important;border:0!important;color:#BE6B2E!important;opacity:1!important}
+.v2-visible-flavors .modal-option-check i{visibility:hidden!important}
+.v2-visible-flavors .is-selected .modal-option-check i{visibility:visible!important}
+
+</style>
+
+
+<style id="visual-v2-marrom-serif">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#main-header header{background:#38271B!important;color:#F7F1E7!important;border-bottom:1px solid #38271B!important}
+#main-header header button{color:#F7F1E7!important}
+#main-header header .owner-mode-trigger{font-family:'Lora',serif!important;font-size:18px!important;font-weight:600!important;letter-spacing:.01em!important;text-transform:none!important;color:#F7F1E7!important}
+#side-menu-panel>div:first-child{background:#38271B!important;color:#F7F1E7!important}
+#discovery-overlay .discovery-brand-name{font-family:'Lora',serif!important;font-size:24px!important;font-weight:600!important;letter-spacing:.01em!important;text-transform:none!important;color:#38271B!important}
+#discovery-overlay .home-intro-title{color:#38271B!important}
+#discovery-overlay .discovery-title em{color:#BE6B2E!important}
+/* divisórias de categoria: serif, respiro e borda clara */
+#catalog-content .catalog-product-section{margin:0 0 38px!important}
+#catalog-content .catalog-category-heading{margin:0 0 16px!important;padding-bottom:10px!important;border-bottom:1px solid #EDE6DA!important}
+#catalog-content .catalog-category-title{font-family:'Lora',serif!important;font-weight:600!important;letter-spacing:.01em!important;color:#38271B!important}
+/* nome do produto na mesma serif dos títulos */
+.product-list-clean h3,.product-card h3,#product-modal-body h2,#product-modal-body h3{font-family:'Lora',serif!important;font-weight:600!important;letter-spacing:.005em!important;color:#2B2721!important}
+.product-list-item{border-color:#F0E9DC!important}
+/* Monte seu Coffee Break: sem verde, fonte serif */
+#catalog-content .catalog-coffee-shortcut{background:#FFFDF9!important;border:1px solid #EAE3D7!important;color:#38271B!important;font-family:'Lora',serif!important;font-size:16px!important;font-weight:600!important}
+#catalog-content .catalog-coffee-shortcut>i{color:#BE6B2E!important}
+.coffee-menu-banner{background:#FFFDF9!important;border-color:#EAE3D7!important;color:#38271B!important}
+.coffee-banner-icon{background:#F7F1E7!important;color:#BE6B2E!important}
+.coffee-banner-copy strong{font-family:'Lora',serif!important;font-size:16px!important;color:#38271B!important}
+.coffee-banner-copy span{color:#8A7F70!important}
+.coffee-menu-banner>button{background:#38271B!important;color:#F7F1E7!important}
+#discovery-overlay .coffee-home-entry{background:#FFFDF9!important;border-color:#EAE3D7!important;color:#38271B!important}
+#side-menu-list .coffee-side-link{background:#F7F1E7!important;color:#38271B!important}
+</style>
+
+<style id="visual-v3-lora-leve">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#main-header header .owner-mode-trigger{font-weight:400!important}
+#discovery-overlay .discovery-brand-name{font-weight:400!important}
+#discovery-overlay .home-intro-title{font-weight:400!important}
+.product-list-clean h3,.product-card h3,#product-modal-body h2,#product-modal-body h3{font-weight:400!important}
+#catalog-content .catalog-coffee-shortcut{font-weight:400!important}
+.coffee-banner-copy strong{font-weight:400!important}
+#catalog-content .catalog-category-title{font-family:'DM Sans',sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:#8A7F70!important}
+</style>
+
+
+<style id="visual-v5-volta-verde-escuro">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#main-header header{background:#1E3325!important;color:#F7F1E7!important;border-bottom:1px solid #1E3325!important}
+#side-menu-panel>div:first-child{background:#1E3325!important}
+.product-list-clean h3,.product-card h3{font-size:18px!important;letter-spacing:normal!important}
+</style>
+
+<style id="visual-v6-cards-alinhados">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#catalog-content .product-list-clean{align-items:stretch!important;min-height:124px!important}
+#catalog-content .product-list-clean .product-list-image{align-self:stretch!important;width:104px!important;height:auto!important;min-height:104px!important}
+#catalog-content .product-list-clean .product-list-image img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#catalog-content .product-list-clean>div:nth-child(2){display:flex!important;flex-direction:column!important;min-height:104px!important}
+#catalog-content .product-list-clean .product-list-price{margin-top:auto!important;padding-top:6px!important}
+#catalog-content .product-list-clean .product-list-chevron{align-self:center!important}
+</style>
+
+<style id="visual-v7-hierarquia-card">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#catalog-content .product-list-clean h3{font-size:18px!important;line-height:1.2!important;color:#2B2721!important}
+#catalog-content .product-list-clean .product-summary{font-size:13px!important;line-height:1.45!important;color:#8A7F70!important;margin-top:3px!important;-webkit-line-clamp:2!important}
+#catalog-content .product-list-clean .list-desc-toggle{display:none!important}
+#catalog-content .product-list-clean .product-list-price{font-size:16px!important;font-weight:600!important;color:#99501F!important}
+#catalog-content .product-list-clean .product-list-meta{font-size:11px!important;color:#A79B8A!important;margin-top:2px!important}
+</style>
+
+<style id="visual-v8-valor-sem-opcoes">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#catalog-content .product-list-clean h3{letter-spacing:-0.02em!important}
+</style>
+
+<style id="visual-v9-valor-laranja">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#modal-price-preview{color:#99501F!important}
+</style>
+
+<style id="visual-v10-coffee-itens">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+.coffee-kit-items{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.coffee-kit-head{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#A79B8A;font-weight:600}
+.coffee-kit-row{display:flex;gap:8px;align-items:baseline;font-size:13.5px;color:#4A443B;line-height:1.35}
+.coffee-kit-row b{min-width:52px;color:#99501F;font-weight:700;font-variant-numeric:tabular-nums}
+.coffee-kit-row em{font-style:normal;color:#A79B8A;font-size:12px}
+.coffee-option{align-items:flex-start!important}
+.coffee-option img{width:72px!important;height:72px!important;object-fit:cover;border-radius:12px}
+</style>
+
+<style id="visual-v11-coffee-formatacao">
+/* Cardápio — visual neutro aprovado 29/12/2026 */
+#coffee-options{gap:14px!important}
+.coffee-option{display:block!important;position:relative!important;text-align:left!important;padding:14px!important;border-radius:16px!important;background:#FFFDF9!important;border:1px solid #EAE3D7!important}
+.coffee-option[aria-pressed=true]{border-color:#BE6B2E!important;box-shadow:inset 0 0 0 1px #BE6B2E!important;background:#FDF8EF!important}
+.coffee-option img{width:100%!important;height:118px!important;object-fit:cover!important;border-radius:12px!important;display:block!important}
+.coffee-custom-icon{width:100%!important;height:64px!important;border-radius:12px!important;background:#F7F1E7!important;color:#99501F!important}
+.coffee-option-copy{display:flex!important;flex-direction:column!important;margin-top:12px!important;gap:0!important}
+.coffee-option-copy strong{order:1;font-family:'Lora',serif!important;font-weight:500!important;font-size:20px!important;color:#2B2721!important;letter-spacing:-0.02em!important}
+.coffee-option-price{order:2;font-size:15px!important;font-weight:700!important;color:#99501F!important;margin-top:2px!important}
+.coffee-kit-items{order:3;margin-top:12px!important;padding-top:10px!important;border-top:1px solid #F0E9DC!important;gap:0!important}
+.coffee-kit-head{margin-bottom:6px!important}
+.coffee-kit-row{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;padding:6px 0!important;border-bottom:1px dotted #EAE3D7!important;font-size:14px!important}
+.coffee-kit-row:last-child{border-bottom:0!important}
+.coffee-kit-row span{order:1;color:#2B2721!important}
+.coffee-kit-row b{order:2;min-width:auto!important;background:#F7F1E7!important;color:#99501F!important;border-radius:999px!important;padding:3px 10px!important;font-size:13px!important;white-space:nowrap!important}
+.coffee-radio{position:absolute!important;top:24px!important;right:24px!important;background:rgba(255,253,249,.92)!important}
+.coffee-option[aria-pressed=true] .coffee-radio{border:5px solid #BE6B2E!important}
+</style>
 </body>
 </html>
