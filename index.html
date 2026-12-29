@@ -1747,7 +1747,7 @@ html{scroll-behavior:auto;scrollbar-gutter:stable}
                         <ul>
                             <li>WhatsApp: <a href="https://wa.me/5511988921216" target="_blank" rel="noopener">(11) 98892-1216</a></li>
                             <li>Telefone: <a href="tel:+551140135248">(11) 4013-5248</a></li>
-                            <li>Instagram: <a href="https://instagram.com/deliciasdavovo" target="_blank" rel="noopener">@deliciasdavovo</a></li>
+                            <li>Instagram: <a href="https://instagram.com/deliciasdavovoitu" target="_blank" rel="noopener">@deliciasdavovoitu</a></li>
                         </ul>
                     </div>
                     <div>
@@ -1978,6 +1978,31 @@ html{scroll-behavior:auto;scrollbar-gutter:stable}
                             </div>
                         </div>
                     </section>
+
+                    <section class="space-y-2">
+                        <p class="px-1 text-[12px] font-semibold text-[#636366]">Resumo do pedido</p>
+                        <div class="bg-white rounded-[18px] border border-black/[0.05] p-4">
+                            <div id="checkout-summary-items" class="space-y-2 text-[13px] text-[#3A3A3C]"></div>
+                        </div>
+                    </section>
+
+                    <section class="space-y-2">
+                        <p class="px-1 text-[12px] font-semibold text-[#636366]">Forma de pagamento</p>
+                        <div class="bg-white rounded-[18px] border border-black/[0.05] overflow-hidden" role="radiogroup" aria-label="Forma de pagamento">
+                            <label class="flex items-center gap-3 p-4 cursor-pointer"><input type="radio" name="payment-method" value="Pix" checked class="accent-[#2C4A34] w-4 h-4"><span class="text-[15px]">Pix</span></label>
+                            <div class="h-px bg-black/[0.06] ml-4"></div>
+                            <label class="flex items-center gap-3 p-4 cursor-pointer"><input type="radio" name="payment-method" value="Cartão" class="accent-[#2C4A34] w-4 h-4"><span class="text-[15px]">Cartão</span></label>
+                            <div class="h-px bg-black/[0.06] ml-4"></div>
+                            <label class="flex items-center gap-3 p-4 cursor-pointer"><input type="radio" name="payment-method" value="Dinheiro" class="accent-[#2C4A34] w-4 h-4"><span class="text-[15px]">Dinheiro</span></label>
+                        </div>
+                    </section>
+
+                    <section class="space-y-2">
+                        <p class="px-1 text-[12px] font-semibold text-[#636366]">Observações (opcional)</p>
+                        <div class="bg-white rounded-[18px] border border-black/[0.05] p-3">
+                            <textarea id="order-notes" rows="3" placeholder="Ex.: sem cebola, escrever parabéns no bolo..." class="checkout-field w-full px-4 py-3 text-[15px] resize-none"></textarea>
+                        </div>
+                    </section>
                 </div>
             </div>
 
@@ -2059,14 +2084,14 @@ html{scroll-behavior:auto;scrollbar-gutter:stable}
             { name: 'Salgados & Lanches', short: 'Salgados & Lanches', icon: 'fa-bread-slice', subtitle: 'Petiscos, lanches e salgadinhos', categories: ['Pão de bolinha', 'Mini salgados', 'Salgados assados', 'Lanches frios', 'Tortas & Quiches', 'Entradas & Frios'] },
             { name: 'Bolos & Doces', short: 'Bolos & Doces', icon: 'fa-cake-candles', subtitle: 'Bolos, doces e quitutes', categories: ['Bolos caseiros', 'Doces panificação', 'Bolachas & biscoitos', 'Bolos gelados', 'Docinhos festa'] },
             { name: 'Sobremesas', short: 'Sobremesas', icon: 'fa-spoon', subtitle: 'Para se mimar com algo especial', categories: ['Mini sobremesas', 'Sobremesas unitárias', 'Tortas doces', 'Sobremesas clássicas', 'Sobremesas especiais'] },
-            { name: 'Especiais', short: 'Especiais', icon: 'fa-star', subtitle: 'Edições limitadas e sazonais', categories: ['Ceia de Natal', 'Especiais de Natal'] },
+            { name: 'Especiais', short: 'Especiais', icon: 'fa-star', subtitle: 'Edições limitadas e sazonais', categories: ['Ceia de Ano Novo', 'Especiais de Ano Novo'] },
             { name: 'Coffees Sugeridos & Cestas', short: 'Coffees & Cestas', icon: 'fa-mug-hot', subtitle: 'Kits prontos para grupos e cestas especiais', categories: ['Coffee Breaks', 'Cestas de café da manhã', 'Bebidas'] },
         ];
 
         const CATEGORIES = [
             'Pão de bolinha', 'Bolos caseiros', 'Lanches frios', 'Mini salgados', 'Tortas & Quiches', 'Doces panificação',
             'Bolachas & biscoitos', 'Mini sobremesas', 'Sobremesas unitárias', 'Bolos gelados', 'Tortas doces',
-            'Sobremesas clássicas', 'Sobremesas especiais', 'Docinhos festa', 'Salgados assados', 'Ceia de Natal', 'Especiais de Natal', 'Entradas & Frios',
+            'Sobremesas clássicas', 'Sobremesas especiais', 'Docinhos festa', 'Salgados assados', 'Ceia de Ano Novo', 'Especiais de Ano Novo', 'Entradas & Frios',
             'Coffee Breaks', 'Cestas de café da manhã', 'Bebidas'
         ];
         
@@ -3415,7 +3440,7 @@ price: 34.00,
   id: 'en_panetones',
   name: 'Panetones Artesanais',
   description: 'Panetones caseiros tradicionais ou com chocolate.',
-  category: 'Especiais de Natal',
+  category: 'Especiais de Ano Novo',
 
   image: 'img/chocotone.jpg',
 
@@ -3460,7 +3485,7 @@ price: 34.00,
   id: 'en_rabanada',
   name: 'Rabanada',
   description: 'Fatias douradas embebidas em leite e leite condensado, assadas e polvilhadas no açúcar e canela.',
-  category: 'Especiais de Natal',
+  category: 'Especiais de Ano Novo',
   image: 'img/WhatsApp_Image_2026-02-27_at_14.23.25_1_dxzbct.jpg',
   priceKg: 68.00,
   units: ['kg']
@@ -3469,7 +3494,7 @@ price: 34.00,
   id: 'en_guirlandadepistache',
   name: 'Guirlanda de Pistache',
   description: 'Aproximadamente 1kg',
-  category: 'Especiais de Natal',
+  category: 'Especiais de Ano Novo',
   image: 'img/guirlanda-de-pistache.jpg',
   price: 119.00,
   units: ['un']
@@ -3478,7 +3503,7 @@ price: 34.00,
   id: 'bg_papai_noel',
   name: 'Bolo Papai Noel',
   description: 'Bolo temático de Papai Noel recheado com brigadeiro branco e morangos frescos. O bolo da foto tem aproximadamente 1,2 kg.',
-  category: 'Especiais de Natal',
+  category: 'Especiais de Ano Novo',
   image: 'img/bolo-papai-noel.png',
   priceKg: 110.00,
   units: ['kg']
@@ -3487,7 +3512,7 @@ price: 34.00,
   id: 'bb_petit_four_decorado',
   name: 'Petit Four Decorado Natalino',
   description: 'Massa amanteigada de baunilha ou chocolate, confeitado com glacê.',
-  category:  'Especiais de Natal',
+  category:  'Especiais de Ano Novo',
   image: '',
   price: 0.70,
   priceKg: 98.00,
@@ -3970,7 +3995,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_pernil',
   name: 'Pernil Assado',
   description: 'Pernil assado sem osso e sem pele, em pedaços.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: '',
   priceKg: 96.00,
   units: ['kg']
@@ -3979,7 +4004,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_salpicao',
   name: 'Salpicão de Frango',
   description: 'Frango, batata, maçã e uva passa.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: '',
   priceKg: 89.00,
   units: ['kg']
@@ -3988,7 +4013,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_maionese',
   name: 'Maionese de Legumes',
   description: 'Maionese, batata e cenoura.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: '',
   priceKg: 89.00,
   units: ['kg']
@@ -3997,7 +4022,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_farofa',
   name: 'Farofa',
   description: 'Farofa salgada ou doce.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: 'img/farofa-cardapio.webp',
   priceKg: 85.00,
   flavors: ['Salgada', 'Doce'],
@@ -4007,7 +4032,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_terrine_tomate',
   name: 'Terrine de Tomate Cereja Confitado',
   description: 'Pote de 500 g.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: '',
   price: 62.00,
   units: ['un']
@@ -4016,7 +4041,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_pasta_creamcheese',
   name: 'Pasta de Creamcheese com Geleia',
   description: 'Pote de 500 g.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: '',
   price: 62.00,
   flavors: ['Geleia de frutas vermelhas', 'Geleia de damasco'],
@@ -4026,7 +4051,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_antepasto_berinjela',
   name: 'Antepasto de Berinjela',
   description: 'Antepasto de berinjela caseiro.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: '',
   priceKg: 98.00,
   units: ['kg']
@@ -4035,7 +4060,7 @@ flavors: ['Sonho de Valsa', 'Ouro branco', 'Ninho trufado', 'Pessêgo', 'Amendoi
   id: 'cn_molho_agridoce',
   name: 'Molho Agridoce',
   description: 'Molho agridoce para acompanhar o pernil.',
-  category: 'Ceia de Natal',
+  category: 'Ceia de Ano Novo',
   image: '',
   priceKg: 98.00,
   units: ['kg']
@@ -4962,8 +4987,11 @@ ${getFlavorList(item).map(f => `<option value="${f.label}">${f.label}${getFlavor
         function itemMatchesSearch(item, term) {
             const q = normalizeSearch(term);
             if (!q) return true;
+            const flavors = Array.isArray(item.flavors) ? item.flavors.map(f => typeof f === 'string' ? f : (f && f.label) || '').join(' ') : '';
             return normalizeSearch(item.name).includes(q) ||
-                   normalizeSearch(item.description).includes(q);
+                   normalizeSearch(item.description).includes(q) ||
+                   normalizeSearch(item.category).includes(q) ||
+                   normalizeSearch(flavors).includes(q);
         }
 
         function updateSearchUI(val) {
@@ -6041,6 +6069,14 @@ document.querySelectorAll('[data-v2-count]').forEach(el=>{const rows=cart.filter
             const bar = document.getElementById('sticky-cart-bar');
             if (count > 0) bar.classList.remove('translate-y-40'); else bar.classList.add('translate-y-40');
             document.getElementById('cart-checkout').classList.toggle('hidden', count === 0);
+            const summaryEl = document.getElementById('checkout-summary-items');
+            if (summaryEl) {
+                summaryEl.innerHTML = cart.length ? cart.map(item => {
+                    const qtyText = item.unit === 'kg' ? item.qty.toFixed(1).replace('.', ',') + ' kg' : item.qty.toFixed(0) + 'x';
+                    const details = [item.size, item.flavor].filter(Boolean).join(', ');
+                    return '<div class="flex justify-between gap-3"><span>' + qtyText + ' ' + escapeHtml(item.name) + (details ? ' <span class="text-[#8E8E93]">(' + escapeHtml(details) + ')</span>' : '') + '</span><span class="font-semibold whitespace-nowrap">R$ ' + (item.finalPrice * item.qty).toFixed(2).replace('.', ',') + '</span></div>';
+                }).join('') : '<p class="text-[#8E8E93]">Sua cesta está vazia.</p>';
+            }
         }
 
         function renderCartItems() {
@@ -6226,6 +6262,11 @@ function formatWhatsAppOrderDate(value) {
             } else {
                 infoLines.push('Retirada: ' + document.getElementById('pickup-location').value);
             }
+
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked')?.value || 'Pix';
+            infoLines.push('Pagamento: ' + paymentMethod);
+            const orderNotes = document.getElementById('order-notes')?.value?.trim() || '';
+            if (orderNotes) infoLines.push('Observações: ' + orderNotes);
 
             const totalLines = [];
             if (isDelivery) {
@@ -8631,7 +8672,11 @@ function createProductListItem(item) {
         // Preco da selecao padrao (primeiro sabor/tamanho) — o mesmo que a cesta cobra.
         const defaultPrice = getDefaultDisplayPrice(item);
         const defaultUnit = (item.units && item.units[0] === 'kg') ? 'kg' : 'un';
-        priceText = 'R$ ' + (Number.isFinite(defaultPrice) ? defaultPrice : 0).toFixed(2).replace('.', ',') + '/' + defaultUnit;
+        const variantPrices = item.variants ? Object.values(item.variants).map(v => v && v.price).filter(v => typeof v === 'number') : [];
+        const uniqueVariantPrices = [...new Set(variantPrices)];
+        priceText = uniqueVariantPrices.length > 1
+            ? 'a partir de R$ ' + Math.min(...uniqueVariantPrices).toFixed(2).replace('.', ',') + '/' + defaultUnit
+            : 'R$ ' + (Number.isFinite(defaultPrice) ? defaultPrice : 0).toFixed(2).replace('.', ',') + '/' + defaultUnit;
         if (hasEstimatedUnitPrice(item) && defaultUnit === 'un') {
             secondaryPriceText = 'R$ ' + item.priceKg.toFixed(2).replace('.', ',') + '/kg';
         }
