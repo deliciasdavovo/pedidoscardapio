@@ -1569,7 +1569,18 @@ html{scroll-behavior:auto;scrollbar-gutter:stable}
 #side-menu-list .nav-subcategories .nav-cat-active{background:#2c4a34;color:#fff;border-color:#2c4a34}
 #side-menu-list button:focus-visible{outline:2px solid #be6b2e;outline-offset:1px}
 @media(max-width:639px){#mobile-category-items{touch-action:pan-x}}
-</style></head>
+</style><style id="rodape-leve">
+#site-footer .footer-light{max-width:560px;margin:0 auto;text-align:center;padding:8px 4px 0}
+#site-footer .footer-light .footer-brand{margin-bottom:2px}
+#site-footer .footer-light .footer-slogan{margin:0 0 18px;font-size:13px}
+.footer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.footer-actions a{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1px solid rgba(34,32,28,.14);border-radius:999px;font-size:14px;font-weight:600;color:#22201C;text-decoration:none;background:rgba(255,255,255,.45)}
+.footer-line{font-size:14px;line-height:1.55;margin:0 0 4px;color:#4A463E}
+.footer-line a{color:#99501F;font-weight:600;text-decoration:none}
+.footer-note{font-size:13px;color:#8C8676;margin-top:12px}
+#site-footer .footer-light .footer-bottom{margin-top:22px}
+</style>
+</head>
 <body class="relative min-h-screen">
 
     <div id="site-toast" class="pointer-events-none fixed top-24 left-1/2 -translate-x-1/2 z-[90] opacity-0">
@@ -1738,35 +1749,19 @@ html{scroll-behavior:auto;scrollbar-gutter:stable}
             <!-- Produtos injetados via JS -->
         </main>
         <footer id="site-footer" aria-label="Informações da loja">
-            <div class="footer-inner">
+            <div class="footer-inner footer-light">
                 <p class="footer-brand">Delícias da Vovó</p>
-                <p class="footer-slogan">Paixão em servir! · Feito com carinho desde 2005 · Itu</p>
-                <div class="footer-grid">
-                    <div>
-                        <h3>Contato</h3>
-                        <ul>
-                            <li>WhatsApp: <a href="https://wa.me/5511988921216" target="_blank" rel="noopener">(11) 98892-1216</a></li>
-                            <li>Telefone: <a href="tel:+551140135248">(11) 4013-5248</a></li>
-                            <li>Instagram: <a href="https://instagram.com/deliciasdavovoitu" target="_blank" rel="noopener">@deliciasdavovoitu</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Loja — Itu</h3>
-                        <p>Rua Padre Bartolomeu Tadei, 412, Itu/SP</p>
-                        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Padre+Bartolomeu+Tadei%2C+412%2C+Itu%2FSP" target="_blank" rel="noopener">Ver no mapa</a></p>
-                    </div>
-                    <div>
-                        <h3>Horários &amp; pedidos</h3>
-                        <ul>
-                            <li>Atendimento: segunda a sexta, 06:00–20:00; sábado, 06:00–19:30</li>
-                            <li>Almoço: terça a domingo, 11:30–15:00 (Anexo)</li>
-                            <li>Retirada na loja · Entrega por CEP</li>
-                            <li>Encomendas a partir do dia seguinte. Para hoje, ligue <a href="tel:+551140135248">(11) 4013-5248</a>.</li>
-                        </ul>
-                    </div>
+                <p class="footer-slogan">Paixão em fazer &amp; servir · Itu, desde 2005</p>
+                <div class="footer-actions">
+                    <a href="https://wa.me/5511988921216" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+                    <a href="tel:+551140135248"><i class="fas fa-phone" aria-hidden="true"></i> Ligar</a>
+                    <a href="https://instagram.com/deliciasdavovoitu" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
                 </div>
+                <p class="footer-line">Rua Padre Bartolomeu Tadei, 412 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Padre+Bartolomeu+Tadei%2C+412%2C+Itu%2FSP" target="_blank" rel="noopener">Ver no mapa</a></p>
+                <p class="footer-line">Seg a sex, 6h às 20h · Sáb, 6h às 19h30</p>
+                <p class="footer-line footer-note">Encomendas a partir de amanhã. Para hoje, ligue (11) 4013-5248.</p>
                 <div class="footer-bottom">
-                    <span>© 2026 Delícias da Vovó · Desde 2005</span>
+                    <span>© 2026 Delícias da Vovó</span>
                     <button type="button" class="footer-top-link" onclick="scrollToTopSmooth()">Voltar ao topo ↑</button>
                 </div>
             </div>
@@ -9280,5 +9275,6 @@ button[onclick="sendWhatsAppOrder()"]{background:#2C4A34!important}
 @media(min-width:640px){#discovery-overlay .home-tile-icon{width:56px!important;height:56px!important}}
 @media(max-width:350px){#discovery-overlay .home-tile-icon{width:46px!important;height:46px!important}}
 </style>
+
 </body>
 </html>
